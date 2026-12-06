@@ -1,0 +1,17 @@
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Arial;background:#eaf4ff;color:#0b2a4a;padding-bottom:80px}
+.top{background:#0b6fd6;color:#fff;padding:12px}.card{background:#fff;border-radius:16px;padding:14px;margin:10px}
+button{padding:10px 12px;border-radius:10px;border:0;background:#0b6fd6;color:#fff;font-weight:700;cursor:pointer}
+input,select{padding:10px;border-radius:10px;border:1px solid #cfe3f5;width:100%}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.stat{padding:14px;background:#eaf4ff;border-radius:14px}
+.tabs{display:flex;gap:6px;overflow:auto;padding:8px;background:#fff}.tabs button{white-space:nowrap;background:#eef2f5;color:#333}.tabs button.active{background:#0b6fd6;color:#fff}
+.bottomnav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;padding:10px;border-top:1px solid #ddd;z-index:20}
+#modal{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;z-index:50}#modal.open{display:flex}.modal-box{background:#fff;width:100%;max-width:620px;padding:18px;margin:auto;border-radius:16px;max-height:90vh;overflow:auto}
+#toast{position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:#111;color:#fff;padding:10px 16px;border-radius:20px;display:none;z-index:99}
+.counter-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid #f0f0f0}
+.counter-row .lbl{font-size:15px;font-weight:600;min-width:90px}
+.counter-btns{display:flex;align-items:center;gap:8px}
+.counter-btns button{width:44px;height:44px;padding:0;font-size:22px;border-radius:12px}
+.counter-btns .num{font-size:19px;font-weight:800;min-width:34px;text-align:center;border:1px solid #ddd;border-radius:8px;padding:6px 8px;background:#f9f9f9}
+.pay-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px 0}
+.pay-row .cashbtn{padding:8px 14px;border-radius:10px;background:#eef2f5;color:#333}
+.pay-row .cashbtn.on{background:#0b6fd6;color:#fff}
