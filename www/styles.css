@@ -15,3 +15,4 @@ input,select{padding:10px;border-radius:10px;border:1px solid #cfe3f5;width:100%
 .pay-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px 0}
 .pay-row .cashbtn{padding:8px 14px;border-radius:10px;background:#eef2f5;color:#333}
 .pay-row .cashbtn.on{background:#0b6fd6;color:#fff}
+.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}.gcard{background:#fff;padding:14px;text-align:center;border-radius:12px;box-shadow:0 1px 4px rgba(0,0,0,.1);font-size:13px}.gicon{font-size:24px;margin-bottom:6px}.custcard{background:#fff;padding:12px;margin:8px 0;border-radius:12px;box-shadow:0 1px 4px rgba(0,0,0,.08)}
