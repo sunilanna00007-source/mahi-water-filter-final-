@@ -42,3 +42,10 @@ function invoice(){download('invoice.txt',`MAHI WATER FILTER Invoice Due ${fmt(S
 function download(n,t){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/plain'}));a.download=n;a.click()}
 function downloadReport(){download('mahi-report.txt',`MAHI Report Sales ${S.deliveries.reduce((a,d)=>a+d.bill,0)}`)}
 function whatsapp(id){let c=S.customers.find(x=>x.id===id);let ds=new Date().toLocaleDateString('en-GB');let last=S.deliveries.filter(d=>d.cust===id).slice(-1)[0];let del=last?last.delivered:0,rec=last?last.received:0;let shift=last?last.shift:'Morning';let msg=`नमस्कार 🙏 ${c.name},\nतारीख: ${ds}\nवेळ: ${shift}\nमाही वॉटर फिल्टर- पाणी जार\nपाणी जार दिले - ${del}\nरिकामे जार घेतले - ${rec}\nआपल्या कडे शिल्लक जार - ${c.jars}\n\nएकूण बाकी डिटेल:-\n\nशिल्लक जार- ${c.jars}\nमागील महिन्या पर्यंत बाकी रुपये- ${(c.prev||0).toFixed(1)}\nया महिन्याची बाकी रुपये
+function openWA(){window.open('https://wa.me/91'+window._wa.mobile+'?text='+encodeURIComponent(window._wa.msg),'_blank')}
+function startDuty(id){let s=S.staff.find(x=>x.id===id);s.duty='On Duty';save();render()}
+function endDuty(id){let s=S.staff.find(x=>x.id===id);s.duty='Off Duty';save();render()}
+function startVoice(){toast('Voice - Hindi me bolo: Naya Customer / Bikri / Baki')}
+function openModal(html){let m=document.getElementById('modal');m.innerHTML=`<div class="modal-box">${html}</div>`;m.classList.add('open')}
+function closeModal(){document.getElementById('modal').classList.remove('open')}
+renderTabs();render();
