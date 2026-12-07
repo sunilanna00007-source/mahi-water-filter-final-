@@ -319,6 +319,8 @@ function saveSettings(){
   S.settings.second=document.getElementById('setSecond').value;
   S.settings.phonepe=document.getElementById('setPhonepe').value;
   S.settings.timing=document.getElementById('setTiming').value;
+  S.settings.delMsg=document.getElementById('setDelMsg').value;
+S.settings.payMsg=document.getElementById('setPayMsg').value;
   save(); toast('Settings saved');
 }
 function downloadReport(){ toast('Report downloaded'); }
@@ -331,7 +333,8 @@ function whatsapp(id){
   var del=last?last.delivered:0;
   var rec=last?last.received:0;
   var shift=last?last.shift:'Morning';
-  var msg='Namaskar '+c.name+',\nTarikha: '+ds+'\nVel: '+shift+'\nMahi Water Filter - Pani Jar\nPani Jar dile - '+del+'\nRikame Jar ghetle - '+rec+'\nAaplya kade shillak jar - '+c.jars+'\n\nEkuna Baki Detail:-\n\nShillak jar - '+c.jars+'\nMagil mahinya paryant baki rupaye - '+(c.prev||0).toFixed(1)+'\nYa mahinyachi baki rupaye - '+(c.cur||0).toFixed(1)+'\nTotal Due - Rs '+total(c).toFixed(1)+'\n\nThank you\nMahi Water Filter\nTakrar va suchana number - '+S.settings.complaint+'\nDusra number - '+S.settings.second+'\n(Fakt WhatsApp Message)\n(Jar milnyachi vel - sakali 08:00 te dupari 1:30)\nPhone Pe number - '+S.settings.phonepe+'\n-MAHI WATER FILTER';
+  var tpl=S.settings.delMsg||'Namaskar {NAME}, Tarikha: {DATE} Vel: {SHIFT} Pani Jar dile - {DEL}';
+var msg=tpl.replace('{NAME}',c.name).replace('{DATE}',ds).replace('{SHIFT}',shift).replace('{DEL}',del).replace('{REC}',rec).replace('{JARS}',c.jars).replace('{PREV}',(c.prev||0).toFixed(1)).replace('{CUR}',(c.cur||0).toFixed(1)).replace('{TOTAL}',total(c).toFixed(1));
   window._wa={mobile:c.mobile, msg:msg};
   openModal('<h3>WhatsApp Preview</h3><pre style="white-space:pre-wrap;background:#f5f5f5;padding:12px">'+msg+'</pre><button onclick="openWA()">Open WhatsApp</button> <button onclick="closeModal()">Close</button>');
 }
