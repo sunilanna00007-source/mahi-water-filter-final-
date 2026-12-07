@@ -51,6 +51,7 @@
   <div class="gcard" onclick="showPage('loadBox')"><span style="font-size:48px">🚚</span><br>Load / Unload</div>
   <div class="gcard" onclick="showPage('invoicesBox')"><span style="font-size:48px">🧾</span><br>Invoices</div>
   <div class="gcard" onclick="showPage('businessBox')"><span style="font-size:48px">🏢</span><br>My Business</div>
+  <div class="gcard" onclick="showPage('backupBox')"><span style="font-size:48px">💾</span><br>Backup</div>
 </div>
 <button onclick="location.reload()">Logout</button>
 </div>
@@ -126,6 +127,13 @@
 <p>Timing: 08:00 - 1:30</p>
 <img src="../qr.png" style="width:200px;height:200px;display:block;margin:10px auto">
 <p style="text-align:center"><b>Scan to Pay</b><br>PRAVIN HARISHCHANDRA KHAJEKAR</p>
+<br><button onclick="showPage('dashBox')">Back Dashboard</button>
+      </div>
+      <div id="backupBox" style="display:none" class="card">
+<h3>Backup</h3><button onclick="showPage('dashBox')" style="width:auto;padding:6px 12px">← Back</button>
+<p>Har hafte Backup lo — data safe rahega!</p>
+<button onclick="exportData()">Backup Download Karo</button>
+<button onclick="importData()">Backup Wapas Lao</button>
 <br><button onclick="showPage('dashBox')">Back Dashboard</button>
       </div>
 <br><button onclick="showPage('dashBox')">Back Dashboard</button>
@@ -249,7 +257,7 @@ function doLogin(){
   alert('Galat Mobile / PIN - Admin: 9860982535 / 9860, Staff: 9960389710 / 1234');
 }
 function showPage(id){
-  var ids=['dashBox','customersBox','singleBox','bulkBox','monthlyCardBox','messagesBox','loadBox','invoicesBox','businessBox','paymentsBox','expensesBox','inventoryBox','employeesBox','settingsBox','reportsBox'];
+  'employeesBox','backupBox','settingsBox','reportsBox'];
   for(var i=0;i<ids.length;i++){ document.getElementById(ids[i]).style.display='none'; }
   document.getElementById(id).style.display='block';
   renderAll();
@@ -505,6 +513,24 @@ toast('Load save ho gaya!');
   if(!h) h='<p>Abhi koi Invoice nahi hai!</p>';
   el.innerHTML=h;
     }
+  function exportData(){
+  var blob=new Blob([JSON.stringify(S)],{type:'application/json'});
+  var a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download='MAHI-Backup-'+new Date().toISOString().slice(0,10)+'.json';
+  a.click();
+  toast('Backup download ho gaya!');
+}
+function importData(){
+  var inp=document.createElement('input');
+  inp.type='file'; inp.accept='.json';
+  inp.onchange=function(e){
+    var r=new FileReader();
+    r.onload=function(){ S=JSON.parse(r.result); save(); renderAll(); toast('Backup wapas aa gaya!'); };
+    r.readAsText(e.target.files[0]);
+  };
+  inp.click();
+}
 </script>  👈 SCRIPT BAND!
   <div style="position:fixed;bottom:0;left:0;right:0;display:flex;background:#fff;border-top:1px solid #ddd;z-index:999">
 <button style="flex:1;background:#fff;color:#222" onclick="showPage('dashBox')">🏠<br>Home</button>
