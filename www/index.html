@@ -533,6 +533,20 @@ function importData(){
     r.readAsText(e.target.files[0]);
   inp.click();
 }
+  // LOGIN - FINAL WALA
+if(!S.users){S.users={adminPin:'9860'}; save();}
+function doLogin(){
+let pin=document.getElementById('lgPin').value.trim();
+if(pin===S.users.adminPin){S.currentUser={role:'admin',name:'Owner'}; save(); location.reload();}
+else alert('Galat PIN');
+}
+if(!S.currentUser){
+document.addEventListener('DOMContentLoaded', function(){
+let nav=document.querySelector('div[style*="position:fixed"]');
+if(nav) nav.style.display='none';
+document.body.innerHTML='<div class="card" style="padding:20px;text-align:center"><h2>MAHI WATER FILTER</h2><select id="lgRole"><option value="admin">Admin / Owner</option></select><br><br><input id="lgMob" placeholder="Mobile Number"><br><br><input id="lgPin" type="password" placeholder="PIN"><br><br><button style="width:100%;padding:14px" onclick="doLogin()">Login</button></div>' + document.body.innerHTML;
+});
+}
 </script>
   <div style="position:fixed;bottom:0;left:0;right:0;display:flex;background:#fff;border-top:1px solid #ddd;z-index:999">
 <button style="flex:1;background:#fff;color:#222" onclick="showPage('dashBox')">🏠<br>Home</button>
