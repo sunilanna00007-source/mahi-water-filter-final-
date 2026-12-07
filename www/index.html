@@ -403,7 +403,7 @@ renderAll()
   for(var day=1;day<=days;day++){ tbl+=day+':'+(perDay[day]||0)+'  '; }
   var msg='MAHI WATER FILTER - MONTHLY BILL\n\nNamaskar '+c.name+',\nMahina: '+(m+1)+'/'+y+'\n\nKis Tarikh Ko Kitne Jar:\n'+tbl+'\n\nTotal Jar: '+totalJar+'\nSubtotal: '+fmt(totalAmt)+'\nPast Due: '+fmt(c.prev)+'\nPaid: '+fmt(c.paid)+'\nAmount to Pay: '+fmt(total(c))+'\n\nPayment: PhonePe - '+S.settings.phonepe;
   window._wa={mobile:c.mobile, msg:msg};
-  openModal('<h3>Monthly Bill - '+c.name+'</h3><img src="qr.png" style="width:280px;height:280px;display:block;margin:10px auto"><p style="text-align:center"><b>Scan to Pay</b><br>PRAVIN HARISHCHANDRA KHAJEKAR<br>PhonePe: 9860982535</p><pre style="white-space:pre-wrap;background:#f5f5f5;padding:12px">'+msg+'</pre><button onclick="openWA()">WhatsApp</button> <button onclick="closeModal()">Close</button>');
+  openModal('<h3>Monthly Bill - '+c.name+'</h3><img src="../qr.png" style="width:280px;height:280px;display:block;margin:10px auto"><p style="text-align:center"><b>Scan to Pay</b><br>PRAVIN HARISHCHANDRA KHAJEKAR<br>PhonePe: 9860982535</p><pre style="white-space:pre-wrap;background:#f5f5f5;padding:12px">'+msg+'</pre><button onclick="openWA()">WhatsApp</button> <button onclick="closeModal()">Close</button>');
   }
   function renderMonthlyCard(){
   var sc=document.getElementById('mcCust');
