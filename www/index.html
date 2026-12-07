@@ -49,19 +49,28 @@
 <br><button onclick="showPage('dashBox')">Back Dashboard</button>
 </div>
 
-<div id="bulkBox" style="display:none" class="card">
-<h3>Bulk Delivery</h3><button onclick="showPage('dashBox')" style="width:auto;padding:6px 12px">← Back</button>
-<label>Date</label><input type="date" id="bdate">
-<label>Shift</label><select id="bshift"><option>Morning</option><option>Evening</option></select>
-<div id="bulkList"></div>
+  <div id="singleBox" style="display:none" class="card">
+<h3>Single Delivery</h3>
+<button onclick="showPage('dashBox')" style="width:auto;padding:6px 12px">← Back</button>
+<label>Customer Chuno</label>
+<select id="singleCust" onchange="renderSingle()"></select>
+<div id="singleCard"></div>
 <div style="display:flex;gap:6px">
-<button style="flex:1" onclick="resetBulk()">Reset</button>
-<button style="flex:1" onclick="submitBulk()">Submit</button>
-<button style="flex:1;background:#25D366" onclick="shareBulk()">Share</button>
+<button style="flex:1" onclick="singleEntry(document.getElementById('singleCust').value)">Save Iska</button>
+<button style="flex:1;background:#25D366" onclick="shareSingle(document.getElementById('singleCust').value)">Share Iska</button>
 </div>
+<br><button onclick="showPage('bulkBox')">Bulk Delivery Me Jao</button>
+<br><button onclick="showPage('dashBox')">Back Dashboard</button>
+  </div>
+<div id="bulkBox" style="display:none" class="card">
+  <h3>Bulk Delivery</h3><button onclick="showPage('dashBox')" style="width:auto;padding:6px 12px">← Back</button>
+<div style="display:flex;gap:6px;margin:10px 0"><button style="flex:1" onclick="showPage('singleBox')">Single Delivery</button><button style="flex:1">Bulk Delivery</button><button style="flex:1;background:#e0e0e0;color:#222">Monthly Card</button><button style="flex:1;background:#e0e0e0;color:#222">Past</button></div>
+<input placeholder="Search name, mobile..." oninput="filterBulk(this.value)" style="margin-bottom:10px">
+<div style="display:flex;gap:6px"><input type="date" id="bdate" style="flex:1"><select id="bshift" style="flex:1"><option>Morning</option><option>Evening</option></select></div>
+<div id="bulkList"></div>
+<div style="display:flex;gap:6px"><button style="flex:1;background:#eee;color:#222" onclick="resetBulk()">Reset</button><button style="flex:1" onclick="submitBulk()">Submit</button><button style="flex:1;background:#25D366" onclick="shareBulk()">Share</button></div>
 <br><button onclick="showPage('dashBox')">Back Dashboard</button>
 </div>
-
 <div id="paymentsBox" style="display:none" class="card">
 <h3>Payment Detail</h3><button onclick="showPage('dashBox')" style="width:auto;padding:6px 12px">← Back</button>
 <label>Customer</label><select id="payCust"></select>
