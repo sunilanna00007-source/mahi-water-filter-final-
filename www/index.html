@@ -8,10 +8,11 @@
 </head>
 <body>
 <div class="header">
-<h1>माही वॉटर फिल्टर</h1>
-<p>MAHI WATER FILTER</p>
-<p style="font-size:12px">Juna Manjari Road, Samtanagar, Gangapur, Chhatrapati Sambhajinagar - 431109<br>WhatsApp: 9860982535</p>
-</div>
+<img src="banner.png" style="width:100%;border-radius:12px">
+<h1>MAHI WATER FILTER</h1>
+<p>MAHI Water Filter - Shuddha Pani, Swachh Jeevan</p>
+  <h1>माही वॉटर फिल्टर</h1>
+  </div>
 
 <div id="loginBox" class="card">
 <h2>माही वॉटर फिल्टर</h2>
@@ -368,6 +369,24 @@ function closeModal(){ document.getElementById('modal').classList.remove('open')
   }
 renderAll()
   renderSingle();
-</script>
+  function monthlyReport(id){
+  var c=null; for(var i=0;i<S.customers.length;i++){ if(S.customers[i].id===id){ c=S.customers[i]; break; } }
+  var now=new Date(); var y=now.getFullYear(); var m=now.getMonth();
+  var days=new Date(y,m+1,0).getDate();
+  var perDay={}; var totalJar=0; var totalAmt=0;
+  for(var d=0;d<S.deliveries.length;d++){
+    var dl=S.deliveries[d];
+    if(dl.cust!==id) continue;
+    var dd=new Date(dl.date);
+    if(dd.getFullYear()!==y||dd.getMonth()!==m) continue;
+    var day=dd.getDate(); perDay[day]=(perDay[day]||0)+dl.delivered; totalJar+=dl.delivered; totalAmt+=dl.bill;
+  }
+  var tbl='';
+  for(var day=1;day<=days;day++){ tbl+=day+':'+(perDay[day]||0)+'  '; }
+  var msg='MAHI WATER FILTER - MONTHLY BILL\n\nNamaskar '+c.name+',\nMahina: '+(m+1)+'/'+y+'\n\nKis Tarikh Ko Kitne Jar:\n'+tbl+'\n\nTotal Jar: '+totalJar+'\nSubtotal: '+fmt(totalAmt)+'\nPast Due: '+fmt(c.prev)+'\nPaid: '+fmt(c.paid)+'\nAmount to Pay: '+fmt(total(c))+'\n\nPayment: PhonePe - '+S.settings.phonepe;
+  window._wa={mobile:c.mobile, msg:msg};
+  openModal('<h3>Monthly Bill - '+c.name+'</h3><img src="qr.png" style="width:280px;height:280px;display:block;margin:10px auto"><p style="text-align:center"><b>Scan to Pay</b><br>PRAVIN HARISHCHANDRA KHAJEKAR<br>PhonePe: 9860982535</p><pre style="white-space:pre-wrap;background:#f5f5f5;padding:12px">'+msg+'</pre><button onclick="openWA()">WhatsApp</button> <button onclick="closeModal()">Close</button>');
+  }
+</script>  👈 SCRIPT BAND!
 </body>
 </html>
