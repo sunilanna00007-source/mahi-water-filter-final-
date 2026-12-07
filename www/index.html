@@ -30,7 +30,18 @@
 </div>
 <div id="modal"></div>
   <div id="toast"></div>
+  <script>
+function doLogin(){
+  var m=document.getElementById('lm').value.trim();
+  var p=document.getElementById('lp').value.trim();
+  var r=document.getElementById('lr').value;
+  if(r==='Admin'&&m==='9860982535'&&p==='9860'){alert('Admin Login Ho Gaya!');document.getElementById('app').innerHTML='<div class="card"><h2>Welcome Admin!</h2><p>Login ho gaya - Dashboard abhi aa raha hai!</p></div>';return;}
+  if(r==='Staff'&&m==='9876543210'&&p==='1234'){alert('Staff Login Ho Gaya!');document.getElementById('app').innerHTML='<div class="card"><h2>Welcome Staff!</h2><p>Login ho gaya!</p></div>';return;}
+  if(r==='Customer'&&p==='1234'){alert('Customer Login Ho Gaya!');return;}
+  alert('Galat Mobile / PIN - Admin: 9860982535 / 9860, Staff: 9876543210 / 1234');
+}
 <script>
+  <script>
   let S = null;
   try {
   S = JSON.parse(localStorage.getItem('mahi_final_v3'));
