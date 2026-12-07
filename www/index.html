@@ -46,6 +46,7 @@
 <div class="gcard" onclick="showPage('employeesBox')"><span style="font-size:48px">👨‍💼</span><br>Employees</div>
 <div class="gcard" onclick="showPage('settingsBox')"><span style="font-size:48px">⚙️</span><br>Settings</div>
 <div class="gcard" onclick="showPage('reportsBox')"><span style="font-size:48px">📊</span><br>Reports</div>
+  <div class="gcard" onclick="showPage('monthlyCardBox')"><span style="font-size:48px">🗓️</span><br>Monthly Card</div>
 </div>
 <button onclick="location.reload()">Logout</button>
 </div>
@@ -79,6 +80,16 @@
 <div style="display:flex;gap:6px"><button style="flex:1;background:#eee;color:#222" onclick="resetBulk()">Reset</button><button style="flex:1" onclick="submitBulk()">Submit</button><button style="flex:1;background:#25D366" onclick="shareBulk()">Share</button></div>
 <br><button onclick="showPage('dashBox')">Back Dashboard</button>
 </div>
+  <div id="monthlyCardBox" style="display:none" class="card">
+<h3>Monthly Card</h3><button onclick="showPage('dashBox')" style="width:auto;padding:6px 12px">← Back</button>
+<label>Customer Chuno</label>
+<select id="mcCust" onchange="renderMonthlyCard()"></select>
+<label>Mahina Chuno</label>
+<input type="month" id="mcMonth" onchange="renderMonthlyCard()">
+<div id="mcCard"></div>
+<button onclick="showPage('bulkBox')">Bulk Me Jao</button>
+<br><button onclick="showPage('dashBox')">Back Dashboard</button>
+  </div>
 <div id="paymentsBox" style="display:none" class="card">
 <h3>Payment Detail</h3><button onclick="showPage('dashBox')" style="width:auto;padding:6px 12px">← Back</button>
 <label>Customer</label><select id="payCust"></select>
@@ -393,6 +404,29 @@ renderAll()
   var msg='MAHI WATER FILTER - MONTHLY BILL\n\nNamaskar '+c.name+',\nMahina: '+(m+1)+'/'+y+'\n\nKis Tarikh Ko Kitne Jar:\n'+tbl+'\n\nTotal Jar: '+totalJar+'\nSubtotal: '+fmt(totalAmt)+'\nPast Due: '+fmt(c.prev)+'\nPaid: '+fmt(c.paid)+'\nAmount to Pay: '+fmt(total(c))+'\n\nPayment: PhonePe - '+S.settings.phonepe;
   window._wa={mobile:c.mobile, msg:msg};
   openModal('<h3>Monthly Bill - '+c.name+'</h3><img src="qr.png" style="width:280px;height:280px;display:block;margin:10px auto"><p style="text-align:center"><b>Scan to Pay</b><br>PRAVIN HARISHCHANDRA KHAJEKAR<br>PhonePe: 9860982535</p><pre style="white-space:pre-wrap;background:#f5f5f5;padding:12px">'+msg+'</pre><button onclick="openWA()">WhatsApp</button> <button onclick="closeModal()">Close</button>');
+  }
+  function renderMonthlyCard(){
+  var sc=document.getElementById('mcCust');
+  if(sc && sc.innerHTML===''){
+    var so=''; for(var k=0;k<S.customers.length;k++){ so+='<option value="'+S.customers[k].id+'">'+S.customers[k].name+'</option>'; } sc.innerHTML=so;
+  }
+  var id=document.getElementById('mcCust').value;
+  var c=null; for(var i=0;i<S.customers.length;i++){ if(S.customers[i].id===id){ c=S.customers[i]; break; } }
+  if(!c) return;
+  var mv=document.getElementById('mcMonth').value;
+  if(!mv){ var n=new Date(); mv=n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0'); document.getElementById('mcMonth').value=mv; }
+  var y=parseInt(mv.split('-')[0]); var m=parseInt(mv.split('-')[1])-1;
+  var days=new Date(y,m+1,0).getDate();
+  var perDay={}; var totalJar=0; var totalAmt=0;
+  for(var d=0;d<S.deliveries.length;d++){
+    var dl=S.deliveries[d]; if(dl.cust!==id) continue;
+    var dd=new Date(dl.date); if(dd.getFullYear()!==y||dd.getMonth()!==m) continue;
+    var day=dd.getDate(); perDay[day]=(perDay[day]||0)+dl.delivered; totalJar+=dl.delivered; totalAmt+=dl.bill;
+  }
+  var tbl='<table style="width:100%;border-collapse:collapse"><tr><th style="border:1px solid #ddd">Date</th><th style="border:1px solid #ddd">Jar</th><th style="border:1px solid #ddd">Amount</th></tr>';
+  for(var day=1;day<=days;day++){ tbl+='<tr><td style="border:1px solid #ddd;text-align:center">'+day+'</td><td style="border:1px solid #ddd;text-align:center">'+(perDay[day]||0)+'</td><td style="border:1px solid #ddd;text-align:center">'+fmt((perDay[day]||0)*20)+'</td></tr>'; }
+  tbl+='</table>';
+  document.getElementById('mcCard').innerHTML='<b>'+c.name+'</b><br>Mahina: '+(m+1)+'/'+y+'<br>Total Jar: '+totalJar+'<br>Total: '+fmt(totalAmt)+'<br>Past Due: '+fmt(c.prev)+'<br>Amount to Pay: '+fmt(total(c))+'<br><br>'+tbl+'<br><button onclick="monthlyReport(\''+c.id+'\')">Monthly Bill Share Karo</button>';
   }
 </script>  👈 SCRIPT BAND!
 </body>
