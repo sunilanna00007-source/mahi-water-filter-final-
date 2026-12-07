@@ -13,7 +13,7 @@
 <p>MAHI Water Filter - Shuddha Pani, Swachh Jeevan</p>
   <h1>माही वॉटर फिल्टर</h1>
   </div>
-
+<p id="offlineBadge" style="text-align:center;font-weight:bold">🟢 Online</p>
 <div id="loginBox" class="card">
 <h2>माही वॉटर फिल्टर</h2>
 <p>MAHI WATER FILTER</p>
@@ -428,6 +428,15 @@ renderAll()
   tbl+='</table>';
   document.getElementById('mcCard').innerHTML='<b>'+c.name+'</b><br>Mahina: '+(m+1)+'/'+y+'<br>Total Jar: '+totalJar+'<br>Total: '+fmt(totalAmt)+'<br>Past Due: '+fmt(c.prev)+'<br>Amount to Pay: '+fmt(total(c))+'<br><br>'+tbl+'<br><button onclick="monthlyReport(\''+c.id+'\')">Monthly Bill Share Karo</button>';
   }
+  function updateOffline(){
+  var b=document.getElementById('offlineBadge');
+  if(!b) return;
+  if(navigator.onLine){ b.innerHTML='🟢 Online'; b.style.color='green'; }
+  else{ b.innerHTML='🔴 Offline - Entry phone me save hogi!'; b.style.color='red'; }
+}
+window.addEventListener('online',updateOffline);
+window.addEventListener('offline',updateOffline);
+updateOffline();
 </script>  👈 SCRIPT BAND!
 </body>
 </html>
