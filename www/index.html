@@ -14,12 +14,25 @@
 </div>
 <p style="background:yellow;padding:10px">TEST 123 - Naya wala hai!</p>
 <div id="tabs"></div>
-<div id="app"></div>
+<div id="app">
+<div class="card">
+<h2>माही वॉटर फिल्टर</h2>
+<p>MAHI WATER FILTER</p>
+<label>Role</label>
+<select id="lr"><option>Admin</option><option>Staff</option><option>Customer</option></select>
+<label>Mobile</label>
+<input id="lm" placeholder="Mobile number">
+<label>PIN</label>
+<input id="lp" type="password" placeholder="PIN">
+<button onclick="doLogin()">Login</button>
+<p style="font-size:12px">Admin: 9860982535 / 9860<br>Staff: 9876543210 / 1234<br>Customer: Apna Mobile / 1234</p>
+</div>
+</div>
 <div id="modal"></div>
-<div id="toast"></div>
-<script>document.getElementById('app').innerHTML = 'SCRIPT CHAL GAYA!';
+  <div id="toast"></div>
+<script>
   let S = null;
-try {
+  try {
   S = JSON.parse(localStorage.getItem('mahi_final_v3'));
 } catch(e) { S = null; }
 
