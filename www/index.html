@@ -23,7 +23,6 @@
 <label>PIN</label>
 <input id="lp" type="password" placeholder="PIN">
 <button onclick="doLogin()">Login</button>
-<p style="font-size:12px">Admin: 9860982535 / 9860<br>Staff: 9876543210 / 1234<br>Customer: Apna Mobile / 1234</p>
 </div>
 
 <div id="dashBox" style="display:none" class="card">
@@ -162,7 +161,7 @@ function doLogin(){
     document.getElementById('userName').textContent='Admin';
     renderAll(); return;
   }
-  if(r==='Staff'&&m==='9876543210'&&p==='1234'){
+  if(r==='Staff'&&m==='9960389710'&&p==='1234'){
     document.getElementById('loginBox').style.display='none';
     document.getElementById('dashBox').style.display='block';
     document.getElementById('userName').textContent='Staff';
@@ -178,7 +177,7 @@ function doLogin(){
       renderAll(); return;
     }
   }
-  alert('Galat Mobile / PIN - Admin: 9860982535 / 9860, Staff: 9876543210 / 1234');
+  alert('Galat Mobile / PIN - Admin: 9860982535 / 9860, Staff: 9960389710 / 1234');
 }
 function showPage(id){
   var ids=['dashBox','customersBox','bulkBox','paymentsBox','expensesBox','inventoryBox','employeesBox','settingsBox','reportsBox'];
