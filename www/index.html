@@ -353,7 +353,21 @@ function openModal(html){
   m.classList.add('open');
 }
 function closeModal(){ document.getElementById('modal').classList.remove('open'); }
-renderAll();
+  function renderSingle(){
+  var sc=document.getElementById('singleCust');
+  if(sc){
+    var so='';
+    for(var k=0;k<S.customers.length;k++){ so+='<option value="'+S.customers[k].id+'">'+S.customers[k].name+'</option>'; }
+    sc.innerHTML=so;
+  }
+  var id=document.getElementById('singleCust').value;
+  var c=null; for(var i=0;i<S.customers.length;i++){ if(S.customers[i].id===id){ c=S.customers[i]; break; } }
+  if(!c) return;
+  var b=BULK[id]||{d:0,r:0,pay:0};
+  document.getElementById('singleCard').innerHTML='<div class="custcard"><b>'+c.name+'</b><br>'+c.mobile+'<br>Balance Jar: '+c.jars+' | Total Due: '+fmt(total(c))+'<br>Delivered: '+b.d+' Received: '+b.r+' Pay: '+fmt(b.pay)+'</div>';
+  }
+renderAll()
+  renderSingle();
 </script>
 </body>
 </html>
