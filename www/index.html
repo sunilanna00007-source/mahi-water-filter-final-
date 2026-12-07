@@ -387,6 +387,7 @@ function closeModal(){ document.getElementById('modal').classList.remove('open')
   }
 renderAll()
   renderSingle();
+  renderMonthlyCard();
   function monthlyReport(id){
   var c=null; for(var i=0;i<S.customers.length;i++){ if(S.customers[i].id===id){ c=S.customers[i]; break; } }
   var now=new Date(); var y=now.getFullYear(); var m=now.getMonth();
@@ -407,7 +408,7 @@ renderAll()
   }
   function renderMonthlyCard(){
   var sc=document.getElementById('mcCust');
-  if(sc && sc.innerHTML===''){
+if(sc){
     var so=''; for(var k=0;k<S.customers.length;k++){ so+='<option value="'+S.customers[k].id+'">'+S.customers[k].name+'</option>'; } sc.innerHTML=so;
   }
   var id=document.getElementById('mcCust').value;
