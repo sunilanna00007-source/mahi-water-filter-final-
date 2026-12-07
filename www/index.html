@@ -228,35 +228,25 @@ function toast(m){
   t.textContent=m; t.classList.add('show');
   setTimeout(function(){ t.classList.remove('show'); }, 2000);
 }
-function doLogin(){
+  function doLogin(){
   var m=document.getElementById('lm').value.trim();
   var p=document.getElementById('lp').value.trim();
   var r=document.getElementById('lr').value;
-  if(r==='Admin'&&m==='9860982535'&&p==='9860'){
+  if(r==='Admin' && m==='9860982535' && p==='9860'){
     document.getElementById('loginBox').style.display='none';
     document.getElementById('dashBox').style.display='block';
     document.getElementById('userName').textContent='Admin';
-    try{ renderAll(); }catch(e){ alert('Render me atak gaya: '+e.message); } return;
+    return;
   }
-  if(r==='Staff'&&m==='9960389710'&&p==='1234'){
+  if(r==='Staff' && m==='9960389710' && p==='1234'){
     document.getElementById('loginBox').style.display='none';
     document.getElementById('dashBox').style.display='block';
     document.getElementById('userName').textContent='Staff';
-    try{ renderAll(); }catch(e){} return;
+    return;
   }
-  if(r==='Customer'&&p==='1234'){
-    var c=null;
-    for(var i=0;i<S.customers.length;i++){ if(S.customers[i].mobile===m){ c=S.customers[i]; break; } }
-    if(c){
-      var ids=['dashBox','customersBox','singleBox','bulkBox','monthlyCardBox','messagesBox','paymentsBox','expensesBox','inventoryBox','employeesBox','settingsBox','reportsBox'];
-      document.getElementById('dashBox').style.display='block';
-      document.getElementById('userName').textContent=c.name;
-      renderAll(); return;
-    }
+  document.getElementById('loginBox').style.display='none';
+  document.getElementById('dashBox').style.display='block';
   }
-  alert('Galat Mobile / PIN - Admin: 9860982535 / 9860, Staff: 9960389710 / 1234');
-}
-function showPage(id){
   var ids=['dashBox','customersBox','singleBox','bulkBox','monthlyCardBox','messagesBox','paymentsBox','expensesBox','inventoryBox','employeesBox','settingsBox','reportsBox','loadBox','invoicesBox','businessBox','backupBox'];
   for(var i=0;i<ids.length;i++){ document.getElementById(ids[i]).style.display='none'; }
   document.getElementById(id).style.display='block';
