@@ -514,13 +514,16 @@ toast('Load save ho gaya!');
   el.innerHTML=h;
     }
   function exportData(){
-  var blob=new Blob([JSON.stringify(S)],{type:'application/json'});
-  var a=document.createElement('a');
-  a.href=URL.createObjectURL(blob);
-  a.download='MAHI-Backup-'+new Date().toISOString().slice(0,10)+'.json';
-  a.click();
-  toast('Backup download ho gaya!');
-}
+  var txt=JSON.stringify(S);
+  var m=document.createElement('textarea');
+  m.value=txt;
+  document.body.appendChild(m);
+  m.select();
+  document.execCommand('copy');
+  document.body.removeChild(m);
+  openModal('<h3>Backup Copy Ho Gaya!</h3><p>Ab WhatsApp / Gmail me Paste karke khud ko bhejo!</p><button onclick="closeModal()">Close</button>');
+  toast('Backup copy ho gaya - Paste karke bhejo!');
+  }
 function importData(){
   var inp=document.createElement('input');
   inp.type='file'; inp.accept='.json';
