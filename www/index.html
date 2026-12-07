@@ -257,7 +257,7 @@ function doLogin(){
   alert('Galat Mobile / PIN - Admin: 9860982535 / 9860, Staff: 9960389710 / 1234');
 }
 function showPage(id){
-  'employeesBox','backupBox','settingsBox','reportsBox'];
+  var ids=['dashBox','customersBox','singleBox','bulkBox','monthlyCardBox','messagesBox','paymentsBox','expensesBox','inventoryBox','employeesBox','settingsBox','reportsBox','loadBox','invoicesBox','businessBox','backupBox'];
   for(var i=0;i<ids.length;i++){ document.getElementById(ids[i]).style.display='none'; }
   document.getElementById(id).style.display='block';
   renderAll();
@@ -533,20 +533,8 @@ function importData(){
     r.readAsText(e.target.files[0]);
   inp.click();
 }
-  // LOGIN - FINAL WALA
-if(!S.users){S.users={adminPin:'9860'}; save();}
-function doLogin(){
-let pin=document.getElementById('lgPin').value.trim();
-if(pin===S.users.adminPin){S.currentUser={role:'admin',name:'Owner'}; save(); location.reload();}
-  let n2=document.getElementById('bottomNav'); if(n2) n2.style.display='flex';
-else alert('Galat PIN');
-}
-  if(!S.currentUser){
-let nav=document.getElementById('bottomNav');
-if(nav) nav.style.display='none';
-  }
 </script>
-  <div id="bottomNav" style="display:none;position:fixed;bottom:0;
+  <div style="position:fixed;bottom:0;
 <button style="flex:1;background:#fff;color:#222" onclick="showPage('dashBox')">🏠<br>Home</button>
 <button style="flex:1;background:#fff;color:#222" onclick="showPage('bulkBox')">🚚<br>Deliveries</button>
 <button style="flex:1;background:#fff;color:#222" onclick="showPage('paymentsBox')">💰<br>Billing</button>
