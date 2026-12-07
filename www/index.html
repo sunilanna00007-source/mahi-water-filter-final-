@@ -43,14 +43,14 @@
 </div>
 
 <div id="customersBox" style="display:none" class="card">
-<h3>Customers</h3>
+<h3>Customers</h3><button onclick="showPage('dashBox')" style="width:auto;padding:6px 12px">← Back</button>
 <div id="custList"></div>
 <button onclick="addCustPrompt()">Create Customer</button>
 <br><button onclick="showPage('dashBox')">Back Dashboard</button>
 </div>
 
 <div id="bulkBox" style="display:none" class="card">
-<h3>Bulk Delivery</h3>
+<h3>Bulk Delivery</h3><button onclick="showPage('dashBox')" style="width:auto;padding:6px 12px">← Back</button>
 <label>Date</label><input type="date" id="bdate">
 <label>Shift</label><select id="bshift"><option>Morning</option><option>Evening</option></select>
 <div id="bulkList"></div>
@@ -63,7 +63,7 @@
 </div>
 
 <div id="paymentsBox" style="display:none" class="card">
-<h3>Payment Detail</h3>
+<h3>Payment Detail</h3><button onclick="showPage('dashBox')" style="width:auto;padding:6px 12px">← Back</button>
 <label>Customer</label><select id="payCust"></select>
 <label>Receiver Name</label><input id="recName" value="Mithun Bhalerao">
 <label>Amount</label><input id="payAmt" type="number" value="100">
@@ -74,7 +74,7 @@
 </div>
 
 <div id="expensesBox" style="display:none" class="card">
-<h3>Expenses</h3>
+<h3>Expenses</h3><button onclick="showPage('dashBox')" style="width:auto;padding:6px 12px">← Back</button>
 <input id="eItem" placeholder="Item">
 <input id="eAmt" type="number" placeholder="Amount">
 <button onclick="addExpense()">Add Expense</button>
@@ -83,7 +83,7 @@
 </div>
 
 <div id="inventoryBox" style="display:none" class="card">
-<h3>Inventory</h3>
+<h3>Inventory</h3><button onclick="showPage('dashBox')" style="width:auto;padding:6px 12px">← Back</button>
 <p id="invInfo"></p>
 <input id="addFull" type="number" placeholder="Full jar add">
 <button onclick="addStock()">Add Stock</button>
@@ -91,7 +91,7 @@
 </div>
 
 <div id="employeesBox" style="display:none" class="card">
-<h3>Employees</h3>
+<h3>Employees</h3><button onclick="showPage('dashBox')" style="width:auto;padding:6px 12px">← Back</button>
 <div id="empList"></div>
 <button onclick="addEmpPrompt()">+ Add Employee</button>
 <br><button onclick="showPage('dashBox')">Back Dashboard</button>
@@ -112,7 +112,7 @@
 </div>
 
 <div id="reportsBox" style="display:none" class="card">
-<h3>Reports</h3>
+<h3>Reports</h3><button onclick="showPage('dashBox')" style="width:auto;padding:6px 12px">← Back</button>
 <p id="reportInfo"></p>
 <button onclick="downloadReport()">Download Report</button>
 <br><button onclick="showPage('dashBox')">Back Dashboard</button>
