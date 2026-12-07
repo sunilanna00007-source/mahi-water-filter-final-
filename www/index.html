@@ -30,6 +30,13 @@
 <h2>Welcome <span id="userName">Admin</span>!</h2>
 <p>Login ho gaya!</p>
 <h3>DASHBOARD</h3>
+  <h3>Quick Actions</h3>
+<div style="display:flex;gap:6px">
+<button style="flex:1;background:#0b5ed7" onclick="showPage('bulkBox')">+ Delivery</button>
+<button style="flex:1;background:#00b894" onclick="showPage('customersBox')">+ Customer</button>
+<button style="flex:1;background:#f59e0b" onclick="showPage('paymentsBox')">+ Payment</button>
+<button style="flex:1;background:#ef4444" onclick="showPage('expensesBox')">+ Expense</button>
+</div>
 <div class="grid">
   <div class="gcard" onclick="showPage('customersBox')"><span style="font-size:48px">👥</span><br>Customers</div>
 <div class="gcard" onclick="showPage('bulkBox')"><span style="font-size:48px">🚚</span><br>Bulk Delivery</div>
