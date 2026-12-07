@@ -236,13 +236,13 @@ function doLogin(){
     document.getElementById('loginBox').style.display='none';
     document.getElementById('dashBox').style.display='block';
     document.getElementById('userName').textContent='Admin';
-    renderAll(); return;
+    try{ renderAll(); }catch(e){ alert('Render me atak gaya: '+e.message); } return;
   }
   if(r==='Staff'&&m==='9960389710'&&p==='1234'){
     document.getElementById('loginBox').style.display='none';
     document.getElementById('dashBox').style.display='block';
     document.getElementById('userName').textContent='Staff';
-    renderAll(); return;
+    try{ renderAll(); }catch(e){} return;
   }
   if(r==='Customer'&&p==='1234'){
     var c=null;
