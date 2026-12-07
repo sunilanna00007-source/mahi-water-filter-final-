@@ -47,6 +47,10 @@
 <div class="gcard" onclick="showPage('settingsBox')"><span style="font-size:48px">⚙️</span><br>Settings</div>
 <div class="gcard" onclick="showPage('reportsBox')"><span style="font-size:48px">📊</span><br>Reports</div>
   <div class="gcard" onclick="showPage('monthlyCardBox')"><span style="font-size:48px">🗓️</span><br>Monthly Card</div>
+  <div class="gcard" onclick="showPage('messagesBox')"><span style="font-size:48px">💬</span><br>Messages</div>
+  <div class="gcard" onclick="showPage('loadBox')"><span style="font-size:48px">🚚</span><br>Load / Unload</div>
+  <div class="gcard" onclick="showPage('invoicesBox')"><span style="font-size:48px">🧾</span><br>Invoices</div>
+  <div class="gcard" onclick="showPage('businessBox')"><span style="font-size:48px">🏢</span><br>My Business</div>
 </div>
 <button onclick="location.reload()">Logout</button>
 </div>
@@ -89,6 +93,43 @@
 <div id="mcCard"></div>
 <button onclick="showPage('bulkBox')">Bulk Me Jao</button>
 <br><button onclick="showPage('dashBox')">Back Dashboard</button>
+    <div id="messagesBox" style="display:none" class="card">
+<h3>Messages</h3><button onclick="showPage('dashBox')" style="width:auto;padding:6px 12px">← Back</button>
+<label>Sabko Message Bhejo</label>
+<textarea id="msgText" rows="4" placeholder="Kal pani nahi aayega..."></textarea>
+<button onclick="sendAllMsg()">Sabko WhatsApp Karo</button>
+<p id="msgCount"></p>
+      <div id="invoicesBox" style="display:none" class="card">
+<h3>Invoices</h3><button onclick="showPage('dashBox')" style="width:auto;padding:6px 12px">← Back</button>
+<div id="invList"></div>
+<br><button onclick="showPage('dashBox')">Back Dashboard</button>
+      </div>
+<br><button onclick="showPage('dashBox')">Back Dashboard</button>
+    </div>
+    <div id="loadBox" style="display:none" class="card">
+<h3>Load / Unload</h3><button onclick="showPage('dashBox')" style="width:auto;padding:6px 12px">← Back</button>
+<label>Aaj Load Kiye (Full Jar)</label>
+<input id="loadFull" type="number" placeholder="Jaise 100">
+<label>Wapas Aaye (Empty Jar)</label>
+<input id="loadEmpty" type="number" placeholder="Jaise 90">
+<button onclick="saveLoad()">Save Load</button>
+<p id="loadInfo"></p>
+      <div id="businessBox" style="display:none" class="card">
+<h3>My Business</h3><button onclick="showPage('dashBox')" style="width:auto;padding:6px 12px">← Back</button>
+<img src="../banner.png" style="width:100%;border-radius:12px">
+<h2>MAHI WATER FILTER</h2>
+<h2>माही वॉटर फिल्टर</h2>
+<p>MAHI Water Filter - Shuddha Pani, Swachh Jeevan</p>
+<p>Juna Manjari Road, Samtanagar, Gangapur, Aurangabad 431109</p>
+<p>Complaint: 9860982535 | Second: 7378939298</p>
+<p>PhonePe: 9860982535</p>
+<p>Timing: 08:00 - 1:30</p>
+<img src="../qr.png" style="width:200px;height:200px;display:block;margin:10px auto">
+<p style="text-align:center"><b>Scan to Pay</b><br>PRAVIN HARISHCHANDRA KHAJEKAR</p>
+<br><button onclick="showPage('dashBox')">Back Dashboard</button>
+      </div>
+<br><button onclick="showPage('dashBox')">Back Dashboard</button>
+    </div>
   </div>
 <div id="paymentsBox" style="display:none" class="card">
 <h3>Payment Detail</h3><button onclick="showPage('dashBox')" style="width:auto;padding:6px 12px">← Back</button>
@@ -199,7 +240,7 @@ function doLogin(){
     var c=null;
     for(var i=0;i<S.customers.length;i++){ if(S.customers[i].mobile===m){ c=S.customers[i]; break; } }
     if(c){
-      document.getElementById('loginBox').style.display='none';
+      var ids=['dashBox','customersBox','singleBox','bulkBox','monthlyCardBox','messagesBox','paymentsBox','expensesBox','inventoryBox','employeesBox','settingsBox','reportsBox'];
       document.getElementById('dashBox').style.display='block';
       document.getElementById('userName').textContent=c.name;
       renderAll(); return;
@@ -208,7 +249,7 @@ function doLogin(){
   alert('Galat Mobile / PIN - Admin: 9860982535 / 9860, Staff: 9960389710 / 1234');
 }
 function showPage(id){
-  var ids=['dashBox','customersBox','bulkBox','paymentsBox','expensesBox','inventoryBox','employeesBox','settingsBox','reportsBox'];
+  var ids=['dashBox','customersBox','singleBox','bulkBox','monthlyCardBox','messagesBox','loadBox','invoicesBox','businessBox','paymentsBox','expensesBox','inventoryBox','employeesBox','settingsBox','reportsBox'];
   for(var i=0;i<ids.length;i++){ document.getElementById(ids[i]).style.display='none'; }
   document.getElementById(id).style.display='block';
   renderAll();
@@ -429,6 +470,13 @@ if(sc){
   tbl+='</table>';
   document.getElementById('mcCard').innerHTML='<b>'+c.name+'</b><br>Mahina: '+(m+1)+'/'+y+'<br>Total Jar: '+totalJar+'<br>Total: '+fmt(totalAmt)+'<br>Past Due: '+fmt(c.prev)+'<br>Amount to Pay: '+fmt(total(c))+'<br><br>'+tbl+'<br><button onclick="monthlyReport(\''+c.id+'\')">Monthly Bill Share Karo</button>';
   }
+  function sendAllMsg(){
+  var t=document.getElementById('msgText').value;
+  if(!t){ alert('Message likho!'); return; }
+  var msg='MAHI WATER FILTER\n\n'+t+'\n\n- MAHI WATER FILTER, Samtanagar, Gangapur';
+  document.getElementById('msgCount').innerHTML='Total: '+S.customers.length+' customer ko bhejna hai!';
+  window.open('https://wa.me/?text='+encodeURIComponent(msg),'_blank');
+  }
   function updateOffline(){
   var b=document.getElementById('offlineBadge');
   if(!b) return;
@@ -438,6 +486,32 @@ if(sc){
 window.addEventListener('online',updateOffline);
 window.addEventListener('offline',updateOffline);
 updateOffline();
+  function saveLoad(){
+  var f=Number(document.getElementById('loadFull').value||0);
+    var e=Number(document.getElementById('loadEmpty').value||0);
+S.inventory.full-=f; S.inventory.empty+=e;
+save(); renderAll();
+document.getElementById('loadInfo').innerHTML='Aaj Load: '+f+' Full | Wapas: '+e+' Empty | Baki Full: '+S.inventory.full;
+toast('Load save ho gaya!');
+  }
+    function renderInvoices(){
+  var el=document.getElementById('invList');
+  if(!el) return;
+  var h='';
+  for(var i=0;i<S.deliveries.length;i++){
+    var d=S.deliveries[i];
+    h+='<div class="custcard"><b>'+d.custName+'</b><br>Date: '+d.date+' | Del: '+d.delivered+' | Bill: '+fmt(d.bill)+' | Pay: '+fmt(d.pay)+'<br><button onclick="monthlyReport(\''+d.cust+'\')">Monthly Bill</button></div>';
+  }
+  if(!h) h='<p>Abhi koi Invoice nahi hai!</p>';
+  el.innerHTML=h;
+    }
 </script>  👈 SCRIPT BAND!
+  <div style="position:fixed;bottom:0;left:0;right:0;display:flex;background:#fff;border-top:1px solid #ddd;z-index:999">
+<button style="flex:1;background:#fff;color:#222" onclick="showPage('dashBox')">🏠<br>Home</button>
+<button style="flex:1;background:#fff;color:#222" onclick="showPage('bulkBox')">🚚<br>Deliveries</button>
+<button style="flex:1;background:#fff;color:#222" onclick="showPage('paymentsBox')">💰<br>Billing</button>
+<button style="flex:1;background:#fff;color:#222" onclick="showPage('messagesBox')">💬<br>WhatsApp</button>
+<button style="flex:1;background:#fff;color:#222" onclick="showPage('settingsBox')">⋯<br>More</button>
+  </div>
 </body>
 </html>
