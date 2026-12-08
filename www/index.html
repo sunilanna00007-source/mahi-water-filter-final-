@@ -144,6 +144,96 @@ document.getElementById('sDel').innerText=td;document.getElementById('sPay').inn
 let card='';let tot=0;for(let i=1;i<=31;i++){let v=(i==8?1:0);tot+=v;card+=`<span style="display:inline-block;width:30px;text-align:center;border:1px solid #ddd;margin:2px">${i}<br><b>${v}</b></span>`;}document.getElementById('cardTable').innerHTML=card;document.getElementById('cardTotal').innerText=tot;document.getElementById('cardAmt').innerText=tot*20;
 }
 render();makeMsg();
+  <!-- ===== 1. LOGIN WALA CODE ===== -->
+<div id="loginBox" style="position:fixed;top:0;left:0;right:0;bottom:0;background:#00A8E0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px">
+<div style="background:#fff;padding:20px;border-radius:16px;width:100%;max-width:360px;text-align:center">
+<h2>💧 MAHI WATER FILTER</h2>
+<p>Juna Manjri Road, Samta Nagar, Gangapur</p>
+<h3>🔐 Login Karo</h3>
+<input id="loginMob" placeholder="ID / Mobile Number Taka">
+<select id="loginRole">
+<option value="admin">Admin Login</option>
+<option value="staff">Staff Login</option>
+<option value="customer">Customer Login</option>
+</select>
+<input id="loginPass" type="password" placeholder="Password Taka">
+<button class="btn" onclick="doLogin()">Login</button>
+<p style="font-size:12px;text-align:left;background:#f5f5f5;padding:10px;border-radius:8px">
+<b>Admin:</b> ID 9860982535 / Pass 1234<br>
+<b>Staff 1:</b> ID 9960389710 / Pass 1111<br>
+<b>Staff 2:</b> ID 8208383861 / Pass 2222<br>
+<b>Customer:</b> ID Apna Mobile / Pass 0000
+</p>
+</div>
+</div>
+<script>
+function doLogin(){
+let mob=document.getElementById('loginMob').value.trim();
+let r=document.getElementById('loginRole').value;
+let p=document.getElementById('loginPass').value.trim();
+if(r=='admin'){
+if(mob!='9860982535'||p!='1234') return alert('Admin ID ya Password Chukicha Ahe!');
+document.getElementById('loginBox').style.display='none';
+alert('Admin Login Zala! Welcome'); return;
+}
+if(r=='staff'&&mob=='9960389710'){
+if(p!='1111') return alert('Staff 1 cha Password 1111 Ahe');
+document.getElementById('loginBox').style.display='none';
+alert('Staff 1 Login Zala!'); show('del'); return;
+}
+if(r=='staff'&&mob=='8208383861'){
+if(p!='2222') return alert('Staff 2 cha Password 2222 Ahe');
+document.getElementById('loginBox').style.display='none';
+alert('Staff 2 Login Zala!'); show('del'); return;
+}
+if(r=='staff') return alert('Staff ID 9960389710 ya 8208383861 Taka');
+if(r=='customer'){
+if(p!='0000') return alert('Customer Password 0000 Ahe');
+document.getElementById('loginBox').style.display='none';
+alert('Customer Login Zala!'); show('card'); return;
+}
+}
+</script>
+
+<!-- ===== 2. BULK DELIVERY WALA CODE - Screenshot Jaisa ===== -->
+<script>
+let bulkData={};
+function renderBulk(){
+let h='';
+customers.forEach((c,i)=>{
+let d=bulkData[i]||{del:0,rec:0,pay:0,mode:'Cash'};bulkData[i]=d;
+h+=`<div class="card" style="border:2px solid #ffcccc">
+<p style="color:green;margin:0"><b>New Delivery</b></p>
+<p style="font-size:20px;margin:2px"><b>${c.name}</b></p>
+<p style="margin:2px;color:#666">${c.mob} | ${c.addr||'Gangapur'}</p>
+<p>Create transaction for Dec 08, 2026.</p>
+<p><b>पाणी जार</b> Unbalance Jar:- ${c.jar} &nbsp; Rate:- 20.0/- &nbsp; Baki:- ₹${c.baki}</p>
+<hr>
+<p><b>Jar Dile:</b> <button onclick="chg(${i},'del',-1)">-</button> <b style="font-size:18px">${d.del}</b> <button onclick="chg(${i},'del',1)">+</button> <span style="color:#999">Kitne Jar Diye</span></p>
+<p><b>Jar Ghetle:</b> <button onclick="chg(${i},'rec',-1)">-</button> <b style="font-size:18px">${d.rec}</b> <button onclick="chg(${i},'rec',1)">+</button> <span style="color:#999">Kitne Khali Liye</span></p>
+<p><b>Paise Dile:</b> <button onclick="chgPay(${i},-20)">-</button> <b style="font-size:18px">₹${d.pay}</b> <button onclick="chgPay(${i},20)">+</button> <select onchange="bulkData[${i}].mode=this.value" style="width:100px;display:inline-block"><option>Cash</option><option>Online</option><option>UPI</option></select></p>
+<p style="background:#e8f5e9;padding:8px;border-radius:8px"><b>Total:</b> ${d.del} x 20 = ₹${d.del*20} | Paise Mile ₹${d.pay} | Baki: ₹${c.baki + d.del*20 - d.pay}</p>
+</div>`;
+});
+let el=document.getElementById('bulkList');
+if(el) el.innerHTML=h;
+}
+function chg(i,k,v){bulkData[i][k]=Math.max(0,(bulkData[i][k]||0)+v);renderBulk();}
+function chgPay(i,v){bulkData[i].pay=Math.max(0,(bulkData[i].pay||0)+v);renderBulk();}
+function resetBulk(){bulkData={};renderBulk();}
+function submitBulk(){
+let cnt=0;
+customers.forEach((c,i)=>{let d=bulkData[i];if(d&&(d.del>0||d.pay>0)){dels.push({c:c.name,q:d.del,r:d.rec,shift:'Morning',date:'08/12/2026'});if(d.pay>0) pays.push({c:c.name,a:d.pay,mode:d.mode,by:'Mahi Water Filter',date:'08/12/2026'});c.jar=c.jar+d.del-d.rec;c.baki=c.baki+d.del*20-d.pay;cnt++;}});
+save();render();alert(cnt+' Customer chi Entry Submit Zali!');
+}
+function shareBulk(){
+let txt='Namaskar 🙏 Mahi Water Filter\nTarikh: 08/12/2026\n';
+customers.forEach((c,i)=>{let d=bulkData[i];if(d&&(d.del>0||d.pay>0)){txt+=`${c.name} - Jar Dile: ${d.del}, Jar Ghetle: ${d.rec}, Paise Dile: ₹${d.pay} (${d.mode}), Baki: ₹${c.baki}\n`;}});
+txt+='Thank You - Mahi Water Filter, PhonePe: 9860982535';
+window.open('https://wa.me/?text='+encodeURIComponent(txt),'_blank');
+}
+function setTab(t){if(t=='bulk') renderBulk();}
+</script>
 </script>
 </body>
 </html>
