@@ -154,32 +154,29 @@ document.getElementById('sDel').innerText=td;document.getElementById('sPay').inn
 let card='';let tot=0;for(let i=1;i<=31;i++){let v=(i==8?1:0);tot+=v;card+=`<span style="display:inline-block;width:30px;text-align:center;border:1px solid #ddd;margin:2px">${i}<br><b>${v}</b></span>`;}document.getElementById('cardTable').innerHTML=card;document.getElementById('cardTotal').innerText=tot;document.getElementById('cardAmt').innerText=tot*20;
 }
 render();makeMsg();
-<script>
+  <script>
 function doLogin(){
 let mob=document.getElementById('loginMob').value.trim();
 let r=document.getElementById('loginRole').value;
 let p=document.getElementById('loginPass').value.trim();
-if(r=='admin'){
-if(mob!='9860982535'||p!='1234') return alert('Admin ID ya Password Chukicha Ahe!');
+if(!mob || !p){ alert('ID aur Password Taka'); return; }
+if(r=='admin' && mob=='9860982535' && p=='1234'){
 document.getElementById('loginBox').style.display='none';
-alert('Admin Login Zala! Welcome'); return;
+alert('Admin Login Zala!'); return;
 }
-if(r=='staff'&&mob=='9960389710'){
-if(p!='1111') return alert('Staff 1 cha Password 1111 Ahe');
+if(r=='staff' && mob=='9960389710' && p=='1111'){
 document.getElementById('loginBox').style.display='none';
 alert('Staff 1 Login Zala!'); show('del'); return;
 }
-if(r=='staff'&&mob=='8208383861'){
-if(p!='2222') return alert('Staff 2 cha Password 2222 Ahe');
+if(r=='staff' && mob=='8208383861' && p=='2222'){
 document.getElementById('loginBox').style.display='none';
 alert('Staff 2 Login Zala!'); show('del'); return;
 }
-if(r=='staff') return alert('Staff ID 9960389710 ya 8208383861 Taka');
-if(r=='customer'){
-if(p!='0000') return alert('Customer Password 0000 Ahe');
+if(r=='customer' && p=='0000'){
 document.getElementById('loginBox').style.display='none';
 alert('Customer Login Zala!'); show('card'); return;
 }
+alert('ID ya Password Chukicha Ahe!');
 }
 </script>
 
@@ -232,7 +229,7 @@ function setTab(t){if(t=='bulk') renderBulk();}
 <select id="loginRole"><option value="admin">Admin Login</option><option value="staff">Staff Login</option><option value="customer">Customer Login</option></select>
 <input id="loginPass" type="password" placeholder="Password Taka">
 <button class="btn" onclick="doLogin()">Login</button>
-<p style="font-size:12px;text-align:left;background:#f5f5f5;padding:10px;border-radius:8px">
+< style="font-size:12px;text-align:left;background:#f5f5f5;padding:10px;border-radius:8px">
 <b>Admin:</b> 9860982535 / 1234<br>
 <b>Staff 1:</b> 9960389710 / 1111<br>
 <b>Staff 2:</b> 8208383861 / 2222<br>
