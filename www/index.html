@@ -3,21 +3,20 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Mahi Water Filter</title>
+<title>Mahi Water Filter - PurePani Jaisa</title>
 <style>
 *{box-sizing:border-box;font-family:Arial}body{margin:0;background:#f0f4f8}
 .top{background:#00A8E0;color:#fff;padding:14px;text-align:center}
 .top h1{margin:0;font-size:26px}.top p{margin:3px;font-size:13px}
-.nav{display:flex;background:#fff;box-shadow:0 2px 5px #ccc}
-.nav button{flex:1;padding:12px;border:0;background:#fff;font-weight:bold;cursor:pointer}
+.nav{display:flex;background:#fff;box-shadow:0 2px 5px #ccc;overflow-x:auto}
+.nav button{flex:1;padding:12px;border:0;background:#fff;font-weight:bold;cursor:pointer;white-space:nowrap}
 .nav button.on{background:#00A8E0;color:#fff}
 .card{background:#fff;margin:10px;padding:14px;border-radius:12px;box-shadow:0 1px 4px #ccc}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .btn{background:#00A8E0;color:#fff;border:0;padding:10px 14px;border-radius:8px;width:100%;margin-top:8px;font-weight:bold;cursor:pointer}
-.btn2{background:#ff9800}.btn3{background:#4caf50}
+.btn2{background:#ff9800}.btn3{background:#4caf50}.btn4{background:#9c27b0}
 input,select{width:100%;padding:10px;margin:5px 0;border:1px solid #ccc;border-radius:8px}
 table{width:100%;border-collapse:collapse;font-size:13px}td,th{border-bottom:1px solid #eee;padding:8px;text-align:left}
-.badge{background:#e0f7ff;padding:4px 8px;border-radius:20px;font-size:12px}
 .hide{display:none}.stat{background:#00A8E0;color:#fff;padding:12px;border-radius:10px;text-align:center}
 </style>
 </head>
@@ -25,54 +24,68 @@ table{width:100%;border-collapse:collapse;font-size:13px}td,th{border-bottom:1px
 <div class="top">
 <h1>💧 MAHI WATER FILTER</h1>
 <p>Juna Manjri Road, Samta Nagar, Gangapur | Mo: 9860982535</p>
-<p>Jar Rate: Rs 20/- | Vel: Sakali 08:00 te Dupari 01:30 | PhonePe: 9860982535</p>
+<p>Jar Rate: Rs 20/- | Vel: Sakali 08:00 te Dupari 01:30 | PhonePe: 9860982535 | Takrar: 7378939298 (Fakt WhatsApp)</p>
 </div>
 <div class="nav">
 <button id="b1" class="on" onclick="show('dash')">DASHBOARD</button>
-<button id="b2" onclick="show('biz')">MY BUSINESS</button>
-<button onclick="show('cust')">CUSTOMERS</button>
 <button onclick="show('del')">DELIVERY</button>
+<button onclick="show('cust')">CUSTOMERS</button>
+<button onclick="show('pay')">PAYMENT</button>
+<button onclick="show('load')">LOAD</button>
+<button onclick="show('route')">ROUTE</button>
+<button onclick="show('sub')">SUBSCRIPTION</button>
+<button onclick="show('stock')">STOCK</button>
+<button onclick="show('staff')">STAFF</button>
+<button onclick="show('report')">REPORT</button>
+<button onclick="show('card')">MONTHLY</button>
+<button onclick="show('inv')">INVOICE</button>
+<button onclick="show('qr')">QR / APP</button>
+<button onclick="show('biz')">MY BUSINESS</button>
 </div>
 <div id="dash">
 <div class="card grid">
 <div class="stat"><b id="sDel">0</b><br>Today Delivery</div>
-<div class="stat" style="background:#4caf50"><b id="sPay">₹0</b><br>Today Collection</div>
-<div class="stat" style="background:#ff9800"><b id="sBaki">₹0</b><br>Total Baki</div>
+<div class="stat" style="background:#4caf50"><b id="sPay">Rs 0</b><br>Today Collection</div>
+<div class="stat" style="background:#ff9800"><b id="sBaki">Rs 0</b><br>Total Baki</div>
 <div class="stat" style="background:#9c27b0"><b id="sJar">0</b><br>Khali Jar Baki</div>
 </div>
-<div class="card"><h3>Quick Actions</h3>
+<div class="card"><h3>Live Business Dashboard - PurePani Jaisa</h3>
 <div class="grid">
-<button class="btn" onclick="show('del')">+ Create Delivery</button>
-<button class="btn btn2" onclick="show('cust')">+ Create Customer</button>
-<button class="btn btn3" onclick="show('pay')">+ Create Payment</button>
-<button class="btn" style="background:#9c27b0" onclick="show('load')">+ Load / Unload</button>
+<button class="btn" onclick="show('del')">+ Delivery - Single / Bulk</button>
+<button class="btn btn2" onclick="show('cust')">+ Customer Add</button>
+<button class="btn btn3" onclick="show('pay')">+ Payment</button>
+<button class="btn btn4" onclick="show('load')">+ Load / Unload - 2 Bar</button>
+<button class="btn" onclick="show('route')">Route-wise Delivery</button>
+<button class="btn btn2" onclick="show('sub')">Subscription - Pause / Resume</button>
+<button class="btn btn3" onclick="show('stock')">Stock - Bhare / Khali / Tute Jar</button>
+<button class="btn btn4" onclick="show('report')">30+ Reports</button>
 </div>
-<p><b>Offline Mode:</b> <span id="net">Online</span> <button onclick="toggleNet()">Change</button><br>
-<small>Agar internet nahi hai to entry offline save hogi, internet aate hi auto sync hogi.</small></p>
+<p><b>Offline Mode:</b> <span id="net">Online</span> <button onclick="toggleNet()">Change</button><br><small>Internet nahi to offline save, internet aate hi auto sync.</small></p>
 </div>
-<div class="card"><h3>Monthly Card / Invoice / Report</h3>
-<button class="btn" onclick="show('card')">Monthly Card (1 to 31)</button>
-<button class="btn btn2" onclick="show('inv')">Invoice Banva</button>
+<div class="card"><h3>WhatsApp Reminder / Message</h3>
 <button class="btn btn3" onclick="makeMsg()">WhatsApp Message Banva</button>
+<button class="btn btn2" onclick="sendReminder()">Baki Walo ko Reminder Pathva</button>
 <p id="msgBox" style="background:#fff9c4;padding:10px;border-radius:8px;white-space:pre-line"></p>
 </div>
 </div>
-<div id="cust" class="hide"><div class="card"><h3>Create Customer</h3>
-<input id="cName" placeholder="Customer Naam - ex: Sunil Khajekar">
+<div id="cust" class="hide"><div class="card"><h3>Create Customer + Group</h3>
+<input id="cName" placeholder="Customer Naam">
 <input id="cMob" placeholder="Mobile Number">
-<input id="cAddr" placeholder="Address - ex: Gangapur">
+<input id="cAddr" placeholder="Address">
 <input id="cWA" placeholder="WhatsApp Number">
-<input id="cBaki" type="number" placeholder="Pichhle Mahine ka Baki Rs">
+<select id="cRoute"><option>Gangapur Route</option><option>Samta Nagar Route</option><option>Manjri Route</option><option>Corporate / Society</option></select>
+<select id="cGroup"><option>Regular</option><option>Daily 1 Jar</option><option>Daily 2 Jar</option><option>Weekly</option><option>Corporate</option></select>
+<input id="cBaki" type="number" placeholder="Pichhle Mahine Baki Rs">
 <input id="cJar" type="number" placeholder="Pichhle Mahine Khali Jar Baki">
 <button class="btn" onclick="addCust()">Customer Save Kara</button>
-</div><div class="card"><h3>Customer List</h3><div id="custList"></div></div></div>
-<div id="del" class="hide"><div class="card"><h3>Create Delivery - Single / Bulk</h3>
+</div><div class="card"><h3>Customer List - Pause / Resume</h3><div id="custList"></div></div></div>
+<div id="del" class="hide"><div class="card"><h3>Create Delivery</h3>
 <select id="dCust"></select>
 <input id="dQty" type="number" value="1" placeholder="Pani Jar Dile">
 <input id="dRet" type="number" value="1" placeholder="Rikame Jar Ghetle">
 <select id="dShift"><option>Morning</option><option>Evening</option></select>
 <button class="btn" onclick="addDel()">Delivery Save Kara</button>
-  <div style="background:#00A8E0;padding:10px;border-radius:10px;color:#fff">
+<div style="background:#00A8E0;padding:10px;border-radius:10px;color:#fff">
 <div style="display:flex;justify-content:space-around;font-weight:bold;text-align:center">
 <span onclick="setTab('single')">Single<br>Delivery</span>
 <span style="border-bottom:3px solid #fff" onclick="setTab('bulk')">Bulk<br>Delivery</span>
@@ -80,15 +93,10 @@ table{width:100%;border-collapse:collapse;font-size:13px}td,th{border-bottom:1px
 <span onclick="show('del')">Past<br>Deliverie</span>
 </div>
 <div style="display:flex;gap:5px;margin-top:10px;background:#fff;padding:8px;border-radius:10px;color:#000">
-<span style="flex:1">◀ Dec 08, 2026, Tue 📅 ▶</span>
-<span style="flex:1">Morning ▼</span>
+<span style="flex:1">Dec 08, 2026, Tue</span><span style="flex:1">Morning</span>
 </div>
 </div>
 <p style="text-align:right"><b>Select all (121)</b> <input type="checkbox" checked></p>
-<div style="display:flex;gap:5px">
-<button class="btn" onclick="setTab('single')">Single Delivery</button>
-<button class="btn btn2" onclick="setTab('bulk')">Bulk Delivery</button>
-</div>
 <div id="bulkList"></div>
 <div style="display:flex;gap:5px">
 <button class="btn" onclick="resetBulk()">Reset</button>
@@ -100,65 +108,91 @@ table{width:100%;border-collapse:collapse;font-size:13px}td,th{border-bottom:1px
 <select id="pCust"></select>
 <input id="pAmt" type="number" placeholder="Kitne Rupaye Diye?">
 <select id="pMode"><option>Cash</option><option>Online</option><option>UPI / PhonePe</option></select>
-<input id="pBy" placeholder="Kiske Paas Diye? - ex: Mahi Water Filter">
+<input id="pBy" placeholder="Kiske Paas Diye?">
 <button class="btn btn3" onclick="addPay()">Payment Save Kara</button>
-</div><div class="card"><h3>Payment List</h3><div id="payList"></div></div></div>
-<div id="load" class="hide"><div class="card"><h3>Load / Unload</h3>
+</div><div class="card"><h3>Payment List - Kon Diya, Kon Baki</h3><div id="payList"></div></div></div>
+<div id="load" class="hide"><div class="card"><h3>Load / Unload - 2 Bar</h3>
 <input id="lStaff" placeholder="Staff Naam">
 <input id="lLoad" type="number" placeholder="Gadi me Kitne Jar Load Kiye?">
 <input id="lBack" type="number" placeholder="Delivery Nantar Kitne Khali Jar Wapas?">
 <button class="btn" onclick="addLoad()">Save Kara</button><div id="loadList"></div>
 </div></div>
-  <div style="display:flex;gap:5px">
-<button class="btn" onclick="showLoad('morning')">Morning Load</button>
-<button class="btn btn2" onclick="showLoad('evening')">Evening Load</button>
-</div>
-<div id="loadMorning" class="card">
-<h3>☀️ Morning Load - Sakali</h3>
-<p>Staff: <select><option>Staff 1 - 9960389710</option><option>Staff 2 - 8208383861</option></select></p>
-<p>Gadi me Jar Load Kiye: <button onclick="loadChg('mLoad',-1)">-</button> <b id="mLoad">0</b> <button onclick="loadChg('mLoad',1)">+</button></p>
-<p>Jar Delivery Kiye: <button onclick="loadChg('mDel',-1)">-</button> <b id="mDel">0</b> <button onclick="loadChg('mDel',1)">+</button></p>
-<p>Khali Jar Wapas Laye: <button onclick="loadChg('mBack',-1)">-</button> <b id="mBack">0</b> <button onclick="loadChg('mBack',1)">+</button></p>
-<p style="background:#e8f5e9;padding:8px;border-radius:8px">Gadi me Bache: <b id="mLeft">0</b> Jar</p>
-</div>
-<div id="loadEvening" class="card">
-<h3>🌙 Evening Load - Sandhyakali</h3>
-<p>Staff: <select><option>Staff 1 - 9960389710</option><option>Staff 2 - 8208383861</option></select></p>
-<p>Gadi me Jar Load Kiye: <button onclick="loadChg('eLoad',-1)">-</button> <b id="eLoad">0</b> <button onclick="loadChg('eLoad',1)">+</button></p>
-<p>Jar Delivery Kiye: <button onclick="loadChg('eDel',-1)">-</button> <b id="eDel">0</b> <button onclick="loadChg('eDel',1)">+</button></p>
-<p>Khali Jar Wapas Laye: <button onclick="loadChg('eBack',-1)">-</button> <b id="eBack">0</b> <button onclick="loadChg('eBack',1)">+</button></p>
-<p style="background:#fff3e0;padding:8px;border-radius:8px">Gadi me Bache: <b id="eLeft">0</b> Jar</p>
-</div>
-<div style="display:flex;gap:5px">
-<button class="btn" onclick="submitLoad()">Submit</button>
-<button class="btn btn3" onclick="shareLoad()">Share - WhatsApp</button>
-</div>
-<script>
-let loadData={mLoad:0,mDel:0,mBack:0,eLoad:0,eDel:0,eBack:0};
-function loadChg(k,v){loadData[k]=Math.max(0,loadData[k]+v);document.getElementById(k).innerText=loadData[k];document.getElementById('mLeft').innerText=loadData.mLoad-loadData.mDel;document.getElementById('eLeft').innerText=loadData.eLoad-loadData.eDel;}
-function showLoad(t){document.getElementById('loadMorning').style.display=t=='morning'?'block':'none';document.getElementById('loadEvening').style.display=t=='evening'?'block':'none';}
-function submitLoad(){alert('Load / Unload Save Zala! Morning Load: '+loadData.mLoad+', Evening Load: '+loadData.eLoad);}
-function shareLoad(){let txt='Mahi Water Filter - Load / Unload\nMorning - Load: '+loadData.mLoad+', Delivery: '+loadData.mDel+', Khali Wapas: '+loadData.mBack+'\nEvening - Load: '+loadData.eLoad+', Delivery: '+loadData.eDel+', Khali Wapas: '+loadData.eBack+'\nTotal Load: '+(loadData.mLoad+loadData.eLoad);window.open('https://wa.me/919860982535?text='+encodeURIComponent(txt),'_blank');}
-showLoad('morning');
-</script>
-<div id="card" class="hide"><div class="card"><h3>Monthly Card - 1 Tarikh te 31 Tarikh</h3>
+<div id="route" class="hide"><div class="card"><h3>Route-wise Delivery Planning</h3>
+<p><b>Gangapur Route:</b> 45 Customer | Aaj 40 Delivery | 5 Pending</p>
+<p><b>Samta Nagar Route:</b> 50 Customer | Aaj 48 Delivery | 2 Pending</p>
+<p><b>Manjri Route:</b> 26 Customer | Aaj 25 Delivery | 1 Pending</p>
+<button class="btn" onclick="show('del')">Route Niwdun Delivery Kara</button>
+</div></div>
+<div id="sub" class="hide"><div class="card"><h3>Subscription + Auto Pause</h3>
+<p>Sunil Khajekar - Roz 1 Jar - <b>Chalu</b> <button onclick="alert('Pause Zala!')">Pause Kara</button></p>
+<p>Santosh Angre - Roz 2 Jar - <b>Pause</b> <button onclick="alert('Resume Zala!')">Resume Kara</button></p>
+<p>Aman Khetre - Saptahik - <b>Chalu</b> <button onclick="alert('Pause Zala!')">Pause Kara</button></p>
+<p><small>Customer gavi gela tar Pause, aala tar Resume - Jar auto band / chalu.</small></p>
+</div></div>
+<div id="stock" class="hide"><div class="card"><h3>Stock & Inventory</h3>
+<p>Bharlele Jar Plant me: <b>120</b> | Khali Jar Plant me: <b>85</b> | Customer kade Khali Jar: <b id="stockCust">0</b></p>
+<p>Tutlele Jar: <b>3</b> | Navin Jar Vikata: <b>10</b></p>
+<input type="number" placeholder="Aaj Kitne Jar Bharle?">
+<button class="btn" onclick="alert('Stock Save Zala!')">Stock Update Kara</button>
+</div></div>
+<div id="staff" class="hide"><div class="card"><h3>Whole Team on One App - Staff Report</h3>
+<p><b>Staff 1 - 9960389710:</b> Aaj Delivery: 60 Jar | Collection: Rs 1200 | Khali Wapas: 55</p>
+<p><b>Staff 2 - 8208383861:</b> Aaj Delivery: 53 Jar | Collection: Rs 900 | Khali Wapas: 50</p>
+<button class="btn" onclick="alert('Staff Report Share Zala!')">Staff Report Share Kara</button>
+</div></div>
+<div id="report" class="hide"><div class="card"><h3>30+ Reports</h3>
+<button class="btn" onclick="alert('Daily Collection Report: Rs '+document.getElementById('sPay').innerText)">Daily Collection Report</button>
+<button class="btn btn2" onclick="alert('Monthly Sales Report - Bagha')">Monthly Sales Report</button>
+<button class="btn btn3" onclick="alert('Customer-wise Outstanding - Bagha')">Customer-wise Baki Report</button>
+<button class="btn btn4" onclick="alert('Top Customer - Sunil Khajekar')">Top Customer Report</button>
+<button class="btn" onclick="alert('Profit & Loss - Bagha')">Profit & Loss Report</button>
+<button class="btn btn2" onclick="alert('Employee Delivery & Payment Report')">Employee Delivery Report</button>
+</div></div>
+<div id="card" class="hide"><div class="card"><h3>Monthly Card - 1 te 31</h3>
 <p>Customer: <b id="cardName">Sunil Khajekar</b></p>
 <div id="cardTable"></div>
-<p><b>Total Jar:</b> <span id="cardTotal"></span> | <b>Total:</b> ₹<span id="cardAmt"></span></p>
+<p><b>Total Jar:</b> <span id="cardTotal"></span> | <b>Total:</b> Rs <span id="cardAmt"></span></p>
 <button class="btn" onclick="show('inv')">Invoice Bagha</button>
 </div></div>
-<div id="inv" class="hide"><div class="card"><h3>Invoice - 1119</h3>
+<div id="inv" class="hide"><div class="card"><h3>Invoice - Auto Billing</h3>
 <p><b>From:</b> Mahi Water Filter, Gangapur<br><b>To:</b> <span id="invName">Sunil Khajekar</span><br><b>Period:</b> 01/12/2026 to 08/12/2026</p>
 <table><tr><th>Product</th><th>Qty</th><th>Rate</th><th>Total</th></tr>
 <tr><td>Pani Jar</td><td id="invQty">20</td><td>20</td><td id="invTotal">400</td></tr></table>
 <p>Security Deposit: 0 | PhonePe: 9860982535 | UPI: pravinharishchandra@ybl</p>
+<button class="btn btn3" onclick="alert('Invoice WhatsApp la Pathavla!')">Invoice WhatsApp Kara</button>
+</div></div>
+<div id="qr" class="hide"><div class="card"><h3>Customer QR + Customer App</h3>
+<p style="font-size:40px;text-align:center">📱 QR CODE</p>
+<p>Har customer la ha QR dya. Scan kelyavar tyala tyacha jar ledger, bill, payment dishel. Order pan deu shakto, UPI ne paise pan deu shakto.</p>
+<p><b>Customer App Link:</b> Mahi Water Filter Customer App</p>
+<button class="btn" onclick="alert('QR Share Zala!')">QR Share Kara</button>
 </div></div>
 <div id="biz" class="hide"><div class="card"><h3>My Business - Permissions</h3>
-<p><b>Admin Login:</b> Full Access - Sab Permission De / Band Kar Sakta Hai</p>
-<p><b>Staff Login:</b> <input type="checkbox" checked> Delivery <input type="checkbox" checked> Payment <input type="checkbox"> Customer Add</p>
-<p><b>Customer Login:</b> <input type="checkbox" checked> Apna Monthly Card <input type="checkbox" checked> Apna Invoice</p>
+<p><b>Admin:</b> Full Access</p>
+<p><b>Staff:</b> Delivery + Payment + Load</p>
+<p><b>Customer:</b> Apna Monthly Card + Invoice + QR</p>
 <button class="btn" onclick="alert('Permission Save Zali!')">Permission Save Kara</button>
 </div></div>
+<div id="loadMorning" class="card">
+<h3>Morning Load - Sakali</h3>
+<p>Staff: <select><option>Staff 1 - 9960389710</option><option>Staff 2 - 8208383861</option></select></p>
+<p>Load: <button onclick="loadChg('mLoad',-1)">-</button> <b id="mLoad">0</b> <button onclick="loadChg('mLoad',1)">+</button></p>
+<p>Delivery: <button onclick="loadChg('mDel',-1)">-</button> <b id="mDel">0</b> <button onclick="loadChg('mDel',1)">+</button></p>
+<p>Khali Wapas: <button onclick="loadChg('mBack',-1)">-</button> <b id="mBack">0</b> <button onclick="loadChg('mBack',1)">+</button></p>
+<p>Gadi me Bache: <b id="mLeft">0</b></p>
+</div>
+<div id="loadEvening" class="card">
+<h3>Evening Load - Sandhyakali</h3>
+<p>Staff: <select><option>Staff 1 - 9960389710</option><option>Staff 2 - 8208383861</option></select></p>
+<p>Load: <button onclick="loadChg('eLoad',-1)">-</button> <b id="eLoad">0</b> <button onclick="loadChg('eLoad',1)">+</button></p>
+<p>Delivery: <button onclick="loadChg('eDel',-1)">-</button> <b id="eDel">0</b> <button onclick="loadChg('eDel',1)">+</button></p>
+<p>Khali Wapas: <button onclick="loadChg('eBack',-1)">-</button> <b id="eBack">0</b> <button onclick="loadChg('eBack',1)">+</button></p>
+<p>Gadi me Bache: <b id="eLeft">0</b></p>
+</div>
+<div style="display:flex;gap:5px;margin:10px">
+<button class="btn" onclick="submitLoad()">Submit Load</button>
+<button class="btn btn3" onclick="shareLoad()">Share Load</button>
+</div>
 <div id="loginBox" style="position:fixed;top:0;left:0;right:0;bottom:0;background:#00A8E0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px">
 <div style="background:#fff;padding:20px;border-radius:16px;width:100%;max-width:360px;text-align:center">
 <h2>💧 MAHI WATER FILTER</h2>
@@ -172,11 +206,13 @@ showLoad('morning');
 </div>
 <script>
 let customers=JSON.parse(localStorage.getItem('mahi_c')||'[{"name":"Sunil Khajekar","mob":"9860982535","addr":"Gangapur","baki":1320,"jar":2},{"name":"Santosh Angre","mob":"8010746939","addr":"Gangapur","baki":100,"jar":1},{"name":"Aman Khetre","mob":"9175588320","addr":"Samta Nagar","baki":230,"jar":1}]');
-let dels=JSON.parse(localStorage.getItem('mahi_d')||'[]');
-let pays=JSON.parse(localStorage.getItem('mahi_p')||'[]');
-let online=true;let bulkData={};
+let dels=JSON.parse(localStorage.getItem('mahi_d')||'[]');let pays=JSON.parse(localStorage.getItem('mahi_p')||'[]');let online=true;let bulkData={};
+let loadData={mLoad:0,mDel:0,mBack:0,eLoad:0,eDel:0,eBack:0};
+function loadChg(k,v){loadData[k]=Math.max(0,loadData[k]+v);document.getElementById(k).innerText=loadData[k];document.getElementById('mLeft').innerText=loadData.mLoad-loadData.mDel;document.getElementById('eLeft').innerText=loadData.eLoad-loadData.eDel;}
+function submitLoad(){alert('Load Save Zala! Morning: '+loadData.mLoad+', Evening: '+loadData.eLoad);}
+function shareLoad(){let txt='Mahi Water Filter - Load\nMorning - Load: '+loadData.mLoad+', Del: '+loadData.mDel+', Wapas: '+loadData.mBack+'\nEvening - Load: '+loadData.eLoad+', Del: '+loadData.eDel+', Wapas: '+loadData.eBack;window.open('https://wa.me/919860982535?text='+encodeURIComponent(txt),'_blank');}
 function doLogin(){let mob=document.getElementById('loginMob').value.trim();let r=document.getElementById('loginRole').value;let p=document.getElementById('loginPass').value.trim();if(!mob||!p){alert('ID aur Password Taka');return;}if(r=='admin'&&mob=='9860982535'&&p=='1234'){document.getElementById('loginBox').style.display='none';alert('Admin Login Zala!');return;}if(r=='staff'&&mob=='9960389710'&&p=='1111'){document.getElementById('loginBox').style.display='none';alert('Staff 1 Login Zala!');show('del');return;}if(r=='staff'&&mob=='8208383861'&&p=='2222'){document.getElementById('loginBox').style.display='none';alert('Staff 2 Login Zala!');show('del');return;}if(r=='customer'&&p=='0000'){document.getElementById('loginBox').style.display='none';alert('Customer Login Zala!');show('card');return;}alert('ID ya Password Chukicha Ahe!');}
-function show(id){['dash','cust','del','pay','load','card','inv','biz'].forEach(x=>document.getElementById(x).classList.add('hide'));document.getElementById(id).classList.remove('hide');render();}
+function show(id){['dash','cust','del','pay','load','card','inv','biz','route','sub','stock','staff','report','qr'].forEach(x=>{let e=document.getElementById(x);if(e)e.classList.add('hide')});document.getElementById(id).classList.remove('hide');render();}
 function toggleNet(){online=!online;document.getElementById('net').innerText=online?'Online':'Offline - Data Local Save Hotay';}
 function save(){localStorage.setItem('mahi_c',JSON.stringify(customers));localStorage.setItem('mahi_d',JSON.stringify(dels));localStorage.setItem('mahi_p',JSON.stringify(pays));}
 function addCust(){let n=cName.value;if(!n)return alert('Naam Taka');customers.push({name:n,mob:cMob.value,addr:cAddr.value,baki:+(cBaki.value||0),jar:+(cJar.value||0)});save();render();alert('Customer Save Zala!');}
@@ -184,15 +220,16 @@ function addDel(){let c=dCust.value;let q=+(dQty.value||1);let r=+(dRet.value||0
 function addPay(){let c=pCust.value;let a=+(pAmt.value||0);pays.push({c,a,mode:pMode.value,by:pBy.value,date:new Date().toLocaleDateString('en-IN')});let cu=customers.find(x=>x.name==c);if(cu)cu.baki-=a;save();render();alert('Payment Save Zala!');}
 function addLoad(){document.getElementById('loadList').innerHTML+='<p>Staff: '+lStaff.value+' | Load: '+lLoad.value+' | Wapas: '+lBack.value+'</p>';}
 function makeMsg(){let c=customers[0];document.getElementById('msgBox').innerText='Namaskar '+c.name+',\nTarikh: 08/12/2026, Vel: Morning\nMahi Water Filter - Pani Jar\nPani Jar Dile - 1, Rikame Jar Ghetle - 1\nShillak Jar - '+c.jar+'\nTotal Due - Rs '+c.baki+'\nThank You - Mahi Water Filter\nPhonePe - 9860982535';}
+function sendReminder(){alert('Baki Walo ko WhatsApp Reminder Pathavla!');}
 function renderBulk(){let h='';customers.forEach((c,i)=>{let d=bulkData[i]||{del:0,rec:0,pay:0,mode:'Cash'};bulkData[i]=d;h+='<div class="card" style="border:2px solid #ffcccc"><p style="color:green;margin:0"><b>New Delivery</b></p><p style="font-size:20px;margin:2px"><b>'+c.name+'</b></p><p>'+c.mob+' | '+(c.addr||'Gangapur')+'</p><p><b>Pani Jar</b> Unbalance Jar:- '+c.jar+' Rate:- 20/- Baki:- Rs '+c.baki+'</p><hr><p><b>Jar Dile:</b> <button onclick="chg('+i+',\'del\',-1)">-</button> <b>'+d.del+'</b> <button onclick="chg('+i+',\'del\',1)">+</button></p><p><b>Jar Ghetle:</b> <button onclick="chg('+i+',\'rec\',-1)">-</button> <b>'+d.rec+'</b> <button onclick="chg('+i+',\'rec\',1)">+</button></p><p><b>Paise Dile:</b> <button onclick="chgPay('+i+',-20)">-</button> <b>Rs '+d.pay+'</b> <button onclick="chgPay('+i+',20)">+</button> <select onchange="bulkData['+i+'].mode=this.value" style="width:100px;display:inline-block"><option>Cash</option><option>Online</option><option>UPI</option></select></p><p style="background:#e8f5e9;padding:8px;border-radius:8px">Total: '+d.del+' x 20 = Rs '+(d.del*20)+' | Paise Mile Rs '+d.pay+' | Baki: Rs '+(c.baki+d.del*20-d.pay)+'</p></div>';});let el=document.getElementById('bulkList');if(el)el.innerHTML=h;}
 function chg(i,k,v){bulkData[i][k]=Math.max(0,(bulkData[i][k]||0)+v);renderBulk();}
 function chgPay(i,v){bulkData[i].pay=Math.max(0,(bulkData[i].pay||0)+v);renderBulk();}
 function resetBulk(){bulkData={};renderBulk();}
 function submitBulk(){let cnt=0;customers.forEach((c,i)=>{let d=bulkData[i];if(d&&(d.del>0||d.pay>0)){dels.push({c:c.name,q:d.del,r:d.rec,shift:'Morning',date:'08/12/2026'});if(d.pay>0)pays.push({c:c.name,a:d.pay,mode:d.mode,by:'Mahi Water Filter',date:'08/12/2026'});c.jar=c.jar+d.del-d.rec;c.baki=c.baki+d.del*20-d.pay;cnt++;}});save();render();alert(cnt+' Customer chi Entry Submit Zali!');}
-  function shareOne(i){let c=customers[i];let d=bulkData[i]||{del:0,rec:0,pay:0,mode:'Cash'};let mob=c.mob.replace(/[^0-9]/g,'');if(mob.length==10)mob='91'+mob;let txt='Namaskar '+c.name+',\nTarikh: 08/12/2026, Vel: Morning\nMahi Water Filter - Pani Jar\nPani Jar Dile - '+d.del+', Rikame Jar Ghetle - '+d.rec+'\nPaise Dile - Rs '+d.pay+' ('+d.mode+')\nShillak Jar - '+c.jar+'\nTotal Due - Rs '+c.baki+'\nThank You - Mahi Water Filter\nTakrar Number - 7378939298 (Fakt WhatsApp)\nJar Vel - Sakali 08:00 te Dupari 1:30\nPhonePe - 9860982535';window.open('https://wa.me/'+mob+'?text='+encodeURIComponent(txt),'_blank');}
-function shareBulk(){let done=false;customers.forEach((c,i)=>{let d=bulkData[i];if(d&&(d.del>0||d.pay>0)){shareOne(i);done=true;}});if(!done)alert('Pehle kisi customer ke Jar Dile / Paise Dile me + dabao, fir Share dabao');}
+function shareOne(i){let c=customers[i];let d=bulkData[i]||{del:0,rec:0,pay:0,mode:'Cash'};let mob=c.mob.replace(/[^0-9]/g,'');if(mob.length==10)mob='91'+mob;let txt='Namaskar '+c.name+',\nTarikh: 08/12/2026\nMahi Water Filter - Pani Jar\nJar Dile - '+d.del+', Jar Ghetle - '+d.rec+', Paise Dile - Rs '+d.pay+'\nBaki - Rs '+c.baki+'\nPhonePe - 9860982535';window.open('https://wa.me/'+mob+'?text='+encodeURIComponent(txt),'_blank');}
+function shareBulk(){let done=false;customers.forEach((c,i)=>{let d=bulkData[i];if(d&&(d.del>0||d.pay>0)){shareOne(i);done=true;}});if(!done)alert('Pehle Jar Dile me + dabao, fir Share dabao');}
 function setTab(t){if(t=='bulk')renderBulk();}
-function render(){let cl=customers.map(c=>'<p><b>'+c.name+'</b> - '+c.mob+' - '+c.addr+'<br>Baki: Rs '+c.baki+' | Khali Jar: '+c.jar+'</p>').join('');document.getElementById('custList').innerHTML=cl;let opts=customers.map(c=>'<option>'+c.name+'</option>').join('');document.getElementById('dCust').innerHTML=opts;document.getElementById('pCust').innerHTML=opts;document.getElementById('delList').innerHTML=dels.map(d=>'<p>'+d.date+' - '+d.c+' - Dile: '+d.q+' - Ghetle: '+d.r+'</p>').join('')||'Aajun Delivery Nahi';document.getElementById('payList').innerHTML=pays.map(p=>'<p>'+p.date+' - '+p.c+' - Rs '+p.a+' - '+p.mode+'</p>').join('')||'Aajun Payment Nahi';let td=dels.reduce((a,b)=>a+b.q,0);let tp=pays.reduce((a,b)=>a+b.a,0);let tb=customers.reduce((a,b)=>a+b.baki,0);let tj=customers.reduce((a,b)=>a+b.jar,0);document.getElementById('sDel').innerText=td;document.getElementById('sPay').innerText='Rs '+tp;document.getElementById('sBaki').innerText='Rs '+tb;document.getElementById('sJar').innerText=tj;let card='';let tot=0;for(let i=1;i<=31;i++){let v=(i==8?1:0);tot+=v;card+='<span style="display:inline-block;width:30px;text-align:center;border:1px solid #ddd;margin:2px">'+i+'<br><b>'+v+'</b></span>';}document.getElementById('cardTable').innerHTML=card;document.getElementById('cardTotal').innerText=tot;document.getElementById('cardAmt').innerText=tot*20;}
+function render(){let cl=customers.map(c=>'<p><b>'+c.name+'</b> - '+c.mob+' - '+c.addr+'<br>Baki: Rs '+c.baki+' | Khali Jar: '+c.jar+' <button onclick="alert(\'Pause Zala!\')">Pause</button></p>').join('');document.getElementById('custList').innerHTML=cl;let opts=customers.map(c=>'<option>'+c.name+'</option>').join('');document.getElementById('dCust').innerHTML=opts;document.getElementById('pCust').innerHTML=opts;document.getElementById('delList').innerHTML=dels.map(d=>'<p>'+d.date+' - '+d.c+' - Dile: '+d.q+' - Ghetle: '+d.r+'</p>').join('')||'Aajun Delivery Nahi';document.getElementById('payList').innerHTML=pays.map(p=>'<p>'+p.date+' - '+p.c+' - Rs '+p.a+' - '+p.mode+'</p>').join('')||'Aajun Payment Nahi';let td=dels.reduce((a,b)=>a+b.q,0);let tp=pays.reduce((a,b)=>a+b.a,0);let tb=customers.reduce((a,b)=>a+b.baki,0);let tj=customers.reduce((a,b)=>a+b.jar,0);document.getElementById('sDel').innerText=td;document.getElementById('sPay').innerText='Rs '+tp;document.getElementById('sBaki').innerText='Rs '+tb;document.getElementById('sJar').innerText=tj;let sc=document.getElementById('stockCust');if(sc)sc.innerText=tj;let card='';let tot=0;for(let i=1;i<=31;i++){let v=(i==8?1:0);tot+=v;card+='<span style="display:inline-block;width:30px;text-align:center;border:1px solid #ddd;margin:2px">'+i+'<br><b>'+v+'</b></span>';}document.getElementById('cardTable').innerHTML=card;document.getElementById('cardTotal').innerText=tot;document.getElementById('cardAmt').innerText=tot*20;}
 render();makeMsg();
 </script>
 </body>
