@@ -109,6 +109,38 @@ table{width:100%;border-collapse:collapse;font-size:13px}td,th{border-bottom:1px
 <input id="lBack" type="number" placeholder="Delivery Nantar Kitne Khali Jar Wapas?">
 <button class="btn" onclick="addLoad()">Save Kara</button><div id="loadList"></div>
 </div></div>
+  <div style="display:flex;gap:5px">
+<button class="btn" onclick="showLoad('morning')">Morning Load</button>
+<button class="btn btn2" onclick="showLoad('evening')">Evening Load</button>
+</div>
+<div id="loadMorning" class="card">
+<h3>☀️ Morning Load - Sakali</h3>
+<p>Staff: <select><option>Staff 1 - 9960389710</option><option>Staff 2 - 8208383861</option></select></p>
+<p>Gadi me Jar Load Kiye: <button onclick="loadChg('mLoad',-1)">-</button> <b id="mLoad">0</b> <button onclick="loadChg('mLoad',1)">+</button></p>
+<p>Jar Delivery Kiye: <button onclick="loadChg('mDel',-1)">-</button> <b id="mDel">0</b> <button onclick="loadChg('mDel',1)">+</button></p>
+<p>Khali Jar Wapas Laye: <button onclick="loadChg('mBack',-1)">-</button> <b id="mBack">0</b> <button onclick="loadChg('mBack',1)">+</button></p>
+<p style="background:#e8f5e9;padding:8px;border-radius:8px">Gadi me Bache: <b id="mLeft">0</b> Jar</p>
+</div>
+<div id="loadEvening" class="card">
+<h3>🌙 Evening Load - Sandhyakali</h3>
+<p>Staff: <select><option>Staff 1 - 9960389710</option><option>Staff 2 - 8208383861</option></select></p>
+<p>Gadi me Jar Load Kiye: <button onclick="loadChg('eLoad',-1)">-</button> <b id="eLoad">0</b> <button onclick="loadChg('eLoad',1)">+</button></p>
+<p>Jar Delivery Kiye: <button onclick="loadChg('eDel',-1)">-</button> <b id="eDel">0</b> <button onclick="loadChg('eDel',1)">+</button></p>
+<p>Khali Jar Wapas Laye: <button onclick="loadChg('eBack',-1)">-</button> <b id="eBack">0</b> <button onclick="loadChg('eBack',1)">+</button></p>
+<p style="background:#fff3e0;padding:8px;border-radius:8px">Gadi me Bache: <b id="eLeft">0</b> Jar</p>
+</div>
+<div style="display:flex;gap:5px">
+<button class="btn" onclick="submitLoad()">Submit</button>
+<button class="btn btn3" onclick="shareLoad()">Share - WhatsApp</button>
+</div>
+<script>
+let loadData={mLoad:0,mDel:0,mBack:0,eLoad:0,eDel:0,eBack:0};
+function loadChg(k,v){loadData[k]=Math.max(0,loadData[k]+v);document.getElementById(k).innerText=loadData[k];document.getElementById('mLeft').innerText=loadData.mLoad-loadData.mDel;document.getElementById('eLeft').innerText=loadData.eLoad-loadData.eDel;}
+function showLoad(t){document.getElementById('loadMorning').style.display=t=='morning'?'block':'none';document.getElementById('loadEvening').style.display=t=='evening'?'block':'none';}
+function submitLoad(){alert('Load / Unload Save Zala! Morning Load: '+loadData.mLoad+', Evening Load: '+loadData.eLoad);}
+function shareLoad(){let txt='Mahi Water Filter - Load / Unload\nMorning - Load: '+loadData.mLoad+', Delivery: '+loadData.mDel+', Khali Wapas: '+loadData.mBack+'\nEvening - Load: '+loadData.eLoad+', Delivery: '+loadData.eDel+', Khali Wapas: '+loadData.eBack+'\nTotal Load: '+(loadData.mLoad+loadData.eLoad);window.open('https://wa.me/919860982535?text='+encodeURIComponent(txt),'_blank');}
+showLoad('morning');
+</script>
 <div id="card" class="hide"><div class="card"><h3>Monthly Card - 1 Tarikh te 31 Tarikh</h3>
 <p>Customer: <b id="cardName">Sunil Khajekar</b></p>
 <div id="cardTable"></div>
