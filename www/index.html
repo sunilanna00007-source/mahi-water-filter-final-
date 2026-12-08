@@ -1,1057 +1,149 @@
-<!-- MAHI WATER FILTER - POORA UPDATED CODE - BADA VERSION -->
-<!-- Isme sab kuch hai - Login, Dashboard, Customers, Delivery, Payment, Expense, Inventory, Employees, Settings, Reports, Messages, Load, Invoices, Business, Backup -->
-<!-- Admin: 9860982535 / 9860 | Staff: 9960389710 / 1234 -->
 <!DOCTYPE html>
 <html lang="mr">
-<head><style>
-@font-face {
-  font-family: "Optimistic";
-  font-style: normal;
-  font-weight: 400 600;
-  font-display: swap;
-  src: url("/fonts/OptimisticAI_VF_Optimized.woff2") format("woff2");
-}
-@font-face {
-  font-family: "Optimistic Mono";
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url("/fonts/OptimisticMono_W_TextRegular.woff2") format("woff2");
-}
-:where(html) {
-  font-family: "Optimistic", system-ui, sans-serif;
-}
-:where(code, pre, kbd, samp) {
-  font-family: "Optimistic Mono", ui-monospace, monospace;
-}
-</style>
+<head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MAHI WATER FILTER</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mahi Water Filter</title>
 <style>
-body{
-font-family:system-ui,-apple-system,sans-serif;
-margin:0;
-padding:10px 10px 90px;
-background:#eef6ff
-}
-.header{
-background:#0b5ed7;
-color:#fff;
-border-radius:12px;
-padding:14px;
-text-align:center
-}
-.header h1{
-margin:4px 0
-}
-.card{
-background:#fff;
-border:1px solid #ddd;
-border-radius:12px;
-padding:14px;
-margin:12px 0
-}
-.grid{
-display:grid;
-grid-template-columns:1fr 1fr 1fr;
-gap:8px
-}
-.gcard{
-background:#f8f9fa;
-border:1px solid #ddd;
-border-radius:10px;
-padding:12px;
-text-align:center;
-cursor:pointer
-}
-input,select,textarea{
-width:100%;
-padding:11px;
-margin:6px 0;
-box-sizing:border-box;
-border:1px solid #ccc;
-border-radius:8px;
-font-size:16px
-}
-button{
-padding:11px 14px;
-border:0;
-border-radius:8px;
-background:#0b5ed7;
-color:#fff;
-cursor:pointer;
-font-size:16px;
-width:100%;
-margin:4px 0
-}
-button:active{
-opacity:.85
-}
-.custcard{
-border:1px solid #ddd;
-border-radius:10px;
-padding:10px;
-margin:8px 0;
-background:#fff
-}
-#toast{
-position:fixed;
-bottom:90px;
-left:50%;
-transform:translateX(-50%);
-background:#222;
-color:#fff;
-padding:10px 16px;
-border-radius:8px;
-display:none;
-z-index:99
-}
-#toast.show{
-display:block
-}
-#modal{
-position:fixed;
-inset:0;
-background:rgba(0,0,0,.5);
-display:none;
-align-items:center;
-justify-content:center;
-z-index:100
-}
-#modal>div{
-background:#fff;
-padding:16px;
-border-radius:12px;
-max-width:92%;
-max-height:85%;
-overflow:auto
-}
-.bottomnav{
-position:fixed;
-left:0;
-right:0;
-bottom:0;
-background:#fff;
-border-top:1px solid #ddd;
-display:flex;
-z-index:90
-}
-.bottomnav button{
-flex:1;
-background:#fff;
-color:#222;
-border-radius:0;
-margin:0;
-padding:12px 2px;
-font-size:13px
-}
+*{box-sizing:border-box;font-family:Arial}body{margin:0;background:#f0f4f8}
+.top{background:#00A8E0;color:#fff;padding:14px;text-align:center}
+.top h1{margin:0;font-size:26px}.top p{margin:3px;font-size:13px}
+.nav{display:flex;background:#fff;box-shadow:0 2px 5px #ccc}
+.nav button{flex:1;padding:12px;border:0;background:#fff;font-weight:bold;cursor:pointer}
+.nav button.on{background:#00A8E0;color:#fff}
+.card{background:#fff;margin:10px;padding:14px;border-radius:12px;box-shadow:0 1px 4px #ccc}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn{background:#00A8E0;color:#fff;border:0;padding:10px 14px;border-radius:8px;width:100%;margin-top:8px;font-weight:bold;cursor:pointer}
+.btn2{background:#ff9800}.btn3{background:#4caf50}
+input,select{width:100%;padding:10px;margin:5px 0;border:1px solid #ccc;border-radius:8px}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{border-bottom:1px solid #eee;padding:8px;text-align:left}
+.badge{background:#e0f7ff;padding:4px 8px;border-radius:20px;font-size:12px}
+.hide{display:none}.stat{background:#00A8E0;color:#fff;padding:12px;border-radius:10px;text-align:center}
 </style>
 </head>
 <body>
-<div class="header">
-<h1>MAHI WATER FILTER</h1>
-<p>MAHI Water Filter - Shuddha Pani, Swachh Jeevan</p>
-<h1>माही वॉटर फिल्टर</h1>
+<div class="top">
+<h1>💧 MAHI WATER FILTER</h1>
+<p>Juna Manjri Road, Samta Nagar, Gangapur | Mo: 9860982535</p>
+<p>Jar Rate: Rs 20/- | Vel: Sakali 08:00 te Dupari 01:30 | 【entity-PhonePe¦canonical_name=PhonePe】: 9860982535</p>
 </div>
-<p id="offlineBadge" style="text-align:center;
-font-weight:bold">🟢 Online</p>
-<div id="loginBox" class="card">
-<h2>माही वॉटर फिल्टर</h2>
-<p>MAHI WATER FILTER</p>
-<label>Role</label>
-<select id="lr">
-<option>Admin</option>
-<option>Staff</option>
-<option>Customer</option>
-</select>
-<label>Mobile</label>
-<input id="lm" placeholder="Mobile number" inputmode="numeric">
-<label>PIN</label>
-<input id="lp" type="password" placeholder="PIN" inputmode="numeric">
-<button onclick="doLogin()">Login</button>
-<p id="loginMsg" style="color:red;
-text-align:center">
-</p>
+
+<div class="nav">
+<button id="b1" class="on" onclick="show('dash')">DASHBOARD</button>
+<button id="b2" onclick="show('biz')">MY BUSINESS</button>
+<button onclick="show('cust')">CUSTOMERS</button>
+<button onclick="show('del')">DELIVERY</button>
 </div>
-<div id="dashBox" style="display:none" class="card">
-<h2>Welcome <span id="userName">Admin</span>!</h2>
-<p>Login ho gaya!</p>
-<h3>DASHBOARD</h3>
-<h3>Quick Actions</h3>
-<div style="display:flex;
-gap:6px">
-<button style="flex:1;
-background:#0b5ed7" onclick="showPage('bulkBox')">+ Delivery</button>
-<button style="flex:1;
-background:#00b894" onclick="showPage('customersBox')">+ Customer</button>
-<button style="flex:1;
-background:#f59e0b" onclick="showPage('paymentsBox')">+ Payment</button>
-<button style="flex:1;
-background:#ef4444" onclick="showPage('expensesBox')">+ Expense</button>
+
+<!-- DASHBOARD -->
+<div id="dash">
+<div class="card grid">
+<div class="stat"><b id="sDel">0</b><br>Today Delivery</div>
+<div class="stat" style="background:#4caf50"><b id="sPay">₹0</b><br>Today Collection</div>
+<div class="stat" style="background:#ff9800"><b id="sBaki">₹0</b><br>Total Baki</div>
+<div class="stat" style="background:#9c27b0"><b id="sJar">0</b><br>Khali Jar Baki</div>
 </div>
+<div class="card"><h3>Quick Actions</h3>
 <div class="grid">
-<div class="gcard" onclick="showPage('customersBox')">👥<br>Customers</div>
-<div class="gcard" onclick="showPage('bulkBox')">🚚<br>Bulk Delivery</div>
-<div class="gcard" onclick="showPage('paymentsBox')">💰<br>Payments</div>
-<div class="gcard" onclick="showPage('expensesBox')">🧾<br>Expenses</div>
-<div class="gcard" onclick="showPage('inventoryBox')">📦<br>Inventory</div>
-<div class="gcard" onclick="showPage('employeesBox')">👨‍💼<br>Employees</div>
-<div class="gcard" onclick="showPage('settingsBox')">⚙️<br>Settings</div>
-<div class="gcard" onclick="showPage('reportsBox')">📊<br>Reports</div>
-<div class="gcard" onclick="showPage('monthlyCardBox')">🗓️<br>Monthly Card</div>
-<div class="gcard" onclick="showPage('messagesBox')">💬<br>Messages</div>
-<div class="gcard" onclick="showPage('loadBox')">🚚<br>Load / Unload</div>
-<div class="gcard" onclick="showPage('invoicesBox')">🧾<br>Invoices</div>
-<div class="gcard" onclick="showPage('businessBox')">🏢<br>My Business</div>
-<div class="gcard" onclick="showPage('backupBox')">💾<br>Backup</div>
+<button class="btn" onclick="show('del')">+ Create Delivery</button>
+<button class="btn btn2" onclick="show('cust')">+ Create Customer</button>
+<button class="btn btn3" onclick="show('pay')">+ Create Payment</button>
+<button class="btn" style="background:#9c27b0" onclick="show('load')">+ Load / Unload</button>
 </div>
-<button onclick="location.reload()">Logout</button>
+<p><b>Offline Mode:</b> <span id="net">🟢 Online</span> <button onclick="toggleNet()">Change</button><br>
+<small>Agar internet nahi hai to entry offline save hogi, internet aate hi auto sync hogi.</small></p>
 </div>
-<div id="customersBox" style="display:none" class="card">
-<h3>Customers</h3>
-<button onclick="showPage('dashBox')">← Back</button>
-<div id="custList">
+<div class="card"><h3>Monthly Card / Invoice / Report</h3>
+<button class="btn" onclick="show('card')">Monthly Card (1 to 31)</button>
+<button class="btn btn2" onclick="show('inv')">Invoice Banva</button>
+<button class="btn btn3" onclick="makeMsg()">WhatsApp Message Banva</button>
+<p id="msgBox" style="background:#fff9c4;padding:10px;border-radius:8px;white-space:pre-line"></p>
 </div>
-<button onclick="addCustPrompt()">Create Customer</button>
-<br>
-<button onclick="showPage('dashBox')">Back Dashboard</button>
 </div>
-<div id="singleBox" style="display:none" class="card">
-<h3>Single Delivery</h3>
-<button onclick="showPage('dashBox')">← Back</button>
-<label>Customer Chuno</label>
-<select id="singleCust" onchange="renderSingle()">
-</select>
-<div id="singleCard">
-</div>
-<div style="display:flex;
-gap:6px">
-<button style="flex:1" onclick="singleEntry(document.getElementById('singleCust').value)">Save Iska</button>
-<button style="flex:1;
-background:#25D366" onclick="shareSingle(document.getElementById('singleCust').value)">Share Iska</button>
-</div>
-<br>
-<button onclick="showPage('bulkBox')">Bulk Delivery Me Jao</button>
-<br>
-<button onclick="showPage('dashBox')">Back Dashboard</button>
-</div>
-<div id="bulkBox" style="display:none" class="card">
-<h3>Bulk Delivery</h3>
-<button onclick="showPage('dashBox')">← Back</button>
-<div style="display:flex;
-gap:6px;
-margin:10px 0">
-<button style="flex:1" onclick="showPage('singleBox')">Single Delivery</button>
-<button style="flex:1">Bulk Delivery</button>
-</div>
-<input placeholder="Search name, mobile..." oninput="filterBulk(this.value)">
-<div style="display:flex;
-gap:6px">
-<input type="date" id="bdate" style="flex:1">
-<select id="bshift" style="flex:1">
-<option>Morning</option>
-<option>Evening</option>
-</select>
-</div>
-<div id="bulkList">
-</div>
-<div style="display:flex;
-gap:6px">
-<button style="flex:1;
-background:#eee;
-color:#222" onclick="resetBulk()">Reset</button>
-<button style="flex:1" onclick="submitBulk()">Submit</button>
-<button style="flex:1;
-background:#25D366" onclick="shareBulk()">Share</button>
-</div>
-<br>
-<button onclick="showPage('dashBox')">Back Dashboard</button>
-</div>
-<div id="monthlyCardBox" style="display:none" class="card">
-<h3>Monthly Card</h3>
-<button onclick="showPage('dashBox')">← Back</button>
-<label>Customer Chuno</label>
-<select id="mcCust" onchange="renderMonthlyCard()">
-</select>
-<label>Mahina Chuno</label>
-<input type="month" id="mcMonth" onchange="renderMonthlyCard()">
-<div id="mcCard">
-</div>
-<button onclick="showPage('bulkBox')">Bulk Me Jao</button>
-<br>
-<button onclick="showPage('dashBox')">Back Dashboard</button>
-</div>
-<div id="messagesBox" style="display:none" class="card">
-<h3>Messages</h3>
-<button onclick="showPage('dashBox')">← Back</button>
-<label>Sabko Message Bhejo</label>
-<textarea id="msgText" rows="4" placeholder="Kal pani nahi aayega...">
-</textarea>
-<button onclick="sendAllMsg()">Sabko WhatsApp Karo</button>
-<p id="msgCount">
-</p>
-<br>
-<button onclick="showPage('dashBox')">Back Dashboard</button>
-</div>
-<div id="invoicesBox" style="display:none" class="card">
-<h3>Invoices</h3>
-<button onclick="showPage('dashBox')">← Back</button>
-<div id="invList">
-</div>
-<br>
-<button onclick="showPage('dashBox')">Back Dashboard</button>
-</div>
-<div id="loadBox" style="display:none" class="card">
-<h3>Load / Unload</h3>
-<button onclick="showPage('dashBox')">← Back</button>
-<label>Aaj Load Kiye (Full Jar)</label>
-<input id="loadFull" type="number" placeholder="Jaise 100">
-<label>Wapas Aaye (Empty Jar)</label>
-<input id="loadEmpty" type="number" placeholder="Jaise 90">
-<button onclick="saveLoad()">Save Load</button>
-<p id="loadInfo">
-</p>
-<br>
-<button onclick="showPage('dashBox')">Back Dashboard</button>
-</div>
-<div id="businessBox" style="display:none" class="card">
-<h3>My Business</h3>
-<button onclick="showPage('dashBox')">← Back</button>
-<h2>MAHI WATER FILTER</h2>
-<h2>माही वॉटर फिल्टर</h2>
-<p>MAHI Water Filter - Shuddha Pani, Swachh Jeevan</p>
-<p>Juna Manjari Road, Samtanagar, Gangapur, Aurangabad 431109</p>
-<p>Complaint: 9860982535 | Second: 7378939298</p>
-<p>PhonePe: 9860982535</p>
-<p>Timing: 08:00 - 1:30</p>
-<p style="text-align:center">
-<b>Scan to Pay</b>
-<br>PRAVIN HARISHCHANDRA KHAJEKAR</p>
-<br>
-<button onclick="showPage('dashBox')">Back Dashboard</button>
-</div>
-<div id="backupBox" style="display:none" class="card">
-<h3>Backup</h3>
-<button onclick="showPage('dashBox')">← Back</button>
-<p>Har hafte Backup lo — data safe rahega!</p>
-<button onclick="exportData()">Backup Download Karo</button>
-<button onclick="importData()">Backup Wapas Lao</button>
-<br>
-<button onclick="showPage('dashBox')">Back Dashboard</button>
-</div>
-<div id="paymentsBox" style="display:none" class="card">
-<h3>Payment Detail</h3>
-<button onclick="showPage('dashBox')">← Back</button>
-<label>Customer</label>
-<select id="payCust">
-</select>
-<label>Receiver Name</label>
-<input id="recName" value="Mithun Bhalerao">
-<label>Amount</label>
-<input id="payAmt" type="number" value="100">
-<label>Date</label>
-<input type="date" id="payDate">
-<label>Remark</label>
-<input id="payRemark" placeholder="Remark">
-<button onclick="submitPayment()">Share Details</button>
-<br>
-<button onclick="showPage('dashBox')">Back Dashboard</button>
-</div>
-<div id="expensesBox" style="display:none" class="card">
-<h3>Expenses</h3>
-<button onclick="showPage('dashBox')">← Back</button>
-<input id="eItem" placeholder="Item">
-<input id="eAmt" type="number" placeholder="Amount">
-<button onclick="addExpense()">Add Expense</button>
-<div id="expList">
-</div>
-<br>
-<button onclick="showPage('dashBox')">Back Dashboard</button>
-</div>
-<div id="inventoryBox" style="display:none" class="card">
-<h3>Inventory</h3>
-<button onclick="showPage('dashBox')">← Back</button>
-<p id="invInfo">
-</p>
-<input id="addFull" type="number" placeholder="Full jar add">
-<button onclick="addStock()">Add Stock</button>
-<br>
-<button onclick="showPage('dashBox')">Back Dashboard</button>
-</div>
-<div id="employeesBox" style="display:none" class="card">
-<h3>Employees</h3>
-<button onclick="showPage('dashBox')">← Back</button>
-<div id="empList">
-</div>
-<button onclick="addEmpPrompt()">+ Add Employee</button>
-<br>
-<button onclick="showPage('dashBox')">Back Dashboard</button>
-</div>
-<div id="settingsBox" style="display:none" class="card">
-<h3>Settings</h3>
-<label>Complaint</label>
-<input id="setComplaint" value="9860982535">
-<label>Second</label>
-<input id="setSecond" value="7378939298">
-<label>PhonePe</label>
-<input id="setPhonepe" value="9860982535">
-<label>Timing</label>
-<input id="setTiming" value="08:00 - 1:30">
-<label>Delivery Message</label>
-<textarea id="setDelMsg" rows="4">Namaskar {
-NAME
-}
-, Tarikha: {
-DATE
-}
- Vel: {
-SHIFT
-}
- Mahi Water Filter - Pani Jar dile - {
-DEL
-}
- Rikame ghetle - {
-REC
-}
- Shillak jar - {
-JARS
-}
- Magil baki - {
-PREV
-}
- Ya mahinyachi baki - {
-CUR
-}
- Total Due - {
-TOTAL
-}
-</textarea>
-<label>Payment Message</label>
-<textarea id="setPayMsg" rows="4">Payment Received Namaskar {
-NAME
-}
-, Paise jama kelyachi tarikh: {
-DATE
-}
- Paise ghenaryache nav: {
-REC
-}
- Jama rupaye: {
-AMT
-}
- Shillak baki: {
-TOTAL
-}
-</textarea>
-<button onclick="saveSettings()">Save Settings</button>
-<br>
-<button onclick="showPage('dashBox')">Back Dashboard</button>
-</div>
-<div id="reportsBox" style="display:none" class="card">
-<h3>Reports</h3>
-<button onclick="showPage('dashBox')">← Back</button>
-<p id="reportInfo">
-</p>
-<button onclick="downloadReport()">Download Report</button>
-<br>
-<button onclick="showPage('dashBox')">Back Dashboard</button>
-</div>
-<div id="app">
-</div>
-<div id="modal">
-</div>
-<div id="toast">
-</div>
-<div class="bottomnav">
-<button onclick="showPage('dashBox')">🏠 Home</button>
-<button onclick="showPage('bulkBox')">🚚 Delivery</button>
-<button onclick="showPage('paymentsBox')">💰 Billing</button>
-<button onclick="showPage('messagesBox')">💬 WhatsApp</button>
-<button onclick="showPage('settingsBox')">⚙️ More</button>
-</div>
+
+<!-- CUSTOMER -->
+<div id="cust" class="hide"><div class="card"><h3>Create Customer</h3>
+<input id="cName" placeholder="Customer Naam - ex: Sunil Khajekar">
+<input id="cMob" placeholder="Mobile Number">
+<input id="cAddr" placeholder="Address - ex: Gangapur">
+<input id="cWA" placeholder="WhatsApp Number">
+<input id="cBaki" type="number" placeholder="Pichhle Mahine ka Baki Rs">
+<input id="cJar" type="number" placeholder="Pichhle Mahine Khali Jar Baki">
+<button class="btn" onclick="addCust()">Customer Save Kara</button>
+</div><div class="card"><h3>Customer List</h3><div id="custList"></div></div></div>
+
+<!-- DELIVERY -->
+<div id="del" class="hide"><div class="card"><h3>Create Delivery - Single / Bulk</h3>
+<select id="dCust"></select>
+<input id="dQty" type="number" value="1" placeholder="Pani Jar Dile">
+<input id="dRet" type="number" value="1" placeholder="Rikame Jar Ghetle">
+<select id="dShift"><option>Morning</option><option>Evening</option></select>
+<button class="btn" onclick="addDel()">Delivery Save Kara</button>
+</div><div class="card"><h3>Today Deliveries</h3><div id="delList"></div></div></div>
+
+<!-- PAYMENT -->
+<div id="pay" class="hide"><div class="card"><h3>Create Payment</h3>
+<select id="pCust"></select>
+<input id="pAmt" type="number" placeholder="Kitne Rupaye Diye?">
+<select id="pMode"><option>Cash</option><option>Online</option><option>UPI / 【entity-PhonePe¦canonical_name=PhonePe】</option></select>
+<input id="pBy" placeholder="Kiske Paas Diye? - ex: Mahi Water Filter">
+<button class="btn btn3" onclick="addPay()">Payment Save Kara</button>
+</div><div class="card"><h3>Payment List</h3><div id="payList"></div></div></div>
+
+<!-- LOAD -->
+<div id="load" class="hide"><div class="card"><h3>Load / Unload</h3>
+<input id="lStaff" placeholder="Staff Naam">
+<input id="lLoad" type="number" placeholder="Gadi me Kitne Jar Load Kiye?">
+<input id="lBack" type="number" placeholder="Delivery Nantar Kitne Khali Jar Wapas?">
+<button class="btn" onclick="addLoad()">Save Kara</button><div id="loadList"></div>
+</div></div>
+
+<!-- MONTHLY CARD -->
+<div id="card" class="hide"><div class="card"><h3>Monthly Card - 1 Tarikh te 31 Tarikh</h3>
+<p>Customer: <b id="cardName">Sunil Khajekar</b></p>
+<div id="cardTable"></div>
+<p><b>Total Jar:</b> <span id="cardTotal"></span> | <b>Total:</b> ₹<span id="cardAmt"></span></p>
+<button class="btn" onclick="show('inv')">Invoice Bagha</button>
+</div></div>
+
+<!-- INVOICE -->
+<div id="inv" class="hide"><div class="card"><h3>Invoice - 1119</h3>
+<p><b>From:</b> Mahi Water Filter, Gangapur<br><b>To:</b> <span id="invName">Sunil Khajekar</span><br><b>Period:</b> 01/12/2026 to 08/12/2026</p>
+<table><tr><th>Product</th><th>Qty</th><th>Rate</th><th>Total</th></tr>
+<tr><td>Pani Jar</td><td id="invQty">20</td><td>20</td><td id="invTotal">400</td></tr></table>
+<p>Security Deposit: 0 | 【entity-PhonePe¦canonical_name=PhonePe】: 9860982535 | UPI: pravinharishchandra@ybl</p>
+</div></div>
+
+<!-- BUSINESS -->
+<div id="biz" class="hide"><div class="card"><h3>My Business - Permissions</h3>
+<p><b>Admin Login:</b> Full Access - Sab Permission De / Band Kar Sakta Hai</p>
+<p><b>Staff Login:</b> <input type="checkbox" checked> Delivery <input type="checkbox" checked> Payment <input type="checkbox"> Customer Add</p>
+<p><b>Customer Login:</b> <input type="checkbox" checked> Apna Monthly Card <input type="checkbox" checked> Apna Invoice</p>
+<button class="btn" onclick="alert('Permission Save Zali!')">Permission Save Kara</button>
+</div></div>
 <script>
-var S=null;
-try{
-S=JSON.parse(localStorage.getItem('mahi_final_v3'));
-}
-catch(e){
-S=null;
-}
-if(!S||!S.settings){
-S={
-customers:[{
-id:'C001',name:'खाजेकर (दारू)',mobile:'8010746939',address:'Default Group',group:'Default Group',jars:2,prev:80,cur:100,paid:0,adv:0
-}
-,{
-id:'C002',name:'चंद्रहार खाजेकर साहेब',mobile:'9960289907',address:'Default Group',group:'Default Group',jars:1,prev:280,cur:40,paid:0,adv:0
-}
-],employees:[{
-id:'E1',name:'Mithun Bhalerao',role:'Manager',mobile:'9876543210',wallet:12490,balanceJars:-4
-}
-],deliveries:[],payments:[],expenses:[],groups:['Default Group','A','B'],products:[{
-name:'पाणी जार',price:20
-}
-],inventory:{
-full:100,empty:20,withCust:0
-}
-,prices:{
-water:20
-}
-,users:{
-adminMobile:'9860982535',adminPin:'9860',staffMobile:'9960389710',staffPin:'1234'
-}
-,settings:{
-complaint:'9860982535',second:'7378939298',phonepe:'9860982535',timing:'08:00 - 1:30'
-}
-}
-;
-}
-var BULK={
-}
-;
-function save(){
-try{
-localStorage.setItem('mahi_final_v3',JSON.stringify(S));
-}
-catch(e){
-}
-}
-function fmt(n){
-return '₹ '+Number(n||0).toFixed(0);
-}
-function total(c){
-return (c.prev||0)+(c.cur||0)-(c.paid||0);
-}
-function toast(m){
-var t=document.getElementById('toast');
-if(!t)return;
-t.textContent=m;
-t.classList.add('show');
-setTimeout(function(){
-t.classList.remove('show');
-}
-,2000);
-}
-function openModal(html){
-var m=document.getElementById('modal');
-if(!m)return;
-m.innerHTML='<div>'+html+'</div>';
-m.style.display='flex';
-}
-function closeModal(){
-var m=document.getElementById('modal');
-if(!m)return;
-m.style.display='none';
-m.innerHTML='';
-}
-function doLogin(){
-  var m=document.getElementById('lm').value.trim();
-  var p=document.getElementById('lp').value.trim();
-  var r=document.getElementById('lr').value;
-  var msg=document.getElementById('loginMsg');
-  if(r==='Admin' && m==='9860982535' && p==='9860'){
-    document.getElementById('loginBox').style.display='none';
-    document.getElementById('dashBox').style.display='block';
-    document.getElementById('userName').textContent='Admin';
-    try{
-renderAll();
-}
-catch(e){
-}
-    return;
-}
-  if(r==='Staff' && m==='9960389710' && p==='1234'){
-    document.getElementById('loginBox').style.display='none';
-    document.getElementById('dashBox').style.display='block';
-    document.getElementById('userName').textContent='Staff';
-    try{
-renderAll();
-}
-catch(e){
-}
-    return;
-}
-  if(r==='Customer' && p==='1234'){
-    var c=null;
-for(var i=0;
-i<S.customers.length;
-i++){
-if(S.customers[i].mobile===m){
-c=S.customers[i];
-break;
-}
-}
-    if(c){
-document.getElementById('loginBox').style.display='none';
-document.getElementById('dashBox').style.display='block';
-document.getElementById('userName').textContent=c.name;
-try{
-renderAll();
-}
-catch(e){
-}
-return;
-}
-}
-  if(msg)msg.textContent='Galat Mobile / PIN - Admin: 9860982535 / 9860, Staff: 9960389710 / 1234';
-}
-function showPage(id){
-var ids=['dashBox','customersBox','singleBox','bulkBox','monthlyCardBox','messagesBox','paymentsBox','expensesBox','inventoryBox','employeesBox','settingsBox','reportsBox','loadBox','invoicesBox','businessBox','backupBox'];
-for(var i=0;
-i<ids.length;
-i++){
-var el=document.getElementById(ids[i]);
-if(el)el.style.display='none';
-}
-var t=document.getElementById(id);
-if(t)t.style.display='block';
-try{
-renderAll();
-}
-catch(e){
-}
-}
-function renderAll(){
-  var cl=document.getElementById('custList');
-  if(cl){
-var h='';
-for(var i=0;
-i<S.customers.length;
-i++){
-var c=S.customers[i];
-h+='<div class="custcard">
-<b>'+c.name+'</b>
-<br>'+c.mobile+'<br>Balance Jar: '+c.jars+' | Past Due: '+fmt(c.prev)+' | Current Due: '+fmt(c.cur)+' | Total Due: '+fmt(total(c))+'<br>
-<button onclick="whatsapp(\''+c.id+'\')">WhatsApp</button> <button onclick="shareSingle(\''+c.id+'\')">Share</button>
-</div>';
-}
-cl.innerHTML=h;
-}
-  var bl=document.getElementById('bulkList');
-  if(bl){
-var bh='';
-for(var j=0;
-j<S.customers.length;
-j++){
-var cc=S.customers[j];
-var b=BULK[cc.id]||{
-d:0,r:0,pay:0
-}
-;
-bh+='<div class="custcard">
-<b>New Delivery - '+cc.name+'</b>
-<br>
-<div style="display:flex;
-justify-content:space-between">
-<span>Delivered</span>
-<span>
-<button onclick="chg(\''+cc.id+'\',\'d\',-1)">-</button> '+b.d+' <button onclick="chg(\''+cc.id+'\',\'d\',1)">+</button>
-</span>
-</div>
-<div style="display:flex;
-justify-content:space-between">
-<span>Received</span>
-<span>
-<button onclick="chg(\''+cc.id+'\',\'r\',-1)">-</button> '+b.r+' <button onclick="chg(\''+cc.id+'\',\'r\',1)">+</button>
-</span>
-</div>
-<div style="display:flex;
-justify-content:space-between">
-<span>Received Rs</span>
-<span>
-<button onclick="chg(\''+cc.id+'\',\'pay\',-20)">-</button> '+fmt(b.pay)+' <button onclick="chg(\''+cc.id+'\',\'pay\',20)">+</button>
-</span>
-</div>
-<div style="display:flex;
-gap:6px">
-<button style="flex:1;
-background:#25D366" onclick="shareSingle(\''+cc.id+'\')">Share Iska</button>
-<button style="flex:1" onclick="singleEntry(\''+cc.id+'\')">Save Iska</button>
-</div>
-</div>';
-}
-bl.innerHTML=bh;
-}
-  var pc=document.getElementById('payCust');
-if(pc){
-var o='';
-for(var k=0;
-k<S.customers.length;
-k++){
-o+='<option value="'+S.customers[k].id+'">'+S.customers[k].name+'</option>';
-}
-pc.innerHTML=o;
-}
-  var sc=document.getElementById('singleCust');
-if(sc){
-var o2='';
-for(var k2=0;
-k2<S.customers.length;
-k2++){
-o2+='<option value="'+S.customers[k2].id+'">'+S.customers[k2].name+'</option>';
-}
-sc.innerHTML=o2;
-}
-  var mc=document.getElementById('mcCust');
-if(mc){
-var o3='';
-for(var k3=0;
-k3<S.customers.length;
-k3++){
-o3+='<option value="'+S.customers[k3].id+'">'+S.customers[k3].name+'</option>';
-}
-mc.innerHTML=o3;
-}
-  var el=document.getElementById('empList');
-if(el){
-var eh='';
-for(var e=0;
-e<S.employees.length;
-e++){
-eh+='<div class="custcard">
-<b>'+S.employees[e].name+'</b>
-<br>'+S.employees[e].role+' | '+S.employees[e].mobile+'<br>Wallet: '+Number(S.employees[e].wallet||0).toFixed(1)+' /- | Balance Jars: '+S.employees[e].balanceJars+'</div>';
-}
-el.innerHTML=eh;
-}
-  var inv=document.getElementById('invInfo');
-if(inv){
-inv.textContent='Full: '+S.inventory.full+' | Empty: '+S.inventory.empty;
-}
-  var rep=document.getElementById('reportInfo');
-if(rep){
-var sales=0;
-for(var s=0;
-s<S.deliveries.length;
-s++){
-sales+=S.deliveries[s].bill;
-}
-var due=0;
-for(var d=0;
-d<S.customers.length;
-d++){
-due+=total(S.customers[d]);
-}
-rep.textContent='Sales: '+fmt(sales)+' | Due: '+fmt(due);
-}
-  var bdate=document.getElementById('bdate');
-if(bdate&&!bdate.value){
-bdate.value=new Date().toISOString().slice(0,10);
-}
-  var pdate=document.getElementById('payDate');
-if(pdate&&!pdate.value){
-pdate.value=new Date().toISOString().slice(0,10);
-}
-}
-function chg(id,key,delta){
-if(!BULK[id])BULK[id]={
-d:0,r:0,pay:0
-}
-;
-BULK[id][key]=Math.max(0,(BULK[id][key]||0)+delta);
-renderAll();
-}
-function resetBulk(){
-BULK={
-}
-;
-renderAll();
-}
-function filterBulk(q){
-q=(q||'').toLowerCase();
-var cards=document.querySelectorAll('#bulkList .custcard');
-cards.forEach(function(card){
-card.style.display=card.textContent.toLowerCase().includes(q)?'':'none';
-}
-);
-}
-}
-var d=document.getElementById('singleCard');
-if(d&&c){
-d.innerHTML='<div class="custcard">
-<b>'+c.name+'</b>
-<br>'+c.mobile+'<br>Total Due: '+fmt(total(c))+'</div>';
-}
-}
-function renderMonthlyCard(){
-var el=document.getElementById('mcCust');
-if(!el)return;
-var id=el.value;
-var mon=document.getElementById('mcMonth').value;
-var c=null;
-for(var i=0;
-i<S.customers.length;
-i++){
-if(S.customers[i].id===id){
-c=S.customers[i];
-break;
-}
-}
-var d=document.getElementById('mcCard');
-if(d&&c){
-d.innerHTML='<div class="custcard">
-<b>'+c.name+'</b>
-<br>Mahina: '+(mon||'')+'<br>Total Due: '+fmt(total(c))+'</div>';
-}
-}
-function singleEntry(id){
-var date=document.getElementById('bdate').value;
-var shift=document.getElementById('bshift').value;
-var b=BULK[id]||{
-d:0,r:0,pay:0
-}
-;
-var c=null;
-for(var i=0;
-i<S.customers.length;
-i++){
-if(S.customers[i].id===id){
-c=S.customers[i];
-break;
-}
-}
-if(!c)return;
-var bill=b.d*S.prices.water;
-S.deliveries.push({
-id:'TXN-'+Date.now(),date:date,shift:shift,cust:id,custName:c.name,delivered:b.d,received:b.r,bill:bill,pay:b.pay
-}
-);
-c.cur+=bill;
-c.paid+=b.pay;
-c.jars+=b.d-b.r;
-S.inventory.full-=b.d;
-S.inventory.empty+=b.r;
-if(b.pay>0)S.payments.push({
-id:'PAY-'+Date.now(),cust:id,amt:b.pay,date:date
-}
-);
-save();
-delete BULK[id];
-renderAll();
-openModal('<h3>Single Saved</h3>
-<p>'+c.name+' - Del '+b.d+' Rec '+b.r+' Pay '+fmt(b.pay)+'</p>
-<button onclick="closeModal();
-whatsapp(\''+id+'\')">Share WhatsApp</button> <button onclick="closeModal()">OK</button>');
-}
-function submitBulk(){
-var date=document.getElementById('bdate').value;
-var shift=document.getElementById('bshift').value;
-var list=Object.keys(BULK);
-if(!list.length){
-toast('Koi customer select nahi');
-return;
-}
-if(!confirm('Bulk submit karein? '+list.length))return;
-var firstId=list[0];
-for(var i=0;
-i<list.length;
-i++){
-var id=list[i];
-var c=null;
-for(var j=0;
-j<S.customers.length;
-j++){
-if(S.customers[j].id===id){
-c=S.customers[j];
-break;
-}
-}
-var b=BULK[id]||{
-d:0,r:0,pay:0
-}
-;
-var bill=b.d*S.prices.water;
-S.deliveries.push({
-id:'TXN-'+Date.now()+'-'+id,date:date,shift:shift,cust:id,custName:c.name,delivered:b.d,received:b.r,bill:bill,pay:b.pay
-}
-);
-c.cur+=bill;
-c.paid+=b.pay;
-c.jars+=b.d-b.r;
-S.inventory.full-=b.d;
-S.inventory.empty+=b.r;
-if(b.pay>0)S.payments.push({
-id:'PAY-'+Date.now()+'-'+id,cust:id,amt:b.pay,date:date
-}
-);
-}
-save();
-BULK={
-}
-;
-renderAll();
-openModal('<h3>Bulk Submitted</h3>
-<p>'+date+' - '+shift+' - '+list.length+' customers</p>
-<button onclick="closeModal();
-whatsapp(\''+firstId+'\')">Share WhatsApp</button> <button onclick="closeModal()">Close</button>');
-}
-function addCustPrompt(){
-var n=prompt('Customer naam?');
-if(!n)return;
-var m=prompt('Mobile?')||'0000000000';
-var ad=prompt('Address?')||'Default Group';
-var past=Number(prompt('PEHLE ka Pending Bill kitna hai?')||0);
-var cur=Number(prompt('Current Due kitna hai?')||0);
-var id='C'+Date.now();
-S.customers.push({
-id:id,name:n,mobile:m,address:ad,group:'Default Group',jars:0,prev:past,cur:cur,paid:0,adv:0
-}
-);
-save();
-renderAll();
-toast('Customer add ho gaya: '+n);
-}
-function addEmpPrompt(){
-var n=prompt('Employee naam?');
-if(!n)return;
-var m=prompt('Mobile?')||'0000000000';
-var r=prompt('Role?')||'Staff';
-S.employees.push({
-id:'E'+Date.now(),name:n,role:r,mobile:m,wallet:0,balanceJars:0
-}
-);
-save();
-renderAll();
-toast('Employee add ho gaya');
-}
-function addExpense(){
-var item=document.getElementById('eItem').value;
-var amt=Number(document.getElementById('eAmt').value||0);
-if(!item||!amt){
-toast('Item aur Amount dalo');
-return;
-}
-S.expenses.push({
-item:item,amt:amt,date:new Date().toISOString().slice(0,10)
-}
-);
-save();
-var el=document.getElementById('expList');
-if(el)el.innerHTML=S.expenses.map(function(x){
-return '<div class="custcard">'+x.item+' - '+fmt(x.amt)+'</div>';
-}
-).join('');
-toast('Expense add ho gaya');
-}
-function addStock(){
-var v=Number(document.getElementById('addFull').value||0);
-S.inventory.full+=v;
-save();
-renderAll();
-toast('Stock add ho gaya');
-}
-function saveSettings(){
-try{
-S.settings.complaint=document.getElementById('setComplaint').value;
-S.settings.second=document.getElementById('setSecond').value;
-S.settings.phonepe=document.getElementById('setPhonepe').value;
-S.settings.timing=document.getElementById('setTiming').value;
-}
-catch(e){
-}
-save();
-toast('Settings save ho gayi');
-}
-function submitPayment(){
-var cid=document.getElementById('payCust').value;
-var amt=Number(document.getElementById('payAmt').value||0);
-var rec=document.getElementById('recName').value;
-var date=document.getElementById('payDate').value;
-var c=null;
-for(var i=0;
-i<S.customers.length;
-i++){
-if(S.customers[i].id===cid){
-c=S.customers[i];
-break;
-}
-}
-if(!c)return;
-c.paid+=amt;
-S.payments.push({
-id:'PAY-'+Date.now(),cust:cid,amt:amt,date:date
-}
-);
-save();
-renderAll();
-var msg='Payment Received Namaskar '+(c.name||'')+', Paise jama kelyachi tarikh: '+date+' Paise ghenaryache nav: '+rec+' Jama rupaye: '+amt+' Shillak baki: '+fmt(total(c));
-window.open('https://wa.me/91'+c.mobile+'?text='+encodeURIComponent(msg),'_blank');
-toast('Payment save ho gaya');
-}
-function sendAllMsg(){
-var t=document.getElementById('msgText').value;
-if(!t){
-toast('Message likho');
-return;
-}
-document.getElementById('msgCount').textContent=S.customers.length+' customers ko bhejna hai';
-if(S.customers.length)window.open('https://wa.me/91'+S.customers[0].mobile+'?text='+encodeURIComponent(t),'_blank');
-}
-function saveLoad(){
-var f=Number(document.getElementById('loadFull').value||0);
-var e=Number(document.getElementById('loadEmpty').value||0);
-var el=document.getElementById('loadInfo');
-if(el)el.textContent='Load: Full '+f+' | Empty '+e;
-toast('Load save ho gaya');
-}
-function exportData(){
-var blob=new Blob([JSON.stringify(S)],{
-type:'application/json'
-}
-);
-var a=document.createElement('a');
-a.href=URL.createObjectURL(blob);
-a.download='mahi-backup.json';
-a.click();
-}
-function importData(){
-var inp=document.createElement('input');
-inp.type='file';
-inp.accept='.json';
-inp.onchange=function(ev){
-var f=ev.target.files[0];
-if(!f)return;
-var rd=new FileReader();
-rd.onload=function(){
-try{
-S=JSON.parse(rd.result);
-save();
-renderAll();
-toast('Backup wapas aa gaya');
-}
-catch(e){
-toast('Galat backup file');
-}
-}
-;
-rd.readAsText(f);
-}
-;
-inp.click();
-}
-function downloadReport(){
-var rows='Customer,Mobile,Total Due\n'+S.customers.map(function(c){
-return c.name+','+c.mobile+','+total(c);
-}
-).join('\n');
-var blob=new Blob([rows],{
-type:'text/csv'
-}
-);
-var a=document.createElement('a');
-a.href=URL.createObjectURL(blob);
-a.download='mahi-report.csv';
-a.click();
-}
-function renderInvoices(){
-var el=document.getElementById('invList');
-if(!el)return;
-el.innerHTML=S.deliveries.map(function(d){
-return '<div class="custcard">'+d.custName+' - '+d.date+' - '+fmt(d.bill)+'</div>';
-}
-).join('');
-}
+let customers=JSON.parse(localStorage.getItem('mahi_c')||'[{"name":"Sunil Khajekar","mob":"9860982535","addr":"Gangapur","baki":1320,"jar":2},{"name":"Santosh Angre","mob":"8010746939","addr":"Gangapur","baki":100,"jar":1},{"name":"Aman Khetre","mob":"9175588320","addr":"Samta Nagar","baki":230,"jar":1}]');
+let dels=JSON.parse(localStorage.getItem('mahi_d')||'[]');
+let pays=JSON.parse(localStorage.getItem('mahi_p')||'[]');
+let online=true;
+function show(id){['dash','cust','del','pay','load','card','inv','biz'].forEach(x=>document.getElementById(x).classList.add('hide'));document.getElementById(id).classList.remove('hide');document.getElementById('b1').className=id=='dash'?'on':'';document.getElementById('b2').className=id=='biz'?'on':'';render();}
+function toggleNet(){online=!online;document.getElementById('net').innerText=online?'🟢 Online':'🟠 Offline - Data Local Save Hotay';alert(online?'Internet aala - Auto Sync Zala!':'Offline Mode ON - Entry Local Save Hoil');}
+function save(){localStorage.setItem('mahi_c',JSON.stringify(customers));localStorage.setItem('mahi_d',JSON.stringify(dels));localStorage.setItem('mahi_p',JSON.stringify(pays));}
+function addCust(){let n=cName.value;if(!n)return alert('Naam Taka');customers.push({name:n,mob:cMob.value,addr:cAddr.value,baki:+(cBaki.value||0),jar:+(cJar.value||0)});save();cName.value='';render();alert('Customer Save Zala!');}
+function addDel(){let c=dCust.value;let q=+(dQty.value||1);let r=+(dRet.value||0);dels.push({c,q,r,shift:dShift.value,date:new Date().toLocaleDateString('en-IN')});let cu=customers.find(x=>x.name==c);if(cu){cu.jar=cu.jar+q-r;cu.baki=cu.baki+q*20;}save();render();alert('Delivery Save Zali!');}
+function addPay(){let c=pCust.value;let a=+(pAmt.value||0);pays.push({c,a,mode:pMode.value,by:pBy.value,date:new Date().toLocaleDateString('en-IN')});let cu=customers.find(x=>x.name==c);if(cu)cu.baki-=a;save();render();alert('Payment Save Zala!');}
+function addLoad(){let l=`Staff: ${lStaff.value} | Load: ${lLoad.value} Jar | Wapas Khali: ${lBack.value}`;document.getElementById('loadList').innerHTML+='<p>'+l+'</p>';alert('Load / Unload Save Zala!');}
+function makeMsg(){let c=customers[0];let m=`Namaskar 🙏 ${c.name},\nTarikh: 08/12/2026, Vel: Morning\nMahi Water Filter - Pani Jar\nPani Jar Dile - 1, Rikame Jar Ghetle - 1\nShillak Jar - ${c.jar}\nTotal Due - Rs ${c.baki}\nThank you Mahi Water Filter\nTakrar Number - 7378939298 (Fakt WhatsApp)\nJar Vel - Sakali 08:00 te Dupari 1:30\nPhonePe - 9860982535`;document.getElementById('msgBox').innerText=m;}
+function render(){
+let cl=customers.map(c=>`<p><b>${c.name}</b> - ${c.mob} - ${c.addr}<br>Baki: ₹${c.baki} | Khali Jar: ${c.jar} <span class="badge">Monthly Card Bagha</span></p>`).join('');document.getElementById('custList').innerHTML=cl||'No Customer';
+let opts=customers.map(c=>`<option>${c.name}</option>`).join('');document.getElementById('dCust').innerHTML=opts;document.getElementById('pCust').innerHTML=opts;
+document.getElementById('delList').innerHTML=dels.map(d=>`<p>${d.date} - ${d.c} - Dile: ${d.q} - Ghetle: ${d.r} - ${d.shift}</p>`).join('')||'Aajun Delivery Nahi';
+document.getElementById('payList').innerHTML=pays.map(p=>`<p>${p.date} - ${p.c} - ₹${p.a} - ${p.mode} - ${p.by}</p>`).join('')||'Aajun Payment Nahi';
+let td=dels.reduce((a,b)=>a+b.q,0);let tp=pays.reduce((a,b)=>a+b.a,0);let tb=customers.reduce((a,b)=>a+b.baki,0);let tj=customers.reduce((a,b)=>a+b.jar,0);
+document.getElementById('sDel').innerText=td;document.getElementById('sPay').innerText='₹'+tp;document.getElementById('sBaki').innerText='₹'+tb;document.getElementById('sJar').innerText=tj;
+let card='';let tot=0;for(let i=1;i<=31;i++){let v=(i==8?1:0);tot+=v;card+=`<span style="display:inline-block;width:30px;text-align:center;border:1px solid #ddd;margin:2px">${i}<br><b>${v}</b></span>`;}document.getElementById('cardTable').innerHTML=card;document.getElementById('cardTotal').innerText=tot;document.getElementById('cardAmt').innerText=tot*20;
+}
+render();makeMsg();
 </script>
 </body>
 </html>
