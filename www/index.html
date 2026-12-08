@@ -25,17 +25,14 @@ table{width:100%;border-collapse:collapse;font-size:13px}td,th{border-bottom:1px
 <div class="top">
 <h1>💧 MAHI WATER FILTER</h1>
 <p>Juna Manjri Road, Samta Nagar, Gangapur | Mo: 9860982535</p>
-<p>Jar Rate: Rs 20/- | Vel: Sakali 08:00 te Dupari 01:30 | 【entity-PhonePe¦canonical_name=PhonePe】: 9860982535</p>
+<p>Jar Rate: Rs 20/- | Vel: Sakali 08:00 te Dupari 01:30 | PhonePe: 9860982535</p>
 </div>
-
 <div class="nav">
 <button id="b1" class="on" onclick="show('dash')">DASHBOARD</button>
 <button id="b2" onclick="show('biz')">MY BUSINESS</button>
 <button onclick="show('cust')">CUSTOMERS</button>
 <button onclick="show('del')">DELIVERY</button>
 </div>
-
-<!-- DASHBOARD -->
 <div id="dash">
 <div class="card grid">
 <div class="stat"><b id="sDel">0</b><br>Today Delivery</div>
@@ -50,7 +47,7 @@ table{width:100%;border-collapse:collapse;font-size:13px}td,th{border-bottom:1px
 <button class="btn btn3" onclick="show('pay')">+ Create Payment</button>
 <button class="btn" style="background:#9c27b0" onclick="show('load')">+ Load / Unload</button>
 </div>
-<p><b>Offline Mode:</b> <span id="net">🟢 Online</span> <button onclick="toggleNet()">Change</button><br>
+<p><b>Offline Mode:</b> <span id="net">Online</span> <button onclick="toggleNet()">Change</button><br>
 <small>Agar internet nahi hai to entry offline save hogi, internet aate hi auto sync hogi.</small></p>
 </div>
 <div class="card"><h3>Monthly Card / Invoice / Report</h3>
@@ -60,8 +57,6 @@ table{width:100%;border-collapse:collapse;font-size:13px}td,th{border-bottom:1px
 <p id="msgBox" style="background:#fff9c4;padding:10px;border-radius:8px;white-space:pre-line"></p>
 </div>
 </div>
-
-<!-- CUSTOMER -->
 <div id="cust" class="hide"><div class="card"><h3>Create Customer</h3>
 <input id="cName" placeholder="Customer Naam - ex: Sunil Khajekar">
 <input id="cMob" placeholder="Mobile Number">
@@ -71,15 +66,26 @@ table{width:100%;border-collapse:collapse;font-size:13px}td,th{border-bottom:1px
 <input id="cJar" type="number" placeholder="Pichhle Mahine Khali Jar Baki">
 <button class="btn" onclick="addCust()">Customer Save Kara</button>
 </div><div class="card"><h3>Customer List</h3><div id="custList"></div></div></div>
-
-<!-- DELIVERY -->
 <div id="del" class="hide"><div class="card"><h3>Create Delivery - Single / Bulk</h3>
 <select id="dCust"></select>
 <input id="dQty" type="number" value="1" placeholder="Pani Jar Dile">
 <input id="dRet" type="number" value="1" placeholder="Rikame Jar Ghetle">
 <select id="dShift"><option>Morning</option><option>Evening</option></select>
 <button class="btn" onclick="addDel()">Delivery Save Kara</button>
-  <div style="display:flex;gap:5px">
+  <div style="background:#00A8E0;padding:10px;border-radius:10px;color:#fff">
+<div style="display:flex;justify-content:space-around;font-weight:bold;text-align:center">
+<span onclick="setTab('single')">Single<br>Delivery</span>
+<span style="border-bottom:3px solid #fff" onclick="setTab('bulk')">Bulk<br>Delivery</span>
+<span onclick="show('card')">Monthly<br>Card</span>
+<span onclick="show('del')">Past<br>Deliverie</span>
+</div>
+<div style="display:flex;gap:5px;margin-top:10px;background:#fff;padding:8px;border-radius:10px;color:#000">
+<span style="flex:1">◀ Dec 08, 2026, Tue 📅 ▶</span>
+<span style="flex:1">Morning ▼</span>
+</div>
+</div>
+<p style="text-align:right"><b>Select all (121)</b> <input type="checkbox" checked></p>
+<div style="display:flex;gap:5px">
 <button class="btn" onclick="setTab('single')">Single Delivery</button>
 <button class="btn btn2" onclick="setTab('bulk')">Bulk Delivery</button>
 </div>
@@ -90,137 +96,38 @@ table{width:100%;border-collapse:collapse;font-size:13px}td,th{border-bottom:1px
 <button class="btn btn3" onclick="shareBulk()">Share</button>
 </div>
 </div><div class="card"><h3>Today Deliveries</h3><div id="delList"></div></div></div>
-
-<!-- PAYMENT -->
 <div id="pay" class="hide"><div class="card"><h3>Create Payment</h3>
 <select id="pCust"></select>
 <input id="pAmt" type="number" placeholder="Kitne Rupaye Diye?">
-<select id="pMode"><option>Cash</option><option>Online</option><option>UPI / 【entity-PhonePe¦canonical_name=PhonePe】</option></select>
+<select id="pMode"><option>Cash</option><option>Online</option><option>UPI / PhonePe</option></select>
 <input id="pBy" placeholder="Kiske Paas Diye? - ex: Mahi Water Filter">
 <button class="btn btn3" onclick="addPay()">Payment Save Kara</button>
 </div><div class="card"><h3>Payment List</h3><div id="payList"></div></div></div>
-
-<!-- LOAD -->
 <div id="load" class="hide"><div class="card"><h3>Load / Unload</h3>
 <input id="lStaff" placeholder="Staff Naam">
 <input id="lLoad" type="number" placeholder="Gadi me Kitne Jar Load Kiye?">
 <input id="lBack" type="number" placeholder="Delivery Nantar Kitne Khali Jar Wapas?">
 <button class="btn" onclick="addLoad()">Save Kara</button><div id="loadList"></div>
 </div></div>
-
-<!-- MONTHLY CARD -->
 <div id="card" class="hide"><div class="card"><h3>Monthly Card - 1 Tarikh te 31 Tarikh</h3>
 <p>Customer: <b id="cardName">Sunil Khajekar</b></p>
 <div id="cardTable"></div>
 <p><b>Total Jar:</b> <span id="cardTotal"></span> | <b>Total:</b> ₹<span id="cardAmt"></span></p>
 <button class="btn" onclick="show('inv')">Invoice Bagha</button>
 </div></div>
-
-<!-- INVOICE -->
 <div id="inv" class="hide"><div class="card"><h3>Invoice - 1119</h3>
 <p><b>From:</b> Mahi Water Filter, Gangapur<br><b>To:</b> <span id="invName">Sunil Khajekar</span><br><b>Period:</b> 01/12/2026 to 08/12/2026</p>
 <table><tr><th>Product</th><th>Qty</th><th>Rate</th><th>Total</th></tr>
 <tr><td>Pani Jar</td><td id="invQty">20</td><td>20</td><td id="invTotal">400</td></tr></table>
-<p>Security Deposit: 0 | 【entity-PhonePe¦canonical_name=PhonePe】: 9860982535 | UPI: pravinharishchandra@ybl</p>
+<p>Security Deposit: 0 | PhonePe: 9860982535 | UPI: pravinharishchandra@ybl</p>
 </div></div>
-
-<!-- BUSINESS -->
 <div id="biz" class="hide"><div class="card"><h3>My Business - Permissions</h3>
 <p><b>Admin Login:</b> Full Access - Sab Permission De / Band Kar Sakta Hai</p>
 <p><b>Staff Login:</b> <input type="checkbox" checked> Delivery <input type="checkbox" checked> Payment <input type="checkbox"> Customer Add</p>
 <p><b>Customer Login:</b> <input type="checkbox" checked> Apna Monthly Card <input type="checkbox" checked> Apna Invoice</p>
 <button class="btn" onclick="alert('Permission Save Zali!')">Permission Save Kara</button>
 </div></div>
-<script>
-let customers=JSON.parse(localStorage.getItem('mahi_c')||'[{"name":"Sunil Khajekar","mob":"9860982535","addr":"Gangapur","baki":1320,"jar":2},{"name":"Santosh Angre","mob":"8010746939","addr":"Gangapur","baki":100,"jar":1},{"name":"Aman Khetre","mob":"9175588320","addr":"Samta Nagar","baki":230,"jar":1}]');
-let dels=JSON.parse(localStorage.getItem('mahi_d')||'[]');
-let pays=JSON.parse(localStorage.getItem('mahi_p')||'[]');
-let online=true;
-function show(id){['dash','cust','del','pay','load','card','inv','biz'].forEach(x=>document.getElementById(x).classList.add('hide'));document.getElementById(id).classList.remove('hide');document.getElementById('b1').className=id=='dash'?'on':'';document.getElementById('b2').className=id=='biz'?'on':'';render();}
-function toggleNet(){online=!online;document.getElementById('net').innerText=online?'🟢 Online':'🟠 Offline - Data Local Save Hotay';alert(online?'Internet aala - Auto Sync Zala!':'Offline Mode ON - Entry Local Save Hoil');}
-function save(){localStorage.setItem('mahi_c',JSON.stringify(customers));localStorage.setItem('mahi_d',JSON.stringify(dels));localStorage.setItem('mahi_p',JSON.stringify(pays));}
-function addCust(){let n=cName.value;if(!n)return alert('Naam Taka');customers.push({name:n,mob:cMob.value,addr:cAddr.value,baki:+(cBaki.value||0),jar:+(cJar.value||0)});save();cName.value='';render();alert('Customer Save Zala!');}
-function addDel(){let c=dCust.value;let q=+(dQty.value||1);let r=+(dRet.value||0);dels.push({c,q,r,shift:dShift.value,date:new Date().toLocaleDateString('en-IN')});let cu=customers.find(x=>x.name==c);if(cu){cu.jar=cu.jar+q-r;cu.baki=cu.baki+q*20;}save();render();alert('Delivery Save Zali!');}
-function addPay(){let c=pCust.value;let a=+(pAmt.value||0);pays.push({c,a,mode:pMode.value,by:pBy.value,date:new Date().toLocaleDateString('en-IN')});let cu=customers.find(x=>x.name==c);if(cu)cu.baki-=a;save();render();alert('Payment Save Zala!');}
-function addLoad(){let l=`Staff: ${lStaff.value} | Load: ${lLoad.value} Jar | Wapas Khali: ${lBack.value}`;document.getElementById('loadList').innerHTML+='<p>'+l+'</p>';alert('Load / Unload Save Zala!');}
-function makeMsg(){let c=customers[0];let m=`Namaskar 🙏 ${c.name},\nTarikh: 08/12/2026, Vel: Morning\nMahi Water Filter - Pani Jar\nPani Jar Dile - 1, Rikame Jar Ghetle - 1\nShillak Jar - ${c.jar}\nTotal Due - Rs ${c.baki}\nThank you Mahi Water Filter\nTakrar Number - 7378939298 (Fakt WhatsApp)\nJar Vel - Sakali 08:00 te Dupari 1:30\nPhonePe - 9860982535`;document.getElementById('msgBox').innerText=m;}
-function render(){
-let cl=customers.map(c=>`<p><b>${c.name}</b> - ${c.mob} - ${c.addr}<br>Baki: ₹${c.baki} | Khali Jar: ${c.jar} <span class="badge">Monthly Card Bagha</span></p>`).join('');document.getElementById('custList').innerHTML=cl||'No Customer';
-let opts=customers.map(c=>`<option>${c.name}</option>`).join('');document.getElementById('dCust').innerHTML=opts;document.getElementById('pCust').innerHTML=opts;
-document.getElementById('delList').innerHTML=dels.map(d=>`<p>${d.date} - ${d.c} - Dile: ${d.q} - Ghetle: ${d.r} - ${d.shift}</p>`).join('')||'Aajun Delivery Nahi';
-document.getElementById('payList').innerHTML=pays.map(p=>`<p>${p.date} - ${p.c} - ₹${p.a} - ${p.mode} - ${p.by}</p>`).join('')||'Aajun Payment Nahi';
-let td=dels.reduce((a,b)=>a+b.q,0);let tp=pays.reduce((a,b)=>a+b.a,0);let tb=customers.reduce((a,b)=>a+b.baki,0);let tj=customers.reduce((a,b)=>a+b.jar,0);
-document.getElementById('sDel').innerText=td;document.getElementById('sPay').innerText='₹'+tp;document.getElementById('sBaki').innerText='₹'+tb;document.getElementById('sJar').innerText=tj;
-let card='';let tot=0;for(let i=1;i<=31;i++){let v=(i==8?1:0);tot+=v;card+=`<span style="display:inline-block;width:30px;text-align:center;border:1px solid #ddd;margin:2px">${i}<br><b>${v}</b></span>`;}document.getElementById('cardTable').innerHTML=card;document.getElementById('cardTotal').innerText=tot;document.getElementById('cardAmt').innerText=tot*20;
-}
-render();makeMsg();
-  <script>
-function doLogin(){
-let mob=document.getElementById('loginMob').value.trim();
-let r=document.getElementById('loginRole').value;
-let p=document.getElementById('loginPass').value.trim();
-if(!mob || !p){ alert('ID aur Password Taka'); return; }
-if(r=='admin' && mob=='9860982535' && p=='1234'){
-document.getElementById('loginBox').style.display='none';
-alert('Admin Login Zala!'); return;
-}
-if(r=='staff' && mob=='9960389710' && p=='1111'){
-document.getElementById('loginBox').style.display='none';
-alert('Staff 1 Login Zala!'); show('del'); return;
-}
-if(r=='staff' && mob=='8208383861' && p=='2222'){
-document.getElementById('loginBox').style.display='none';
-alert('Staff 2 Login Zala!'); show('del'); return;
-}
-if(r=='customer' && p=='0000'){
-document.getElementById('loginBox').style.display='none';
-alert('Customer Login Zala!'); show('card'); return;
-}
-alert('ID ya Password Chukicha Ahe!');
-}
-</script>
-
-<!-- ===== 2. BULK DELIVERY WALA CODE - Screenshot Jaisa ===== -->
-<script>
-let bulkData={};
-function renderBulk(){
-let h='';
-customers.forEach((c,i)=>{
-let d=bulkData[i]||{del:0,rec:0,pay:0,mode:'Cash'};bulkData[i]=d;
-h+=`<div class="card" style="border:2px solid #ffcccc">
-<p style="color:green;margin:0"><b>New Delivery</b></p>
-<p style="font-size:20px;margin:2px"><b>${c.name}</b></p>
-<p style="margin:2px;color:#666">${c.mob} | ${c.addr||'Gangapur'}</p>
-<p>Create transaction for Dec 08, 2026.</p>
-<p><b>पाणी जार</b> Unbalance Jar:- ${c.jar} &nbsp; Rate:- 20.0/- &nbsp; Baki:- ₹${c.baki}</p>
-<hr>
-<p><b>Jar Dile:</b> <button onclick="chg(${i},'del',-1)">-</button> <b style="font-size:18px">${d.del}</b> <button onclick="chg(${i},'del',1)">+</button> <span style="color:#999">Kitne Jar Diye</span></p>
-<p><b>Jar Ghetle:</b> <button onclick="chg(${i},'rec',-1)">-</button> <b style="font-size:18px">${d.rec}</b> <button onclick="chg(${i},'rec',1)">+</button> <span style="color:#999">Kitne Khali Liye</span></p>
-<p><b>Paise Dile:</b> <button onclick="chgPay(${i},-20)">-</button> <b style="font-size:18px">₹${d.pay}</b> <button onclick="chgPay(${i},20)">+</button> <select onchange="bulkData[${i}].mode=this.value" style="width:100px;display:inline-block"><option>Cash</option><option>Online</option><option>UPI</option></select></p>
-<p style="background:#e8f5e9;padding:8px;border-radius:8px"><b>Total:</b> ${d.del} x 20 = ₹${d.del*20} | Paise Mile ₹${d.pay} | Baki: ₹${c.baki + d.del*20 - d.pay}</p>
-</div>`;
-});
-let el=document.getElementById('bulkList');
-if(el) el.innerHTML=h;
-}
-function chg(i,k,v){bulkData[i][k]=Math.max(0,(bulkData[i][k]||0)+v);renderBulk();}
-function chgPay(i,v){bulkData[i].pay=Math.max(0,(bulkData[i].pay||0)+v);renderBulk();}
-function resetBulk(){bulkData={};renderBulk();}
-function submitBulk(){
-let cnt=0;
-customers.forEach((c,i)=>{let d=bulkData[i];if(d&&(d.del>0||d.pay>0)){dels.push({c:c.name,q:d.del,r:d.rec,shift:'Morning',date:'08/12/2026'});if(d.pay>0) pays.push({c:c.name,a:d.pay,mode:d.mode,by:'Mahi Water Filter',date:'08/12/2026'});c.jar=c.jar+d.del-d.rec;c.baki=c.baki+d.del*20-d.pay;cnt++;}});
-save();render();alert(cnt+' Customer chi Entry Submit Zali!');
-}
-function shareBulk(){
-let txt='Namaskar 🙏 Mahi Water Filter\nTarikh: 08/12/2026\n';
-customers.forEach((c,i)=>{let d=bulkData[i];if(d&&(d.del>0||d.pay>0)){txt+=`${c.name} - Jar Dile: ${d.del}, Jar Ghetle: ${d.rec}, Paise Dile: ₹${d.pay} (${d.mode}), Baki: ₹${c.baki}\n`;}});
-txt+='Thank You - Mahi Water Filter, PhonePe: 9860982535';
-window.open('https://wa.me/?text='+encodeURIComponent(txt),'_blank');
-}
-function setTab(t){if(t=='bulk') renderBulk();}
-</script>
-</script>
-  <div id="loginBox" style="position:fixed;top:0;left:0;right:0;bottom:0;background:#00A8E0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px">
+<div id="loginBox" style="position:fixed;top:0;left:0;right:0;bottom:0;background:#00A8E0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px">
 <div style="background:#fff;padding:20px;border-radius:16px;width:100%;max-width:360px;text-align:center">
 <h2>💧 MAHI WATER FILTER</h2>
 <p>Juna Manjri Road, Samta Nagar, Gangapur</p>
@@ -229,13 +136,31 @@ function setTab(t){if(t=='bulk') renderBulk();}
 <select id="loginRole"><option value="admin">Admin Login</option><option value="staff">Staff Login</option><option value="customer">Customer Login</option></select>
 <input id="loginPass" type="password" placeholder="Password Taka">
 <button class="btn" onclick="doLogin()">Login</button>
-< style="font-size:12px;text-align:left;background:#f5f5f5;padding:10px;border-radius:8px">
-<b>Admin:</b> 9860982535 / 1234<br>
-<b>Staff 1:</b> 9960389710 / 1111<br>
-<b>Staff 2:</b> 8208383861 / 2222<br>
-<b>Customer:</b> Apna Mobile / 0000
-</p>
 </div>
-  </div>
+</div>
+<script>
+let customers=JSON.parse(localStorage.getItem('mahi_c')||'[{"name":"Sunil Khajekar","mob":"9860982535","addr":"Gangapur","baki":1320,"jar":2},{"name":"Santosh Angre","mob":"8010746939","addr":"Gangapur","baki":100,"jar":1},{"name":"Aman Khetre","mob":"9175588320","addr":"Samta Nagar","baki":230,"jar":1}]');
+let dels=JSON.parse(localStorage.getItem('mahi_d')||'[]');
+let pays=JSON.parse(localStorage.getItem('mahi_p')||'[]');
+let online=true;let bulkData={};
+function doLogin(){let mob=document.getElementById('loginMob').value.trim();let r=document.getElementById('loginRole').value;let p=document.getElementById('loginPass').value.trim();if(!mob||!p){alert('ID aur Password Taka');return;}if(r=='admin'&&mob=='9860982535'&&p=='1234'){document.getElementById('loginBox').style.display='none';alert('Admin Login Zala!');return;}if(r=='staff'&&mob=='9960389710'&&p=='1111'){document.getElementById('loginBox').style.display='none';alert('Staff 1 Login Zala!');show('del');return;}if(r=='staff'&&mob=='8208383861'&&p=='2222'){document.getElementById('loginBox').style.display='none';alert('Staff 2 Login Zala!');show('del');return;}if(r=='customer'&&p=='0000'){document.getElementById('loginBox').style.display='none';alert('Customer Login Zala!');show('card');return;}alert('ID ya Password Chukicha Ahe!');}
+function show(id){['dash','cust','del','pay','load','card','inv','biz'].forEach(x=>document.getElementById(x).classList.add('hide'));document.getElementById(id).classList.remove('hide');render();}
+function toggleNet(){online=!online;document.getElementById('net').innerText=online?'Online':'Offline - Data Local Save Hotay';}
+function save(){localStorage.setItem('mahi_c',JSON.stringify(customers));localStorage.setItem('mahi_d',JSON.stringify(dels));localStorage.setItem('mahi_p',JSON.stringify(pays));}
+function addCust(){let n=cName.value;if(!n)return alert('Naam Taka');customers.push({name:n,mob:cMob.value,addr:cAddr.value,baki:+(cBaki.value||0),jar:+(cJar.value||0)});save();render();alert('Customer Save Zala!');}
+function addDel(){let c=dCust.value;let q=+(dQty.value||1);let r=+(dRet.value||0);dels.push({c,q,r,shift:dShift.value,date:new Date().toLocaleDateString('en-IN')});let cu=customers.find(x=>x.name==c);if(cu){cu.jar=cu.jar+q-r;cu.baki=cu.baki+q*20;}save();render();alert('Delivery Save Zali!');}
+function addPay(){let c=pCust.value;let a=+(pAmt.value||0);pays.push({c,a,mode:pMode.value,by:pBy.value,date:new Date().toLocaleDateString('en-IN')});let cu=customers.find(x=>x.name==c);if(cu)cu.baki-=a;save();render();alert('Payment Save Zala!');}
+function addLoad(){document.getElementById('loadList').innerHTML+='<p>Staff: '+lStaff.value+' | Load: '+lLoad.value+' | Wapas: '+lBack.value+'</p>';}
+function makeMsg(){let c=customers[0];document.getElementById('msgBox').innerText='Namaskar '+c.name+',\nTarikh: 08/12/2026, Vel: Morning\nMahi Water Filter - Pani Jar\nPani Jar Dile - 1, Rikame Jar Ghetle - 1\nShillak Jar - '+c.jar+'\nTotal Due - Rs '+c.baki+'\nThank You - Mahi Water Filter\nPhonePe - 9860982535';}
+function renderBulk(){let h='';customers.forEach((c,i)=>{let d=bulkData[i]||{del:0,rec:0,pay:0,mode:'Cash'};bulkData[i]=d;h+='<div class="card" style="border:2px solid #ffcccc"><p style="color:green;margin:0"><b>New Delivery</b></p><p style="font-size:20px;margin:2px"><b>'+c.name+'</b></p><p>'+c.mob+' | '+(c.addr||'Gangapur')+'</p><p><b>Pani Jar</b> Unbalance Jar:- '+c.jar+' Rate:- 20/- Baki:- Rs '+c.baki+'</p><hr><p><b>Jar Dile:</b> <button onclick="chg('+i+',\'del\',-1)">-</button> <b>'+d.del+'</b> <button onclick="chg('+i+',\'del\',1)">+</button></p><p><b>Jar Ghetle:</b> <button onclick="chg('+i+',\'rec\',-1)">-</button> <b>'+d.rec+'</b> <button onclick="chg('+i+',\'rec\',1)">+</button></p><p><b>Paise Dile:</b> <button onclick="chgPay('+i+',-20)">-</button> <b>Rs '+d.pay+'</b> <button onclick="chgPay('+i+',20)">+</button> <select onchange="bulkData['+i+'].mode=this.value" style="width:100px;display:inline-block"><option>Cash</option><option>Online</option><option>UPI</option></select></p><p style="background:#e8f5e9;padding:8px;border-radius:8px">Total: '+d.del+' x 20 = Rs '+(d.del*20)+' | Paise Mile Rs '+d.pay+' | Baki: Rs '+(c.baki+d.del*20-d.pay)+'</p></div>';});let el=document.getElementById('bulkList');if(el)el.innerHTML=h;}
+function chg(i,k,v){bulkData[i][k]=Math.max(0,(bulkData[i][k]||0)+v);renderBulk();}
+function chgPay(i,v){bulkData[i].pay=Math.max(0,(bulkData[i].pay||0)+v);renderBulk();}
+function resetBulk(){bulkData={};renderBulk();}
+function submitBulk(){let cnt=0;customers.forEach((c,i)=>{let d=bulkData[i];if(d&&(d.del>0||d.pay>0)){dels.push({c:c.name,q:d.del,r:d.rec,shift:'Morning',date:'08/12/2026'});if(d.pay>0)pays.push({c:c.name,a:d.pay,mode:d.mode,by:'Mahi Water Filter',date:'08/12/2026'});c.jar=c.jar+d.del-d.rec;c.baki=c.baki+d.del*20-d.pay;cnt++;}});save();render();alert(cnt+' Customer chi Entry Submit Zali!');}
+function shareBulk(){let txt='Namaskar Mahi Water Filter\nTarikh: 08/12/2026\n';customers.forEach((c,i)=>{let d=bulkData[i];if(d&&(d.del>0||d.pay>0)){txt+=c.name+' - Jar Dile: '+d.del+', Jar Ghetle: '+d.rec+', Paise Dile: Rs '+d.pay+' ('+d.mode+'), Baki: Rs '+c.baki+'\n';}});txt+='Thank You - Mahi Water Filter, PhonePe: 9860982535';window.open('https://wa.me/?text='+encodeURIComponent(txt),'_blank');}
+function setTab(t){if(t=='bulk')renderBulk();}
+function render(){let cl=customers.map(c=>'<p><b>'+c.name+'</b> - '+c.mob+' - '+c.addr+'<br>Baki: Rs '+c.baki+' | Khali Jar: '+c.jar+'</p>').join('');document.getElementById('custList').innerHTML=cl;let opts=customers.map(c=>'<option>'+c.name+'</option>').join('');document.getElementById('dCust').innerHTML=opts;document.getElementById('pCust').innerHTML=opts;document.getElementById('delList').innerHTML=dels.map(d=>'<p>'+d.date+' - '+d.c+' - Dile: '+d.q+' - Ghetle: '+d.r+'</p>').join('')||'Aajun Delivery Nahi';document.getElementById('payList').innerHTML=pays.map(p=>'<p>'+p.date+' - '+p.c+' - Rs '+p.a+' - '+p.mode+'</p>').join('')||'Aajun Payment Nahi';let td=dels.reduce((a,b)=>a+b.q,0);let tp=pays.reduce((a,b)=>a+b.a,0);let tb=customers.reduce((a,b)=>a+b.baki,0);let tj=customers.reduce((a,b)=>a+b.jar,0);document.getElementById('sDel').innerText=td;document.getElementById('sPay').innerText='Rs '+tp;document.getElementById('sBaki').innerText='Rs '+tb;document.getElementById('sJar').innerText=tj;let card='';let tot=0;for(let i=1;i<=31;i++){let v=(i==8?1:0);tot+=v;card+='<span style="display:inline-block;width:30px;text-align:center;border:1px solid #ddd;margin:2px">'+i+'<br><b>'+v+'</b></span>';}document.getElementById('cardTable').innerHTML=card;document.getElementById('cardTotal').innerText=tot;document.getElementById('cardAmt').innerText=tot*20;}
+render();makeMsg();
+</script>
 </body>
 </html>
