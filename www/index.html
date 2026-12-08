@@ -79,6 +79,16 @@ table{width:100%;border-collapse:collapse;font-size:13px}td,th{border-bottom:1px
 <input id="dRet" type="number" value="1" placeholder="Rikame Jar Ghetle">
 <select id="dShift"><option>Morning</option><option>Evening</option></select>
 <button class="btn" onclick="addDel()">Delivery Save Kara</button>
+  <div style="display:flex;gap:5px">
+<button class="btn" onclick="setTab('single')">Single Delivery</button>
+<button class="btn btn2" onclick="setTab('bulk')">Bulk Delivery</button>
+</div>
+<div id="bulkList"></div>
+<div style="display:flex;gap:5px">
+<button class="btn" onclick="resetBulk()">Reset</button>
+<button class="btn" onclick="submitBulk()">Submit</button>
+<button class="btn btn3" onclick="shareBulk()">Share</button>
+</div>
 </div><div class="card"><h3>Today Deliveries</h3><div id="delList"></div></div></div>
 
 <!-- PAYMENT -->
@@ -144,28 +154,6 @@ document.getElementById('sDel').innerText=td;document.getElementById('sPay').inn
 let card='';let tot=0;for(let i=1;i<=31;i++){let v=(i==8?1:0);tot+=v;card+=`<span style="display:inline-block;width:30px;text-align:center;border:1px solid #ddd;margin:2px">${i}<br><b>${v}</b></span>`;}document.getElementById('cardTable').innerHTML=card;document.getElementById('cardTotal').innerText=tot;document.getElementById('cardAmt').innerText=tot*20;
 }
 render();makeMsg();
-  <!-- ===== 1. LOGIN WALA CODE ===== -->
-<div id="loginBox" style="position:fixed;top:0;left:0;right:0;bottom:0;background:#00A8E0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px">
-<div style="background:#fff;padding:20px;border-radius:16px;width:100%;max-width:360px;text-align:center">
-<h2>💧 MAHI WATER FILTER</h2>
-<p>Juna Manjri Road, Samta Nagar, Gangapur</p>
-<h3>🔐 Login Karo</h3>
-<input id="loginMob" placeholder="ID / Mobile Number Taka">
-<select id="loginRole">
-<option value="admin">Admin Login</option>
-<option value="staff">Staff Login</option>
-<option value="customer">Customer Login</option>
-</select>
-<input id="loginPass" type="password" placeholder="Password Taka">
-<button class="btn" onclick="doLogin()">Login</button>
-<p style="font-size:12px;text-align:left;background:#f5f5f5;padding:10px;border-radius:8px">
-<b>Admin:</b> ID 9860982535 / Pass 1234<br>
-<b>Staff 1:</b> ID 9960389710 / Pass 1111<br>
-<b>Staff 2:</b> ID 8208383861 / Pass 2222<br>
-<b>Customer:</b> ID Apna Mobile / Pass 0000
-</p>
-</div>
-</div>
 <script>
 function doLogin(){
 let mob=document.getElementById('loginMob').value.trim();
@@ -235,5 +223,22 @@ window.open('https://wa.me/?text='+encodeURIComponent(txt),'_blank');
 function setTab(t){if(t=='bulk') renderBulk();}
 </script>
 </script>
+  <div id="loginBox" style="position:fixed;top:0;left:0;right:0;bottom:0;background:#00A8E0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px">
+<div style="background:#fff;padding:20px;border-radius:16px;width:100%;max-width:360px;text-align:center">
+<h2>💧 MAHI WATER FILTER</h2>
+<p>Juna Manjri Road, Samta Nagar, Gangapur</p>
+<h3>Login Karo</h3>
+<input id="loginMob" placeholder="ID / Mobile Number Taka">
+<select id="loginRole"><option value="admin">Admin Login</option><option value="staff">Staff Login</option><option value="customer">Customer Login</option></select>
+<input id="loginPass" type="password" placeholder="Password Taka">
+<button class="btn" onclick="doLogin()">Login</button>
+<p style="font-size:12px;text-align:left;background:#f5f5f5;padding:10px;border-radius:8px">
+<b>Admin:</b> 9860982535 / 1234<br>
+<b>Staff 1:</b> 9960389710 / 1111<br>
+<b>Staff 2:</b> 8208383861 / 2222<br>
+<b>Customer:</b> Apna Mobile / 0000
+</p>
+</div>
+  </div>
 </body>
 </html>
