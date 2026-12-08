@@ -84,6 +84,7 @@ table{width:100%;border-collapse:collapse;font-size:13px}td,th{border-bottom:1px
 <input id="dQty" type="number" value="1" placeholder="Pani Jar Dile">
 <input id="dRet" type="number" value="1" placeholder="Rikame Jar Ghetle">
 <select id="dShift"><option>Morning</option><option>Evening</option></select>
+  <input type="date" id="dDate" value="2026-12-08">
 <button class="btn" onclick="addDel()">Delivery Save Kara</button>
 <div style="background:#00A8E0;padding:10px;border-radius:10px;color:#fff">
 <div style="display:flex;justify-content:space-around;font-weight:bold;text-align:center">
@@ -109,6 +110,7 @@ table{width:100%;border-collapse:collapse;font-size:13px}td,th{border-bottom:1px
 <input id="pAmt" type="number" placeholder="Kitne Rupaye Diye?">
 <select id="pMode"><option>Cash</option><option>Online</option><option>UPI / PhonePe</option></select>
 <input id="pBy" placeholder="Kiske Paas Diye?">
+  <input type="date" id="pDate" value="2026-12-08">
 <button class="btn btn3" onclick="addPay()">Payment Save Kara</button>
 </div><div class="card"><h3>Payment List - Kon Diya, Kon Baki</h3><div id="payList"></div></div></div>
 <div id="load" class="hide"><div class="card"><h3>Load / Unload - 2 Bar</h3>
@@ -216,6 +218,8 @@ function show(id){['dash','cust','del','pay','load','card','inv','biz','route','
 function toggleNet(){online=!online;document.getElementById('net').innerText=online?'Online':'Offline - Data Local Save Hotay';}
 function save(){localStorage.setItem('mahi_c',JSON.stringify(customers));localStorage.setItem('mahi_d',JSON.stringify(dels));localStorage.setItem('mahi_p',JSON.stringify(pays));}
 function addCust(){let n=cName.value;if(!n)return alert('Naam Taka');customers.push({name:n,mob:cMob.value,addr:cAddr.value,baki:+(cBaki.value||0),jar:+(cJar.value||0)});save();render();alert('Customer Save Zala!');}
+  function editCust(i){let c=customers[i];let n=prompt('Naam Badla',c.name);if(n)c.name=n;let b=prompt('Baki Badla',c.baki);if(b!==null)c.baki=+b;let j=prompt('Khali Jar Badla',c.jar);if(j!==null)c.jar=+j;save();render();alert('Edit Zala!');}
+function delCust(i){if(confirm('Ha Customer Delete Karu Ka?')){customers.splice(i,1);save();render();}}
 function addDel(){let c=dCust.value;let q=+(dQty.value||1);let r=+(dRet.value||0);dels.push({c,q,r,shift:dShift.value,date:new Date().toLocaleDateString('en-IN')});let cu=customers.find(x=>x.name==c);if(cu){cu.jar=cu.jar+q-r;cu.baki=cu.baki+q*20;}save();render();alert('Delivery Save Zali!');}
 function addPay(){let c=pCust.value;let a=+(pAmt.value||0);let m=pMode.value;pays.push({c,a,mode:m,by:pBy.value,date:new Date().toLocaleDateString('en-IN')});let cu=customers.find(x=>x.name==c);if(cu)cu.baki-=a;save();render();sharePayOne(c,a,m);}
 function addLoad(){document.getElementById('loadList').innerHTML+='<p>Staff: '+lStaff.value+' | Load: '+lLoad.value+' | Wapas: '+lBack.value+'</p>';}
