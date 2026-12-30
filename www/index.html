@@ -1,243 +1,1134 @@
 <!DOCTYPE html>
-<html lang="mr">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Mahi Water Filter - PurePani Jaisa</title>
+<html lang="mr"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>MAHI WATER FILTER</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
 <style>
-*{box-sizing:border-box;font-family:Arial}body{margin:0;background:#f0f4f8}
-.top{background:#00A8E0;color:#fff;padding:14px;text-align:center}
-.top h1{margin:0;font-size:26px}.top p{margin:3px;font-size:13px}
-.nav{display:flex;background:#fff;box-shadow:0 2px 5px #ccc;overflow-x:auto}
-.nav button{flex:1;padding:12px;border:0;background:#fff;font-weight:bold;cursor:pointer;white-space:nowrap}
-.nav button.on{background:#00A8E0;color:#fff}
-.card{background:#fff;margin:10px;padding:14px;border-radius:12px;box-shadow:0 1px 4px #ccc}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.btn{background:#00A8E0;color:#fff;border:0;padding:10px 14px;border-radius:8px;width:100%;margin-top:8px;font-weight:bold;cursor:pointer}
-.btn2{background:#ff9800}.btn3{background:#4caf50}.btn4{background:#9c27b0}
-input,select{width:100%;padding:10px;margin:5px 0;border:1px solid #ccc;border-radius:8px}
-table{width:100%;border-collapse:collapse;font-size:13px}td,th{border-bottom:1px solid #eee;padding:8px;text-align:left}
-.hide{display:none}.stat{background:#00A8E0;color:#fff;padding:12px;border-radius:10px;text-align:center}
-</style>
-</head>
-<body>
-<div class="top">
-<h1>💧 MAHI WATER FILTER</h1>
-<p>Juna Manjri Road, Samta Nagar, Gangapur | Mo: 9860982535</p>
-<p>Jar Rate: Rs 20/- | Vel: Sakali 08:00 te Dupari 01:30 | PhonePe: 9860982535 | Takrar: 7378939298 (Fakt WhatsApp)</p>
+:root{--p:#0284c7;--pd:#0369a1;--bg:#f1f5f9;--w:#fff;--d:#0f172a;--m:#64748b;--g:#16a34a;--r:#dc2626;--o:#ea580c;--b:#e2e8f0}
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
+body{background:var(--bg);color:var(--d);padding-bottom:76px}
+#login{position:fixed;inset:0;background:linear-gradient(135deg,#0284c7,#0369a1);z-index:999;display:flex;align-items:center;justify-content:center;padding:18px}
+.lbox{background:#fff;width:100%;max-width:360px;padding:24px 20px;border-radius:16px;text-align:center}
+.lbox h2{color:var(--pd);font-size:20px;margin:8px 0 4px}.lbox p{color:var(--m);font-size:12px;margin-bottom:14px}
+.topbar{background:linear-gradient(90deg,var(--pd),var(--p));color:#fff;padding:11px 14px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:50}
+.back{background:rgba(255,255,255,.18);border:none;color:#fff;padding:6px 10px;border-radius:8px;font-weight:700;font-size:12px;cursor:pointer}
+.hdr{background:linear-gradient(135deg,#0369a1,#0284c7);color:#fff;padding:14px 16px 22px;border-radius:0 0 20px 20px}
+.hrow{display:flex;justify-content:space-between;align-items:center}.hrow h1{font-size:18px}
+.hsub{font-size:11.5px;opacity:.92;margin-top:2px}
+.pill-role{background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.35);color:#fff;padding:5px 10px;border-radius:99px;font-size:11px;font-weight:700}
+.sbar{margin-top:8px;font-size:11px;background:rgba(0,0,0,.14);padding:5px 10px;border-radius:8px}
+.vw{display:none}.vw.act{display:block}.wrap{padding:10px 12px}
+.st{font-size:12.5px;font-weight:800;color:#334155;margin:12px 0 8px}
+.dgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.dcard{background:#fff;border-radius:12px;padding:11px;border:1px solid var(--b);display:flex;gap:10px;align-items:center;cursor:pointer}
+.dico{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center}
+.dinf h2{font-size:17px}.dinf span{font-size:11px;color:var(--m);font-weight:600}
+.mgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.mbtn{background:#fff;border:1px solid var(--b);border-radius:12px;padding:11px 6px;display:flex;flex-direction:column;align-items:center;gap:5px;cursor:pointer}
+.mbtn i{font-size:17px;color:var(--p)}.mbtn span{font-size:11px;font-weight:700}
+.box{background:#fff;border-radius:12px;padding:12px;border:1px solid var(--b);margin-bottom:10px}
+.fg{margin-bottom:9px}.fg label{display:block;font-size:11.5px;font-weight:700;color:#334155;margin-bottom:4px}
+.inp{width:100%;padding:9px 10px;border:1.5px solid #cbd5e1;border-radius:9px;font-size:13px;background:#fff}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.btn{width:100%;padding:10px 12px;border:none;border-radius:9px;font-size:13px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.b-blue{background:var(--p);color:#fff}.b-wa{background:var(--g);color:#fff}.b-call{background:#0369a1;color:#fff}
+.b-red{background:var(--r);color:#fff}.b-org{background:var(--o);color:#fff}
+.b-outline{background:#fff;color:var(--pd);border:1.5px solid var(--p)}
+.b-sm{width:auto;padding:5px 8px;font-size:11px;border-radius:7px}
+.tabs{display:flex;gap:6px;margin:10px 0}
+.tab{flex:1;padding:8px;border-radius:9px;border:1.5px solid var(--b);background:#fff;font-size:12px;font-weight:700;cursor:pointer}
+.tab.act{background:var(--p);color:#fff}
+.blk-card{background:#fff;border:1px solid var(--b);border-left:5px solid var(--p);border-radius:16px;padding:15px;margin-bottom:12px}
+.blk-card.done{background:#ecfdf5;border-left-color:#16a34a}
+.blk-meta{font-size:11.5px;color:#475569;margin:7px 0;background:#f8fafc;padding:6px 9px;border-radius:8px}
+.tstep{display:flex;align-items:center;gap:8px}
+.tsbtn{width:48px;height:48px;border:1.5px solid #cbd5e1;background:#fff;border-radius:12px;font-weight:900;font-size:22px;cursor:pointer}
+.tinp{flex:1;width:100%;height:48px;text-align:center;border:1.5px solid #94a3b8;border-radius:12px;font-weight:900;font-size:17px}
+.q-mini{padding:7px 12px;font-size:12px;font-weight:800;border-radius:9px;border:1px solid #cbd5e1;background:#fff;cursor:pointer}
+.cust-card,.rcard{background:#fff;border:1px solid var(--b);border-radius:12px;padding:10px 12px;margin-bottom:8px;cursor:pointer}
+.rcard{display:flex;justify-content:space-between;align-items:center;gap:8px;border-left:4px solid var(--p)}
+.cust-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-top:8px;text-align:center}
+.cstat{background:#f8fafc;border-radius:8px;padding:5px 3px}.cval{font-size:12.5px;font-weight:800}.clbl{font-size:10px;color:var(--m)}
+.pill{font-size:10px;font-weight:800;padding:2px 7px;border-radius:99px}
+.p-blu{background:#e0f2fe;color:#0369a1}.p-grn{background:#dcfce7;color:#15803d}.p-org{background:#ffedd5;color:#c2410c}.p-red{background:#fee2e2;color:#b91c1c}
+.cgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.ccell{border:1px solid var(--b);border-radius:7px;padding:4px 2px;text-align:center;background:#fff}
+.ccell.on{background:#eff6ff}.cday{font-size:10px;font-weight:700;color:#475569}
+.cjar{width:100%;border:none;background:transparent;text-align:center;font-weight:800;color:#dc2626}
+.modal-bg{position:fixed;inset:0;background:rgba(15,23,42,.55);z-index:900;display:none;align-items:center;justify-content:center;padding:14px}
+.modal-bg.open{display:flex}.modal-card{background:#fff;width:100%;max-width:400px;padding:16px;border-radius:12px;max-height:88vh;overflow-y:auto}
+.bnav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--b);display:grid;grid-template-columns:repeat(5,1fr);padding:5px 0;z-index:60}
+.nbtn{background:none;border:none;display:flex;flex-direction:column;align-items:center;gap:2px;color:#64748b;font-size:10.5px;font-weight:700;cursor:pointer}
+.nbtn.act{color:var(--p)}
+#toast{position:fixed;bottom:112px;left:50%;transform:translateX(-50%);background:#0f172a;color:#fff;padding:8px 14px;border-radius:99px;font-size:12px;font-weight:700;opacity:0;transition:.25s;z-index:999;white-space:nowrap}
+#toast.show{opacity:1}
+table{width:100%;border-collapse:collapse;font-size:12px}th,td{border:1px solid #cbd5e1;padding:6px 8px;text-align:left}
+
+.swipe-nav{display:flex;gap:6px;margin:12px 0 8px;overflow-x:auto;scrollbar-width:none}.swipe-nav::-webkit-scrollbar{display:none}
+.sp-pill{flex:0 0 auto;padding:9px 4px;border-radius:99px;border:1.5px solid var(--b);background:#fff;font-size:12px;font-weight:800;cursor:pointer}
+.sp-pill.act{background:var(--p);color:#fff;border-color:var(--p)}
+.swipe-deck{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.swipe-deck::-webkit-scrollbar{display:none}
+.swipe-page{min-width:100%;scroll-snap-align:start;padding-right:2px}
+.auto-note{font-size:11px;color:#15803d;font-weight:700;margin-top:6px}
+</style></head><body>
+<div id="toast"></div>
+<div id="login"><div class="lbox">
+<i class="fas fa-droplet" style="font-size:34px;color:#0284c7"></i>
+<h2>MAHI WATER FILTER</h2><p>Admin / Staff PIN टाकून लॉगिन करा</p>
+<div class="fg"><input type="password" id="pinInp" class="inp" placeholder="PIN टाका (Default: 1234)"></div>
+<button class="btn b-blue" onclick="doLogin()">Login</button></div></div>
+
+<div id="vHome" class="vw act">
+<div class="hdr"><div class="hrow"><div><h1 id="hdrShopTitle">MAHI WATER FILTER</h1>
+<div class="hsub" id="hDate"></div></div>
+<button class="pill-role" onclick="switchRoleModal()"><span id="hdrRole">Admin</span></button></div>
+<div class="sbar" id="cTxt">Local Mode</div></div>
+<div class="wrap">
+<div class="swipe-nav" id="homeSwipeNav">
+<button class="sp-pill act" onclick="goSwipePage(0)">1. Business</button>
+<button class="sp-pill" onclick="goSwipePage(1)">2. आजची यादी</button>
+<button class="sp-pill" onclick="goSwipePage(2)">3. महिन्याचा आरसा</button>
+<button class="sp-pill" onclick="goSwipePage(3)">4. वार्षिक तक्ता</button>
+<button class="sp-pill" onclick="goSwipePage(4)">5. Quick Tools</button></div>
+<div class="st">1. Dashboard</div>
+<div class="dgrid">
+<div class="dcard" onclick="go('vDel')"><div class="dico" style="background:#e0f2fe;color:#0284c7"><i class="fas fa-bottle-water"></i></div><div class="dinf"><h2 id="sDel">0</h2><span>आज दिलेले जार</span></div></div>
+<div class="dcard" onclick="go('vDel')"><div class="dico" style="background:#fef3c7;color:#d97706"><i class="fas fa-rotate-left"></i></div><div class="dinf"><h2 id="sEmp">0</h2><span>रिकामे जार परत</span></div></div>
+<div class="dcard" onclick="go('vPayHist')"><div class="dico" style="background:#dcfce7;color:#16a34a"><i class="fas fa-indian-rupee-sign"></i></div><div class="dinf"><h2 id="sCash">₹0</h2><span>आज जमा रक्कम</span></div></div>
+<div class="dcard" onclick="go('vDue')"><div class="dico" style="background:#fee2e2;color:#dc2626"><i class="fas fa-file-invoice-dollar"></i></div><div class="dinf"><h2 id="sDue">₹0</h2><span>एकूण उधारी बाकी</span></div></div>
 </div>
-<div class="nav">
-<button id="b1" class="on" onclick="show('dash')">DASHBOARD</button>
-<button onclick="show('del')">DELIVERY</button>
-<button onclick="show('cust')">CUSTOMERS</button>
-<button onclick="show('pay')">PAYMENT</button>
-<button onclick="show('load')">LOAD</button>
-<button onclick="show('route')">ROUTE</button>
-<button onclick="show('sub')">SUBSCRIPTION</button>
-<button onclick="show('stock')">STOCK</button>
-<button onclick="show('staff')">STAFF</button>
-<button onclick="show('report')">REPORT</button>
-<button onclick="show('card')">MONTHLY</button>
-<button onclick="show('inv')">INVOICE</button>
-<button onclick="show('qr')">QR / APP</button>
-<button onclick="show('biz')">MY BUSINESS</button>
+<div class="box" id="alertStrip" style="border-left:5px solid var(--r)"></div>
+<div class="swipe-deck" id="homeSwipeDeck" onscroll="onHomeDeckScroll()">
+<div class="swipe-page"><div class="st">1. My Business</div><div class="mgrid" id="menuGrid"></div></div>
+<div class="swipe-page"><div class="st">2. आजची ग्राहक यादी</div>
+<div class="box"><b style="color:var(--pd)">आजची ग्राहक यादी (Delivered vs Pending)</b>
+<div style="display:flex;gap:8px;margin:8px 0"><input type="date" id="tdListDate" class="inp" onchange="renToday()">
+<button class="btn b-wa" style="width:auto" onclick="shareToday()">Share</button></div>
+<div id="tdList"></div></div></div>
+<div class="swipe-page"><div class="st">3. महिन्याचा आरसा</div>
+<div class="box"><div style="background:#1d4ed8;color:#fff;text-align:center;font-weight:800;padding:10px;border-radius:10px;margin-bottom:10px">डॅशबोर्ड – महिन्याचा आरसा</div>
+<div class="g2"><div class="fg"><label>महिना:</label><input type="month" id="mmMonth" class="inp" onchange="renMirror()"></div>
+<div class="fg"><label>वर्ष:</label><input type="number" id="mmYear" class="inp" onchange="syncMirrorYear()"></div></div>
+<div id="mirrorBox"></div><div id="settleBox" style="margin-top:10px"></div></div></div>
+<div class="swipe-page"><div class="box"><b style="color:var(--pd)">वार्षिक / महिनिवार तक्ता</b>
+<div class="fg" style="margin-top:8px"><label>वर्ष</label><input type="number" id="yyYear" class="inp" onchange="renYearly()"></div>
+<div id="yearBox"></div></div>
+<div class="box"><b style="color:var(--r)">High Due Reminders</b><div id="highDueBox" style="margin-top:8px"></div></div></div>
+<div class="swipe-page"><div class="box"><b style="color:var(--pd)">Quick Tools &amp; Backup</b>
+<div class="g2" style="margin-top:10px">
+<button class="btn b-outline" onclick="exportCsv()">Customers CSV</button>
+<button class="btn b-outline" onclick="exportJson()">Export JSON</button>
+<button class="btn b-wa" onclick="syncCloudNow()">☁ Sync Cloud</button>
+<button class="btn b-org" onclick="undoSync()">↩ Undo Sync</button>
+<label class="btn b-outline">Import JSON<input type="file" accept=".json" style="display:none" onchange="importJson(event)"></label>
+<button class="btn b-outline" onclick="go('vSet')">Settings</button></div></div></div>
 </div>
-<div id="dash">
-<div class="card grid">
-<div class="stat"><b id="sDel">0</b><br>Today Delivery</div>
-<div class="stat" style="background:#4caf50"><b id="sPay">Rs 0</b><br>Today Collection</div>
-<div class="stat" style="background:#ff9800"><b id="sBaki">Rs 0</b><br>Total Baki</div>
-<div class="stat" style="background:#9c27b0"><b id="sJar">0</b><br>Khali Jar Baki</div>
-</div>
-<div class="card"><h3>Live Business Dashboard - PurePani Jaisa</h3>
-<div class="grid">
-<button class="btn" onclick="show('del')">+ Delivery - Single / Bulk</button>
-<button class="btn btn2" onclick="show('cust')">+ Customer Add</button>
-<button class="btn btn3" onclick="show('pay')">+ Payment</button>
-<button class="btn btn4" onclick="show('load')">+ Load / Unload - 2 Bar</button>
-<button class="btn" onclick="show('route')">Route-wise Delivery</button>
-<button class="btn btn2" onclick="show('sub')">Subscription - Pause / Resume</button>
-<button class="btn btn3" onclick="show('stock')">Stock - Bhare / Khali / Tute Jar</button>
-<button class="btn btn4" onclick="show('report')">30+ Reports</button>
-</div>
-<p><b>Offline Mode:</b> <span id="net">Online</span> <button onclick="toggleNet()">Change</button><br><small>Internet nahi to offline save, internet aate hi auto sync.</small></p>
-</div>
-<div class="card"><h3>WhatsApp Reminder / Message</h3>
-<button class="btn btn3" onclick="makeMsg()">WhatsApp Message Banva</button>
-<button class="btn btn2" onclick="sendReminder()">Baki Walo ko Reminder Pathva</button>
-<p id="msgBox" style="background:#fff9c4;padding:10px;border-radius:8px;white-space:pre-line"></p>
-</div>
-</div>
-<div id="cust" class="hide"><div class="card"><h3>Create Customer + Group</h3>
-<input id="cName" placeholder="Customer Naam">
-<input id="cMob" placeholder="Mobile Number">
-<input id="cAddr" placeholder="Address">
-<input id="cWA" placeholder="WhatsApp Number">
-<select id="cRoute"><option>Gangapur Route</option><option>Samta Nagar Route</option><option>Manjri Route</option><option>Corporate / Society</option></select>
-<select id="cGroup"><option>Regular</option><option>Daily 1 Jar</option><option>Daily 2 Jar</option><option>Weekly</option><option>Corporate</option></select>
-<input id="cBaki" type="number" placeholder="Pichhle Mahine Baki Rs">
-<input id="cJar" type="number" placeholder="Pichhle Mahine Khali Jar Baki">
-<button class="btn" onclick="addCust()">Customer Save Kara</button>
-</div><div class="card"><h3>Customer List - Pause / Resume</h3><div id="custList"></div></div></div>
-<div id="del" class="hide"><div class="card"><h3>Create Delivery</h3>
-<select id="dCust"></select>
-<input id="dQty" type="number" value="1" placeholder="Pani Jar Dile">
-<input id="dRet" type="number" value="1" placeholder="Rikame Jar Ghetle">
-<select id="dShift"><option>Morning</option><option>Evening</option></select>
-  <input type="date" id="dDate" value="2026-12-08">
-<button class="btn" onclick="addDel()">Delivery Save Kara</button>
-<div style="background:#00A8E0;padding:10px;border-radius:10px;color:#fff">
-<div style="display:flex;justify-content:space-around;font-weight:bold;text-align:center">
-<span onclick="setTab('single')">Single<br>Delivery</span>
-<span style="border-bottom:3px solid #fff" onclick="setTab('bulk')">Bulk<br>Delivery</span>
-<span onclick="show('card')">Monthly<br>Card</span>
-<span onclick="show('del')">Past<br>Deliverie</span>
-</div>
-<div style="display:flex;gap:5px;margin-top:10px;background:#fff;padding:8px;border-radius:10px;color:#000">
-<span style="flex:1">Dec 08, 2026, Tue</span><span style="flex:1">Morning</span>
-</div>
-</div>
-<p style="text-align:right"><b>Select all (121)</b> <input type="checkbox" checked></p>
-<div id="bulkList"></div>
-<div style="display:flex;gap:5px">
-<button class="btn" onclick="resetBulk()">Reset</button>
-<button class="btn" onclick="submitBulk()">Submit</button>
-<button class="btn btn3" onclick="shareBulk()">Share</button>
-</div>
-</div><div class="card"><h3>Today Deliveries</h3><div id="delList"></div></div></div>
-<div id="pay" class="hide"><div class="card"><h3>Create Payment</h3>
-<select id="pCust"></select>
-<input id="pAmt" type="number" placeholder="Kitne Rupaye Diye?">
-<select id="pMode"><option>Cash</option><option>Online</option><option>UPI / PhonePe</option></select>
-<input id="pBy" placeholder="Kiske Paas Diye?">
-  <input type="date" id="pDate" value="2026-12-08">
-<button class="btn btn3" onclick="addPay()">Payment Save Kara</button>
-</div><div class="card"><h3>Payment List - Kon Diya, Kon Baki</h3><div id="payList"></div></div></div>
-<div id="load" class="hide"><div class="card"><h3>Load / Unload - 2 Bar</h3>
-<input id="lStaff" placeholder="Staff Naam">
-<input id="lLoad" type="number" placeholder="Gadi me Kitne Jar Load Kiye?">
-<input id="lBack" type="number" placeholder="Delivery Nantar Kitne Khali Jar Wapas?">
-<button class="btn" onclick="addLoad()">Save Kara</button><div id="loadList"></div>
 </div></div>
-<div id="route" class="hide"><div class="card"><h3>Route-wise Delivery Planning</h3>
-<p><b>Gangapur Route:</b> 45 Customer | Aaj 40 Delivery | 5 Pending</p>
-<p><b>Samta Nagar Route:</b> 50 Customer | Aaj 48 Delivery | 2 Pending</p>
-<p><b>Manjri Route:</b> 26 Customer | Aaj 25 Delivery | 1 Pending</p>
-<button class="btn" onclick="show('del')">Route Niwdun Delivery Kara</button>
+
+<div id="vDel" class="vw"><div class="topbar"><button class="back" onclick="go('vHome')">← Back</button><b>Delivery &amp; Entries</b><button class="back" onclick="go('vEntries')">Edit All</button></div>
+<div class="wrap"><div class="tabs">
+<button id="tSng" class="tab act" onclick="swDel('s')">Single</button>
+<button id="tBlk" class="tab" onclick="swDel('b')">Bulk</button>
+<button id="tPst" class="tab" onclick="swDel('p')">Past / Edit</button></div>
+<div id="pSng" class="box"><b>Single Delivery</b>
+<div class="g2" style="margin-top:8px"><div class="fg"><label>Date</label><input type="date" id="dDate" class="inp"></div>
+<div class="fg"><label>Session</label><select id="dTime" class="inp"><option value="morning">Morning</option><option value="evening">Evening</option></select></div></div>
+<div class="fg"><label>Customer निवडा</label><select id="dCust" class="inp" onchange="qInfo();queueSingleAuto()"></select></div>
+<div id="qBox" class="box" style="background:#f0f9ff"></div>
+<div class="g3"><div class="fg"><label>जार दिले</label><input type="number" id="dFill" class="inp" oninput="queueSingleAuto()" value="1" min="0"></div>
+<div class="fg"><label>रिकामे परत</label><input type="number" id="dEmp" class="inp" oninput="queueSingleAuto()" value="1" min="0"></div>
+<div class="fg"><label>जमा ₹</label><input type="number" id="dPaid" class="inp" oninput="queueSingleAuto()" value="0" min="0"></div></div>
+<div class="fg"><label>Payment Mode</label><select id="dMode" class="inp"><option>Offline</option><option>Online</option></select></div>
+<div class="auto-note" id="sngAutoNote">✍️ Auto Save चालू आहे</div><div class="g2"><button class="btn b-blue" onclick="saveSng(false)">Submit</button>
+<button class="btn b-wa" onclick="saveSng(true)">Save &amp; Share</button></div></div>
+<div id="pBlk" style="display:none"><div class="box"><b>Bulk Delivery</b>
+<div class="g2" style="margin-top:8px"><div class="fg"><label>Date</label><input type="date" id="bDate" class="inp" onchange="renBlk()"></div>
+<div class="fg"><label>Session</label><select id="bTime" class="inp" onchange="renBlk()"><option value="morning">Morning</option><option value="evening">Evening</option></select></div></div>
+<div class="fg"><label>Search</label><input id="bSearch" class="inp" placeholder="नाव / नंबर..." oninput="renBlk()"></div></div>
+<div id="bBody"></div></div>
+<div id="pPst" style="display:none"><div class="box"><div class="fg"><label>Date</label>
+<input type="date" id="pstDate" class="inp" onchange="renPast()"></div><div id="pstSum"></div></div>
+<div id="pstList"></div></div>
 </div></div>
-<div id="sub" class="hide"><div class="card"><h3>Subscription + Auto Pause</h3>
-<p>Sunil Khajekar - Roz 1 Jar - <b>Chalu</b> <button onclick="alert('Pause Zala!')">Pause Kara</button></p>
-<p>Santosh Angre - Roz 2 Jar - <b>Pause</b> <button onclick="alert('Resume Zala!')">Resume Kara</button></p>
-<p>Aman Khetre - Saptahik - <b>Chalu</b> <button onclick="alert('Pause Zala!')">Pause Kara</button></p>
-<p><small>Customer gavi gela tar Pause, aala tar Resume - Jar auto band / chalu.</small></p>
-</div></div>
-<div id="stock" class="hide"><div class="card"><h3>Stock & Inventory</h3>
-<p>Bharlele Jar Plant me: <b>120</b> | Khali Jar Plant me: <b>85</b> | Customer kade Khali Jar: <b id="stockCust">0</b></p>
-<p>Tutlele Jar: <b>3</b> | Navin Jar Vikata: <b>10</b></p>
-<input type="number" placeholder="Aaj Kitne Jar Bharle?">
-<button class="btn" onclick="alert('Stock Save Zala!')">Stock Update Kara</button>
-</div></div>
-<div id="staff" class="hide"><div class="card"><h3>Whole Team on One App - Staff Report</h3>
-<p><b>Staff 1 - 9960389710:</b> Aaj Delivery: 60 Jar | Collection: Rs 1200 | Khali Wapas: 55</p>
-<p><b>Staff 2 - 8208383861:</b> Aaj Delivery: 53 Jar | Collection: Rs 900 | Khali Wapas: 50</p>
-<button class="btn" onclick="alert('Staff Report Share Zala!')">Staff Report Share Kara</button>
-</div></div>
-<div id="report" class="hide"><div class="card"><h3>30+ Reports</h3>
-<button class="btn" onclick="alert('Daily Collection Report: Rs '+document.getElementById('sPay').innerText)">Daily Collection Report</button>
-<button class="btn btn2" onclick="alert('Monthly Sales Report - Bagha')">Monthly Sales Report</button>
-<button class="btn btn3" onclick="alert('Customer-wise Outstanding - Bagha')">Customer-wise Baki Report</button>
-<button class="btn btn4" onclick="alert('Top Customer - Sunil Khajekar')">Top Customer Report</button>
-<button class="btn" onclick="alert('Profit & Loss - Bagha')">Profit & Loss Report</button>
-<button class="btn btn2" onclick="alert('Employee Delivery & Payment Report')">Employee Delivery Report</button>
-</div></div>
-<div id="card" class="hide"><div class="card"><h3>Monthly Card - 1 te 31</h3>
-<p>Customer: <b id="cardName">Sunil Khajekar</b></p>
-<div id="cardTable"></div>
-<p><b>Total Jar:</b> <span id="cardTotal"></span> | <b>Total:</b> Rs <span id="cardAmt"></span></p>
-<button class="btn" onclick="show('inv')">Invoice Bagha</button>
-</div></div>
-<div id="inv" class="hide"><div class="card"><h3>Invoice - Auto Billing</h3>
-<p><b>From:</b> Mahi Water Filter, Gangapur<br><b>To:</b> <span id="invName">Sunil Khajekar</span><br><b>Period:</b> 01/12/2026 to 08/12/2026</p>
-<table><tr><th>Product</th><th>Qty</th><th>Rate</th><th>Total</th></tr>
-<tr><td>Pani Jar</td><td id="invQty">20</td><td>20</td><td id="invTotal">400</td></tr></table>
-<p>Security Deposit: 0 | PhonePe: 9860982535 | UPI: pravinharishchandra@ybl</p>
-<button class="btn btn3" onclick="shareMonthlyInvoice()">Invoice WhatsApp Kara</button>
-</div></div>
-<div id="qr" class="hide"><div class="card"><h3>Customer QR + Customer App</h3>
-<p style="font-size:40px;text-align:center">📱 QR CODE</p>
-<p>Har customer la ha QR dya. Scan kelyavar tyala tyacha jar ledger, bill, payment dishel. Order pan deu shakto, UPI ne paise pan deu shakto.</p>
-<p><b>Customer App Link:</b> Mahi Water Filter Customer App</p>
-<button class="btn" onclick="alert('QR Share Zala!')">QR Share Kara</button>
-</div></div>
-<div id="biz" class="hide"><div class="card"><h3>My Business - Permissions</h3>
-<p><b>Admin:</b> Full Access</p>
-<p><b>Staff:</b> Delivery + Payment + Load</p>
-<p><b>Customer:</b> Apna Monthly Card + Invoice + QR</p>
-<button class="btn" onclick="alert('Permission Save Zali!')">Permission Save Kara</button>
-</div></div>
-<div id="loadMorning" class="card">
-<h3>Morning Load - Sakali</h3>
-<p>Staff: <select><option>Staff 1 - 9960389710</option><option>Staff 2 - 8208383861</option></select></p>
-<p>Load: <button onclick="loadChg('mLoad',-1)">-</button> <b id="mLoad">0</b> <button onclick="loadChg('mLoad',1)">+</button></p>
-<p>Delivery: <button onclick="loadChg('mDel',-1)">-</button> <b id="mDel">0</b> <button onclick="loadChg('mDel',1)">+</button></p>
-<p>Khali Wapas: <button onclick="loadChg('mBack',-1)">-</button> <b id="mBack">0</b> <button onclick="loadChg('mBack',1)">+</button></p>
-<p>Gadi me Bache: <b id="mLeft">0</b></p>
-</div>
-<div id="loadEvening" class="card">
-<h3>Evening Load - Sandhyakali</h3>
-<p>Staff: <select><option>Staff 1 - 9960389710</option><option>Staff 2 - 8208383861</option></select></p>
-<p>Load: <button onclick="loadChg('eLoad',-1)">-</button> <b id="eLoad">0</b> <button onclick="loadChg('eLoad',1)">+</button></p>
-<p>Delivery: <button onclick="loadChg('eDel',-1)">-</button> <b id="eDel">0</b> <button onclick="loadChg('eDel',1)">+</button></p>
-<p>Khali Wapas: <button onclick="loadChg('eBack',-1)">-</button> <b id="eBack">0</b> <button onclick="loadChg('eBack',1)">+</button></p>
-<p>Gadi me Bache: <b id="eLeft">0</b></p>
-</div>
-<div style="display:flex;gap:5px;margin:10px">
-<button class="btn" onclick="submitLoad()">Submit Load</button>
-<button class="btn btn3" onclick="shareLoad()">Share Load</button>
-</div>
-<div id="loginBox" style="position:fixed;top:0;left:0;right:0;bottom:0;background:#00A8E0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px">
-<div style="background:#fff;padding:20px;border-radius:16px;width:100%;max-width:360px;text-align:center">
-<h2>💧 MAHI WATER FILTER</h2>
-<p>Juna Manjri Road, Samta Nagar, Gangapur</p>
-<h3>Login Karo</h3>
-<input id="loginMob" placeholder="ID / Mobile Number Taka">
-<select id="loginRole"><option value="admin">Admin Login</option><option value="staff">Staff Login</option><option value="customer">Customer Login</option></select>
-<input id="loginPass" type="password" placeholder="Password Taka">
-<button class="btn" onclick="doLogin()">Login</button>
-</div>
-</div>
+
+<div id="vPay" class="vw"><div class="topbar"><button class="back" onclick="go('vHome')">← Back</button><b>Payment Entry</b><span></span></div>
+<div class="wrap"><div class="box"><b>Receive Payment</b>
+<div class="g2" style="margin-top:8px"><div class="fg"><label>Date</label><input type="date" id="pDate" class="inp"></div>
+<div class="fg"><label>Mode</label><select id="pMode" class="inp"><option value="cash">cash</option><option value="online / PhonePe">online / PhonePe</option></select></div></div>
+<div class="fg"><label>Customer निवडा</label><select id="pCust" class="inp" onchange="pInfo()"></select></div>
+<div id="pBox" class="box" style="background:#f0fdf4"></div>
+<div class="fg"><label>जमा रक्कम (₹)</label><input type="number" id="pAmt" class="inp" placeholder="0" min="0" oninput="queuePayAuto()"></div><div class="auto-note" id="payAutoNote">✍️ Auto Save चालू आहे</div>
+<div class="g2"><button class="btn b-blue" onclick="savePay(false)">Submit Payment</button>
+<button class="btn b-wa" onclick="savePay(true)">Save &amp; Share</button></div>
+</div></div></div>
+
+<div id="vCust" class="vw"><div class="topbar"><button class="back" onclick="go('vHome')">← Back</button><b>Customers (<span id="cCnt">0</span>)</b><span></span></div>
+<div class="wrap"><div class="box"><h4>+ नवीन Customer जोडा</h4>
+<div class="g2"><div class="fg"><label>नाव *</label><input id="cNm" class="inp"></div>
+<div class="fg"><label>मोबाईल *</label><input id="cPh" class="inp"></div></div>
+<div class="g3"><div class="fg"><label>Rate ₹/jar</label><input type="number" id="cRt" class="inp" value="20"></div>
+<div class="fg"><label>Past Due ₹</label><input type="number" id="cPd" class="inp" value="0"></div>
+<div class="fg"><label>Balance Jar</label><input type="number" id="cPj" class="inp" value="0"></div></div>
+<div class="g2"><div class="fg"><label>Group</label><input id="cGr" class="inp" value="Default Group"></div>
+<div class="fg"><label>Wallet ₹</label><input type="number" id="cWal" class="inp" value="0"></div></div>
+<div class="g3"><div class="fg"><label>Schedule</label><select id="cSch" class="inp"><option>Daily</option><option>Alternate</option><option>On Demand</option></select></div>
+<div class="fg"><label>Default Jar</label><input type="number" id="cDef" class="inp" value="1"></div>
+<div class="fg"><label>Status</label><select id="cStat" class="inp"><option>Active</option><option>Paused</option></select></div></div>
+<button class="btn b-blue" onclick="addCust()">Add Customer</button></div>
+<input id="cSearch" class="inp" placeholder="🔍 नाव / नंबर सर्च..." oninput="renCust()" style="margin-bottom:8px">
+<div id="cList"></div></div></div>
+
+<div id="vCustDetail" class="vw"><div class="topbar"><button class="back" onclick="go('vCust')">← Back</button><b>Customer Ledger</b><button class="btn b-wa b-sm" onclick="shareStatement()">Bill</button></div>
+<div class="wrap"><div id="custDetailBody"></div><div class="st">Recent Transactions</div><div id="custLedgerBox"></div></div></div>
+
+<div id="vDue" class="vw"><div class="topbar"><button class="back" onclick="go('vHome')">← Back</button><b>उधारी बाकी</b><span></span></div>
+<div class="wrap" id="dueList"></div></div>
+
+<div id="vSummary" class="vw"><div class="topbar"><button class="back" onclick="go('vHome')">← Back</button><b>Summary &amp; Due</b><span></span></div>
+<div class="wrap"><div class="box"><div class="fg"><label>Date</label><input type="date" id="sdDate" class="inp" onchange="renSummary()"></div>
+<div id="sdBox"></div></div><div id="sdDueList"></div></div></div>
+
+<div id="vEntries" class="vw"><div class="topbar"><button class="back" onclick="go('vHome')">← Back</button><b>Entries &amp; Edit</b><span></span></div>
+<div class="wrap"><input id="eeSearch" class="inp" placeholder="नाव..." oninput="renEntries()" style="margin-bottom:8px"><div id="eeList"></div></div></div>
+
+<div id="vPayHist" class="vw"><div class="topbar"><button class="back" onclick="go('vHome')">← Back</button><b>Payment History</b><span></span></div>
+<div class="wrap"><div class="box" id="phSummary"></div><div id="phList"></div></div></div>
+
+<div id="vCard" class="vw"><div class="topbar"><button class="back" onclick="go('vHome')">← Back</button><b>Monthly Card</b><span></span></div>
+<div class="wrap"><div class="box"><div class="g2"><div class="fg"><label>Customer</label><select id="mCust" class="inp" onchange="bldCal()"></select></div>
+<div class="fg"><label>Month</label><input type="month" id="mMon" class="inp" onchange="bldCal()"></div></div>
+<div id="calGrid" class="cgrid"></div><div id="calSum" class="box" style="margin-top:10px"></div>
+<div class="g2"><button class="btn b-blue" onclick="savCal()">Save Card</button>
+<button class="btn b-wa" onclick="shrCal()">Share Card</button></div></div></div></div>
+
+<div id="vLoad" class="vw"><div class="topbar"><button class="back" onclick="go('vHome')">← Back</button><b>Jar Stock</b><span></span></div>
+<div class="wrap"><div class="box"><div class="g3">
+<div class="fg"><label>लोड</label><input type="number" id="lIn" class="inp" value="50"></div>
+<div class="fg"><label>Unload</label><input type="number" id="uIn" class="inp" value="0"></div>
+<div class="fg"><label>Damaged</label><input type="number" id="dmgIn" class="inp" value="0"></div></div>
+<button class="btn b-blue" onclick="addLd()">Save Stock</button></div><div id="ldList"></div></div></div>
+
+<div id="vExp" class="vw"><div class="topbar"><button class="back" onclick="go('vHome')">← Back</button><b>Expenses</b><span></span></div>
+<div class="wrap"><div class="box"><div class="fg"><label>खर्चाचे कारण</label><input id="eNote" class="inp"></div>
+<div class="fg"><label>रक्कम ₹</label><input type="number" id="eAmt" class="inp"></div>
+<button class="btn b-org" onclick="addExp()">Save Expense</button></div><div id="expList"></div></div></div>
+
+<div id="vRep" class="vw"><div class="topbar"><button class="back" onclick="go('vHome')">← Back</button><b>Reports</b><span></span></div>
+<div class="wrap"><div class="box" id="repBox"></div>
+<button class="btn b-outline" onclick="exportCsv()">Customers CSV</button></div></div>
+
+<div id="vInvoice" class="vw"><div class="topbar"><button class="back" onclick="go('vHome')">← Back</button><b>Invoice</b><span></span></div>
+<div class="wrap"><div class="box"><div class="g2"><div class="fg"><label>Customer</label><select id="invCust" class="inp" onchange="renInvoice()"></select></div>
+<div class="fg"><label>Month</label><input type="month" id="invMon" class="inp" onchange="renInvoice()"></div></div>
+<button class="btn b-wa" onclick="shareInvoice()">Share Invoice WA</button></div>
+<div class="box" id="invPreview"></div></div></div>
+
+<div id="vSet" class="vw"><div class="topbar"><button class="back" onclick="go('vHome')">← Back</button><b>Settings &amp; Backup</b><span></span></div>
+<div class="wrap"><div class="box">
+<div class="fg"><label>तक्रार नंबर</label><input id="sSup" class="inp"></div>
+<div class="fg"><label>PhonePe नंबर</label><input id="sPhp" class="inp"></div>
+<div class="fg"><label>जार मिळण्याची वेळ</label><input id="sTim" class="inp"></div>
+<button class="btn b-blue" onclick="savSet()">Save Settings</button>
+<div class="g3" style="margin-top:12px"><div class="fg"><label>Admin PIN</label><input id="pinAdm" class="inp"></div>
+<div class="fg"><label>Staff 1 PIN</label><input id="pinSt1" class="inp"></div>
+<div class="fg"><label>Staff 2 PIN</label><input id="pinSt2" class="inp"></div></div>
+<button class="btn b-outline" onclick="savePins()">Save PINs</button>
+<div class="g2" style="margin-top:12px"><button class="btn b-outline" onclick="exportJson()">Export JSON</button>
+<label class="btn b-outline">Import JSON<input type="file" accept=".json" style="display:none" onchange="importJson(event)"></label></div>
+<button class="btn b-red" style="margin-top:12px" onclick="if(confirm('Reset Local Data?')){localStorage.clear();location.reload()}">Reset Local Data</button>
+</div></div></div>
+
+
+<div id="vVoice" class="vw"><div class="topbar"><button class="back" onclick="go('vHome')">← Back</button><b>Voice Entry</b><span></span></div>
+<div class="wrap"><div class="box"><p>बोला: <b>नाव, जार, रिकामे, रुपये</b><br><small>उदा: सुनील 1 जार 1 रिकामे 50 रुपये</small></p>
+<button class="btn b-blue" style="margin-top:10px" onclick="toggleVoice()" id="btnVoice"><i class="fas fa-microphone"></i> Bolun Bhara</button>
+<div id="voiceLog" class="box" style="margin-top:10px;display:none"></div>
+<div id="voicePick"></div></div></div></div>
+
+<div id="vStaff" class="vw"><div class="topbar"><button class="back" onclick="go('vHome')">← Back</button><b>Staff Report</b><span></span></div>
+<div class="wrap"><div class="box"><div class="fg"><label>Date</label><input type="date" id="stDate" class="inp" onchange="renStaff()"></div>
+<div id="staffBox"></div></div></div></div>
+
+<div id="vClose" class="vw"><div class="topbar"><button class="back" onclick="go('vHome')">← Back</button><b>Day Close &amp; Handover</b><span></span></div>
+<div class="wrap"><div class="box"><div id="closeBox"></div>
+<div class="fg"><label>Cash Handover ₹</label><input type="number" id="hoAmt" class="inp"></div>
+<div class="fg"><label>कोणाला दिले</label><input id="hoTo" class="inp" placeholder="Admin"></div>
+<button class="btn b-blue" onclick="saveHandover()">Handover Save</button></div>
+<div id="hoList"></div></div></div>
+
+<div id="vMsg" class="vw"><div class="topbar"><button class="back" onclick="go('vHome')">← Back</button><b>WhatsApp Messages</b><span></span></div>
+<div class="wrap"><div id="msgList"></div></div></div>
+
+<div id="vLoc" class="vw"><div class="topbar"><button class="back" onclick="go('vHome')">← Back</button><b>Live Location</b><span></span></div>
+<div class="wrap"><div class="box"><p>Staff ची live location</p>
+<button class="btn b-blue" style="margin-top:8px" onclick="shareLoc()">माझी Location पाठवा</button>
+<div id="locBox" style="margin-top:10px"></div></div></div></div>
+
+<div id="vGroup" class="vw"><div class="topbar"><button class="back" onclick="go('vHome')">← Back</button><b>Groups</b><span></span></div>
+<div class="wrap"><div id="groupList"></div></div></div>
+
+<div id="editModal" class="modal-bg"><div class="modal-card"><h4>Edit Entry</h4>
+<input type="hidden" id="edId"><div class="fg"><label>Customer</label><input id="edCust" class="inp" readonly></div>
+<div class="fg"><label>Date</label><input type="date" id="edDate" class="inp"></div>
+<div class="g3"><div class="fg"><label>जार</label><input type="number" id="edFill" class="inp"></div>
+<div class="fg"><label>रिकामे</label><input type="number" id="edEmp" class="inp"></div>
+<div class="fg"><label>जमा ₹</label><input type="number" id="edPaid" class="inp"></div></div>
+<div class="fg"><label>Mode</label><select id="edMode" class="inp"><option>Offline</option><option>Online</option><option>Bulk Cash</option><option>Bulk Online</option><option>cash</option></select></div>
+<div class="g2"><button class="btn b-blue" onclick="saveEdited(false)">Save</button>
+<button class="btn b-wa" onclick="saveEdited(true)">Save &amp; WA</button></div>
+<button class="btn b-outline" style="margin-top:8px" onclick="closeModal('editModal')">Cancel</button></div></div>
+
+<nav class="bnav">
+<button class="nbtn act" onclick="go('vHome')"><i class="fas fa-house"></i><span>Home</span></button>
+<button class="nbtn" onclick="go('vDel')"><i class="fas fa-truck"></i><span>Delivery</span></button>
+<button class="nbtn" onclick="go('vPay')"><i class="fas fa-indian-rupee-sign"></i><span>Payment</span></button>
+<button class="nbtn" onclick="go('vSummary')"><i class="fas fa-scale-balanced"></i><span>Summary</span></button>
+<button class="nbtn" onclick="go('vCust')"><i class="fas fa-users"></i><span>Customers</span></button></nav>
+
 <script>
-let customers=JSON.parse(localStorage.getItem('mahi_c')||'[{"name":"Sunil Khajekar","mob":"9860982535","addr":"Gangapur","baki":1320,"jar":2},{"name":"Santosh Angre","mob":"8010746939","addr":"Gangapur","baki":100,"jar":1},{"name":"Aman Khetre","mob":"9175588320","addr":"Samta Nagar","baki":230,"jar":1}]');
-let dels=JSON.parse(localStorage.getItem('mahi_d')||'[]');let pays=JSON.parse(localStorage.getItem('mahi_p')||'[]');let online=true;let bulkData={};
-let loadData={mLoad:0,mDel:0,mBack:0,eLoad:0,eDel:0,eBack:0};
-function loadChg(k,v){loadData[k]=Math.max(0,loadData[k]+v);document.getElementById(k).innerText=loadData[k];document.getElementById('mLeft').innerText=loadData.mLoad-loadData.mDel;document.getElementById('eLeft').innerText=loadData.eLoad-loadData.eDel;}
-function submitLoad(){alert('Load Save Zala! Morning: '+loadData.mLoad+', Evening: '+loadData.eLoad);}
-function shareLoad(){let txt='Mahi Water Filter - Load\nMorning - Load: '+loadData.mLoad+', Del: '+loadData.mDel+', Wapas: '+loadData.mBack+'\nEvening - Load: '+loadData.eLoad+', Del: '+loadData.eDel+', Wapas: '+loadData.eBack;window.open('https://wa.me/919860982535?text='+encodeURIComponent(txt),'_blank');}
-function doLogin(){let mob=document.getElementById('loginMob').value.trim();let r=document.getElementById('loginRole').value;let p=document.getElementById('loginPass').value.trim();if(!mob||!p){alert('ID aur Password Taka');return;}if(r=='admin'&&mob=='9860982535'&&p=='1234'){document.getElementById('loginBox').style.display='none';alert('Admin Login Zala!');return;}if(r=='staff'&&mob=='9960389710'&&p=='1111'){document.getElementById('loginBox').style.display='none';alert('Staff 1 Login Zala!');show('del');return;}if(r=='staff'&&mob=='8208383861'&&p=='2222'){document.getElementById('loginBox').style.display='none';alert('Staff 2 Login Zala!');show('del');return;}if(r=='customer'&&p=='0000'){document.getElementById('loginBox').style.display='none';alert('Customer Login Zala!');show('card');return;}alert('ID ya Password Chukicha Ahe!');}
-function show(id){['dash','cust','del','pay','load','card','inv','biz','route','sub','stock','staff','report','qr'].forEach(x=>{let e=document.getElementById(x);if(e)e.classList.add('hide')});document.getElementById(id).classList.remove('hide');render();}
-function toggleNet(){online=!online;document.getElementById('net').innerText=online?'Online':'Offline - Data Local Save Hotay';}
-function save(){localStorage.setItem('mahi_c',JSON.stringify(customers));localStorage.setItem('mahi_d',JSON.stringify(dels));localStorage.setItem('mahi_p',JSON.stringify(pays));}
-function addCust(){let n=cName.value;if(!n)return alert('Naam Taka');customers.push({name:n,mob:cMob.value,addr:cAddr.value,baki:+(cBaki.value||0),jar:+(cJar.value||0)});save();render();alert('Customer Save Zala!');}
-  function editCust(i){let c=customers[i];let n=prompt('Naam Badla',c.name);if(n)c.name=n;let b=prompt('Baki Badla',c.baki);if(b!==null)c.baki=+b;let j=prompt('Khali Jar Badla',c.jar);if(j!==null)c.jar=+j;save();render();alert('Edit Zala!');}
-function delCust(i){if(confirm('Ha Customer Delete Karu Ka?')){customers.splice(i,1);save();render();}}
-function addDel(){let c=dCust.value;let q=+(dQty.value||1);let r=+(dRet.value||0);dels.push({c,q,r,shift:dShift.value,date:new Date().toLocaleDateString('en-IN')});let cu=customers.find(x=>x.name==c);if(cu){cu.jar=cu.jar+q-r;cu.baki=cu.baki+q*20;}save();render();alert('Delivery Save Zali!');}
-function addPay(){let c=pCust.value;let a=+(pAmt.value||0);let m=pMode.value;pays.push({c,a,mode:m,by:pBy.value,date:new Date().toLocaleDateString('en-IN')});let cu=customers.find(x=>x.name==c);if(cu)cu.baki-=a;save();render();sharePayOne(c,a,m);}
-function addLoad(){document.getElementById('loadList').innerHTML+='<p>Staff: '+lStaff.value+' | Load: '+lLoad.value+' | Wapas: '+lBack.value+'</p>';}
-function makeMsg(){let c=customers[0];document.getElementById('msgBox').innerText='Namaskar '+c.name+',\nTarikh: 08/12/2026, Vel: Morning\nMahi Water Filter - Pani Jar\nPani Jar Dile - 1, Rikame Jar Ghetle - 1\nShillak Jar - '+c.jar+'\nTotal Due - Rs '+c.baki+'\nThank You - Mahi Water Filter\nPhonePe - 9860982535';}
-function sendReminder(){alert('Baki Walo ko WhatsApp Reminder Pathavla!');}
-function renderBulk(){let h='';customers.forEach((c,i)=>{let d=bulkData[i]||{del:0,rec:0,pay:0,mode:'Cash'};bulkData[i]=d;h+='<div class="card" style="border:2px solid #ffcccc"><p style="color:green;margin:0"><b>New Delivery</b></p><p style="font-size:20px;margin:2px"><b>'+c.name+'</b></p><p>'+c.mob+' | '+(c.addr||'Gangapur')+'</p><p><b>Pani Jar</b> Unbalance Jar:- '+c.jar+' Rate:- 20/- Baki:- Rs '+c.baki+'</p><hr><p><b>Jar Dile:</b> <button onclick="chg('+i+',\'del\',-1)">-</button> <b>'+d.del+'</b> <button onclick="chg('+i+',\'del\',1)">+</button></p><p><b>Jar Ghetle:</b> <button onclick="chg('+i+',\'rec\',-1)">-</button> <b>'+d.rec+'</b> <button onclick="chg('+i+',\'rec\',1)">+</button></p><p><b>Paise Dile:</b> <button onclick="chgPay('+i+',-20)">-</button> <b>Rs '+d.pay+'</b> <button onclick="chgPay('+i+',20)">+</button> <select onchange="bulkData['+i+'].mode=this.value" style="width:100px;display:inline-block"><option>Cash</option><option>Online</option><option>UPI</option></select></p><p style="background:#e8f5e9;padding:8px;border-radius:8px">Total: '+d.del+' x 20 = Rs '+(d.del*20)+' | Paise Mile Rs '+d.pay+' | Baki: Rs '+(c.baki+d.del*20-d.pay)+'</p></div>';});let el=document.getElementById('bulkList');if(el)el.innerHTML=h;}
-function chg(i,k,v){bulkData[i][k]=Math.max(0,(bulkData[i][k]||0)+v);renderBulk();}
-function chgPay(i,v){bulkData[i].pay=Math.max(0,(bulkData[i].pay||0)+v);renderBulk();}
-function resetBulk(){bulkData={};renderBulk();}
-function submitBulk(){let cnt=0;customers.forEach((c,i)=>{let d=bulkData[i];if(d&&(d.del>0||d.pay>0)){dels.push({c:c.name,q:d.del,r:d.rec,shift:'Morning',date:'08/12/2026'});if(d.pay>0)pays.push({c:c.name,a:d.pay,mode:d.mode,by:'Mahi Water Filter',date:'08/12/2026'});c.jar=c.jar+d.del-d.rec;c.baki=c.baki+d.del*20-d.pay;cnt++;}});save();render();alert(cnt+' Customer chi Entry Submit Zali!');}
-function shareOne(i){let c=customers[i];let d=bulkData[i]||{del:0,rec:0,pay:0,mode:'Cash'};let mob=c.mob.replace(/[^0-9]/g,'');if(mob.length==10)mob='91'+mob;let txt='नमस्कार 🙏 '+c.name+',\nतारीख: 08/12/2026\nवेळ: morning\nमाही वॉटर फिल्टर- पाणी जार\nपाणी जार दिले - '+d.del+'\nरिकामे जार घेतले - '+d.rec+'\nआपल्या कडे शिल्लक जार - '+c.jar+'\n\nएकूण बाकी डिटेल:-\nशिल्लक जार- '+c.jar+'\nमागील महिन्या पर्यंत बाकी रुपये- '+c.baki+'\nया महिन्याची बाकी रुपये- '+(d.del*20)+' \nTotal Due - ₹ '+(c.baki+d.del*20-d.pay)+'\n\nThank you\nमाही वॉटर फिल्टर\nतक्रार व सुचना नंबर-9860982535\n(फक्त व्हॉट्सॲप मॅसेज)\n(जार मिळण्याची वेळ - सकाळी 08:00 - 1:30)\nफोन पे नंबर -9860982535\n-MAHI WATER FILTER';window.open('https://wa.me/'+mob+'?text='+encodeURIComponent(txt),'_blank');}
-function sharePayOne(cName,amt,mode){let c=customers.find(x=>x.name==cName);let mob=c.mob.replace(/[^0-9]/g,'');if(mob.length==10)mob='91'+mob;let txt='Payment Received\n\nनमस्कार 🙏 '+c.name+', पैसे जमा केल्याची माहिती\n\nपैसे जमा केल्याची तारीख: 08/12/2026\nपैसे घेणाऱ्याचे नाव: माही वॉटर फिल्टर\nजमा रुपये: '+amt+'.0\nशिल्लक बाकी रुपये: '+c.baki+'.00\nपैसे कसे दिले: '+mode;window.open('https://wa.me/'+mob+'?text='+encodeURIComponent(txt),'_blank');}
-function shareBulk(){let done=false;customers.forEach((c,i)=>{let d=bulkData[i];if(d&&(d.del>0||d.pay>0)){shareOne(i);done=true;}});if(!done)alert('Pehle Jar Dile me + dabao, fir Share dabao');}
-function setTab(t){if(t=='bulk')renderBulk();}
-  function fixMonthly(){let tot=dels.filter(d=>d.c=='Sunil Khajekar').reduce((a,b)=>a+b.q,0);let el=document.getElementById('cardTable');if(!el)return;let card='';for(let i=1;i<=31;i++){let v=(i==8?tot:0);card+='<span style="display:inline-block;width:30px;text-align:center;border:1px solid #ddd;margin:2px">'+i+'<br><b>'+v+'</b></span>';}el.innerHTML=card;document.getElementById('cardTotal').innerText=tot;document.getElementById('cardAmt').innerText=tot*20;let iq=document.getElementById('invQty');if(iq)iq.innerText=tot;let it=document.getElementById('invTotal');if(it)it.innerText=tot*20;}
-let oldRender=render;render=function(){oldRender();fixMonthly();}
-function render(){let cl=customers.map(c=>'<p><b>'+c.name+'</b> - '+c.mob+' - '+c.addr+'<br>Baki: Rs '+c.baki+' | Khali Jar: '+c.jar+' <button onclick="alert(\'Pause Zala!\')">Pause</button></p>').join('');document.getElementById('custList').innerHTML=cl;let opts=customers.map(c=>'<option>'+c.name+'</option>').join('');document.getElementById('dCust').innerHTML=opts;document.getElementById('pCust').innerHTML=opts;document.getElementById('delList').innerHTML=dels.map(d=>'<p>'+d.date+' - '+d.c+' - Dile: '+d.q+' - Ghetle: '+d.r+'</p>').join('')||'Aajun Delivery Nahi';document.getElementById('payList').innerHTML=pays.map(p=>'<p>'+p.date+' - '+p.c+' - Rs '+p.a+' - '+p.mode+'</p>').join('')||'Aajun Payment Nahi';let td=dels.reduce((a,b)=>a+b.q,0);let tp=pays.reduce((a,b)=>a+b.a,0);let tb=customers.reduce((a,b)=>a+b.baki,0);let tj=customers.reduce((a,b)=>a+b.jar,0);document.getElementById('sDel').innerText=td;document.getElementById('sPay').innerText='Rs '+tp;document.getElementById('sBaki').innerText='Rs '+tb;document.getElementById('sJar').innerText=tj;let sc=document.getElementById('stockCust');if(sc)sc.innerText=tj;let card='';let tot=0;for(let i=1;i<=31;i++){let v=(i==8?1:0);tot+=v;card+='<span style="display:inline-block;width:30px;text-align:center;border:1px solid #ddd;margin:2px">'+i+'<br><b>'+v+'</b></span>';}document.getElementById('cardTable').innerHTML=card;document.getElementById('cardTotal').innerText=tot;document.getElementById('cardAmt').innerText=tot*20;}
-render();makeMsg();
-</script>
-</body>
-</html>
+const firebaseConfig={apiKey:"AIzaSyDf1KnyfyBCOlASWMh3tRu0CqzCbtZJ6lw",authDomain:"mahi-water-filter-final.firebaseapp.com",projectId:"mahi-water-filter-final",storageBucket:"mahi-water-filter-final.firebasestorage.app",messagingSenderId:"168980898741",appId:"1:168980898741:web:2753ea26126038377b6ffc"};
+let db=null,dbErr='';try{if(typeof firebase==='undefined')throw new Error('Firebase script load nahi hua (internet check karo)');firebase.initializeApp(firebaseConfig);db=firebase.firestore()}catch(e){dbErr=e.message}
+const DEFAULT_PINS={admin:'1234',staff1:'1111',staff2:'2222'};
+const DEF_CUST=[
+{id:'c1',name:'सुनील खाजेकर',phone:'9860982535',rate:20,prevDue:1160,monthBilled:0,balance:1160,emptyJars:2,wallet:0,group:'Default Group',status:'Active',schedule:'Daily',defaultJars:1},
+{id:'c2',name:'माही खाजेकर',phone:'8208383861',rate:20,prevDue:820,monthBilled:0,balance:820,emptyJars:1,wallet:0,group:'Default Group',status:'Active',schedule:'Daily',defaultJars:1}];
+function numSafe(v,f){const n=Number(v);return Number.isFinite(n)&&n>=0?n:(f||0)}
+function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function rate(c){const r=Number(c&&c.rate);return Number.isFinite(r)&&r>=0?r:20}
+function parseArr(k,f){try{const r=JSON.parse(localStorage.getItem(k));return Array.isArray(r)?r:f}catch(e){return f}}
+/* ===== FIX 1: purana balance prevDue me le jao, Due 00 nahi hoga ===== */
+function normalizeCust(c){if(!c)return c;
+ c.prevDue=numSafe(c.prevDue);c.monthBilled=numSafe(c.monthBilled);c.wallet=numSafe(c.wallet);
+ const sum=+(c.prevDue+c.monthBilled).toFixed(1),bal=numSafe(c.balance);
+ if(bal>sum)c.prevDue=+(bal-c.monthBilled).toFixed(1);
+ c.balance=+(c.prevDue+c.monthBilled).toFixed(1);return c}
+let customers=(function(){const r=parseArr('mwf_c5',null);
+ return (Array.isArray(r)&&r.length?r:DEF_CUST).map(c=>normalizeCust({...c,rate:rate(c)}))})();
+let deliveries=parseArr('mwf_d5',[]),messages=parseArr('mwf_m5',[]),loads=parseArr('mwf_l5',[]),
+expenses=parseArr('mwf_e5',[]),handovers=parseArr('mwf_h5',[]);
+let settings=(function(){try{const s=JSON.parse(localStorage.getItem('mwf_s5'))||{};
+ return{support:'7378939298',phonepe:'9860982535',timing:'सकाळी 08:00 ते दुपारी 1:30',shopName:'MAHI WATER FILTER',...s,pins:{...DEFAULT_PINS,...(s.pins||{})}}}
+ catch(e){return{support:'7378939298',phonepe:'9860982535',timing:'सकाळी 08:00 ते दुपारी 1:30',shopName:'MAHI WATER FILTER',pins:{...DEFAULT_PINS}}}})();
+let role='admin',activeCustId=null,activeRec=null,lastSavedAtMs=Number(localStorage.getItem('mwf_ts5')||0);
+function iso(){const n=new Date();return new Date(n.getTime()-n.getTimezoneOffset()*60000).toISOString().split('T')[0]}
+function dmy(s){if(!s)return'';const p=s.split('-');return p.length===3?p[2]+'/'+p[1]+'/'+p[0]:s}
+function msg(t){const e=document.getElementById('toast');e.innerText=t;e.className='show';setTimeout(()=>e.className='',2200)}
+function split(c){normalizeCust(c);return{past:c.prevDue.toFixed(0),curr:c.monthBilled.toFixed(0),total:c.balance.toFixed(0),jars:numSafe(c.emptyJars)}}
+/* ===== FIX 2: bill, payment, extra paisa wallet me ===== */
+function applyBillingAndPayment(c,billed,paid){normalizeCust(c);
+ let prev=c.prevDue,curr=+(c.monthBilled+Math.max(0,numSafe(billed))).toFixed(1),rem=Math.max(0,numSafe(paid));
+ let x=Math.min(prev,rem);prev=+(prev-x).toFixed(1);rem=+(rem-x).toFixed(1);
+ x=Math.min(curr,rem);curr=+(curr-x).toFixed(1);rem=+(rem-x).toFixed(1);
+ let wCred=0;if(rem>0){wCred=+rem.toFixed(1);c.wallet=+(c.wallet+wCred).toFixed(1)}
+ c.prevDue=prev;c.monthBilled=curr;c.balance=+(prev+curr).toFixed(1);return wCred}
+/* ===== FIX 3: reverse sahi, wallet credit ghata kar due wapas ===== */
+function reverseEntryEffects(c,d){if(!c||!d)return;normalizeCust(c);
+ const bl=numSafe(d.bl),paid=numSafe(d.p),wUsed=numSafe(d.wUsed),wCred=numSafe(d.wCred);
+ c.wallet=Math.max(0,+(c.wallet-wCred+wUsed).toFixed(1));
+ let curr=+(c.monthBilled-bl).toFixed(1),prev=+(c.prevDue+(paid-wCred)).toFixed(1);
+ if(curr<0){prev=+(prev+curr).toFixed(1);curr=0}
+ if(prev<0){curr=+(curr+prev).toFixed(1);prev=0}
+ c.prevDue=Math.max(0,prev);c.monthBilled=Math.max(0,curr);
+ c.balance=+(c.prevDue+c.monthBilled).toFixed(1);
+ c.emptyJars=Math.max(0,numSafe(c.emptyJars)-numSafe(d.f)+numSafe(d.e))}
+/* wallet se bill kata, phir payment, extra wallet me */
+function billWithWallet(c,fill,paid){normalizeCust(c);
+ const gross=fill*rate(c);let wUsed=0;
+ if(c.wallet>0&&gross>0){wUsed=Math.min(c.wallet,gross);c.wallet=+(c.wallet-wUsed).toFixed(1)}
+ const net=Math.max(0,+(gross-wUsed).toFixed(1));
+ const wCred=applyBillingAndPayment(c,net,paid);
+ return{net,wUsed,wCred}}
+function savLoc(){try{
+ localStorage.setItem('mwf_c5',JSON.stringify(customers));
+ localStorage.setItem('mwf_d5',JSON.stringify(deliveries));
+ localStorage.setItem('mwf_m5',JSON.stringify(messages));
+ localStorage.setItem('mwf_l5',JSON.stringify(loads));
+ localStorage.setItem('mwf_e5',JSON.stringify(expenses));
+ localStorage.setItem('mwf_h5',JSON.stringify(handovers));
+ localStorage.setItem('mwf_s5',JSON.stringify(settings));
+ localStorage.setItem('mwf_ts5',String(lastSavedAtMs))}catch(e){msg('Storage full!')}}
+function sync(){lastSavedAtMs=Math.max(Date.now(),lastSavedAtMs+1);savLoc();upDash();renToday();renMirror();
+ if(db&&navigator.onLine){db.collection('mahi_app_data').doc('main_store')
+  .set({customers,deliveries,messages,loads,expenses,handovers,settings,updatedAtMs:lastSavedAtMs},{merge:true})
+  .then(()=>document.getElementById('cTxt').innerText='🟢 Firebase Live Synced')
+  .catch(err=>document.getElementById('cTxt').innerText='🔴 Firebase Error: '+(err.code||err.message))}}
+if(db){db.collection('mahi_app_data').doc('main_store').onSnapshot(doc=>{
+ document.getElementById('cTxt').innerText='🟢 Firebase Live Synced';document.getElementById('cTxt').innerText='🟢 Firebase Live Synced';if(!doc.exists)return;const d=doc.data(),remote=Number(d.updatedAtMs||0);
+ if(lastSavedAtMs>remote+2000)return;
+ if(Array.isArray(d.customers)&&d.customers.length)customers=d.customers.map(c=>normalizeCust({...c,rate:rate(c)}));
+ if(Array.isArray(d.deliveries))deliveries=d.deliveries;
+ if(Array.isArray(d.expenses))expenses=d.expenses;
+ if(Array.isArray(d.loads))loads=d.loads;
+ if(d.settings)settings={...settings,...d.settings,pins:{...DEFAULT_PINS,...(d.settings.pins||{})}};
+ lastSavedAtMs=Math.max(lastSavedAtMs,remote);savLoc();upDash();renToday();renMirror();fillDrop();
+ document.getElementById('cTxt').innerText='🟢 Firebase Live Synced'},err=>{document.getElementById('cTxt').innerText='🔴 Firebase Error: '+(err.code||err.message)})}
+function pins(){return{...DEFAULT_PINS,...(settings.pins||{})}}
+function roleOf(pin){const p=pins();return pin===p.admin?'admin':pin===p.staff1?'staff1':pin===p.staff2?'staff2':null}
+function roleLabel(r){return r==='staff1'?'Staff 1':r==='staff2'?'Staff 2':'Admin'}
+function doLogin(){const r=roleOf(document.getElementById('pinInp').value.trim());
+ if(!r)return alert('चुकीचा PIN');role=r;document.getElementById('login').style.display='none';
+ document.getElementById('hdrRole').innerText=roleLabel(role);
+ const t=iso();['dDate','bDate','pstDate','pDate','sdDate','tdListDate'].forEach(id=>{const e=document.getElementById(id);if(e)e.value=t});
+ ['mMon','invMon','mmMonth'].forEach(id=>{const e=document.getElementById(id);if(e)e.value=t.slice(0,7)});
+ fillDrop();upDash();renToday();renMirror();renBlk();
+ const ct=document.getElementById('cTxt');
+ if(!db)ct.innerText='🔴 '+(dbErr||'Firebase connect nahi hua');
+ else if(!navigator.onLine)ct.innerText='🟠 Offline Mode';
+ else{ct.innerText='🟡 Firebase connecting...';
+  db.collection('mahi_app_data').doc('main_store').get()
+   .then(doc=>{ct.innerText=doc.exists?'🟢 Firebase Live Synced':'🟢 Cloud Ready (data bhej raha hu)';if(!doc.exists)sync()})
+   .catch(err=>ct.innerText='🔴 Firebase Error: '+(err.code||err.message))}}
+function switchRoleModal(){const pin=prompt('Role बदलण्यासाठी PIN टाका:');if(pin===null)return;
+ const r=roleOf(pin.trim());if(!r)return alert('चुकीचा PIN');
+ role=r;document.getElementById('hdrRole').innerText=roleLabel(role);msg('Role: '+roleLabel(role))}
+const MENU=[['vDel','fa-truck','Delivery'],['vCust','fa-users','Customers'],['vPay','fa-money-bill-wave','Payment'],
+['vDue','fa-clock','Due List'],['vSummary','fa-scale-balanced','Summary & Due'],['vClose','fa-moon','Day Close'],
+['vLoc','fa-location-dot','Live Location'],['vClose','fa-hand-holding-dollar','Handover'],['vEntries','fa-pen-to-square','Entries & Edit'],
+['vStaff','fa-user-tie','Staff Report'],['vInvoice','fa-file-invoice','Invoice'],['vMsg','fa-brands fa-whatsapp','WA Message'],
+['vCard','fa-calendar-days','Monthly Card'],['vLoad','fa-boxes-stacked','Load / Unload'],['vExp','fa-receipt','Create Expense'],
+['vVoice','fa-microphone','Voice Entry'],['vGroup','fa-layer-group','Groups'],['vRep','fa-chart-line','Reports'],
+['vSet','fa-gear','Settings']];
+document.getElementById('menuGrid').innerHTML=MENU.map(m=>
+ '<button class="mbtn" onclick="go(\''+m[0]+'\')"><i class="fas '+m[1]+'"></i><span>'+m[2]+'</span></button>').join('');
+function go(id){document.querySelectorAll('.vw').forEach(v=>v.classList.remove('act'));
+ document.getElementById(id).classList.add('act');window.scrollTo(0,0);
+ if(id==='vHome'){upDash();renToday();renMirror()}
+ if(id==='vDel'){fillDrop();renBlk();renPast()}
+ if(id==='vPay'){fillDrop();pInfo()}
+ if(id==='vCust')renCust();if(id==='vCustDetail')renDetail();
+ if(id==='vDue')renDue();if(id==='vSummary')renSummary();
+ if(id==='vEntries')renEntries();if(id==='vPayHist')renPayHist();
+ if(id==='vCard'){fillDrop();bldCal()}if(id==='vLoad')renLd();
+ if(id==='vExp')renExp();if(id==='vRep')renRep();
+ if(id==='vInvoice'){fillDrop();renInvoice()}
+ if(id==='vStaff'){document.getElementById('stDate').value=iso();renStaff()}
+ if(id==='vClose')renClose();if(id==='vMsg')renMsg();if(id==='vLoc')renLoc();if(id==='vGroup')renGroups();
+ if(id==='vSet'){document.getElementById('sSup').value=settings.support;
+  document.getElementById('sPhp').value=settings.phonepe;
+  document.getElementById('sTim').value=settings.timing;
+  const p=pins();document.getElementById('pinAdm').value=p.admin;
+  document.getElementById('pinSt1').value=p.staff1;document.getElementById('pinSt2').value=p.staff2}}
+function upDash(){const t=iso();let dj=0,ej=0,ca=0,du=0;
+ deliveries.forEach(d=>{if(d.iso===t){dj+=numSafe(d.f);ej+=numSafe(d.e);ca+=numSafe(d.p)}});
+ customers.forEach(c=>{normalizeCust(c);du+=c.balance});
+ document.getElementById('sDel').innerText=dj;document.getElementById('sEmp').innerText=ej;
+ document.getElementById('sCash').innerText='₹'+ca.toFixed(0);
+ document.getElementById('sDue').innerText='₹'+du.toFixed(0);
+ document.getElementById('hDate').innerText=dmy(t)+' • '+roleLabel(role)}
+function renToday(){const dt=document.getElementById('tdListDate').value||iso();
+ const done=customers.filter(c=>deliveries.some(d=>d.cid===c.id&&d.iso===dt&&numSafe(d.f)>0));
+ const pend=customers.filter(c=>c.status!=='Paused'&&done.indexOf(c)<0);
+ document.getElementById('tdList').innerHTML=
+ '<p style="color:#15803d;font-weight:800">✅ जार घेतलेले ('+done.length+')</p>'+
+ (done.map(c=>'<div class="rcard" onclick="openDetail(\''+c.id+'\')"><b>'+esc(c.name)+'</b><span>Due ₹'+split(c).total+'</span></div>').join('')||'<p>कोणीही नाही</p>')+
+ '<p style="color:#c2410c;font-weight:800;margin-top:8px">⏳ जार न घेतलेले ('+pend.length+')</p>'+
+ (pend.map(c=>'<div class="rcard" onclick="openDetail(\''+c.id+'\')"><b>'+esc(c.name)+'</b><span>Due ₹'+split(c).total+'</span></div>').join('')||'<p>सर्व पूर्ण</p>')}
+function renMirror(){const mm=document.getElementById('mmMonth');const ym=(mm&&mm.value)?mm.value:iso().slice(0,7);let sales=0,paid=0,rec=0;
+ deliveries.filter(d=>String(d.iso||'').startsWith(ym)).forEach(d=>{
+  if(numSafe(d.f)===0&&numSafe(d.p)>0)rec+=numSafe(d.p);else{sales+=numSafe(d.bl);paid+=numSafe(d.p)}});
+ const exp=expenses.filter(e=>String(e.iso||'').startsWith(ym)).reduce((s,e)=>s+numSafe(e.a),0);
+ const due=customers.reduce((s,c)=>s+normalizeCust(c).balance,0);
+ document.getElementById('mirrorBox').innerHTML='<b>महिन्याचा आरसा ('+ym+')</b><table>'+
+ '<tr><td>एकूण विक्री</td><td>₹'+sales.toFixed(0)+'</td></tr>'+
+ '<tr><td>जमा</td><td>₹'+paid.toFixed(0)+'</td></tr>'+
+ '<tr><td>उधारी वसुली</td><td>₹'+rec.toFixed(0)+'</td></tr>'+
+ '<tr><td>खर्च</td><td>₹'+exp.toFixed(0)+'</td></tr>'+
+ '<tr><td>एकूण बाकी उधारी</td><td>₹'+due.toFixed(0)+'</td></tr></table>'}
+function fillDrop(){const o=customers.map(c=>'<option value="'+c.id+'">'+esc(c.name)+' (₹'+rate(c)+')</option>').join('');
+ ['dCust','pCust','mCust','invCust'].forEach(id=>{const e=document.getElementById(id);
+  if(e){const v=e.value;e.innerHTML=o;if(v)e.value=v}});qInfo();pInfo()}
+function custOf(id){return customers.find(c=>c.id===id)}
+function infoHtml(c){const s=split(c);return 'Total Due: <b>₹'+s.total+'</b> (Past ₹'+s.past+' • Curr ₹'+s.curr+
+ ') • Wallet: <b>₹'+c.wallet.toFixed(0)+'</b> • शिल्लक जार: <b>'+s.jars+'</b> • रेट ₹'+rate(c)}
+function qInfo(){const c=custOf(document.getElementById('dCust').value);
+ if(c)document.getElementById('qBox').innerHTML=infoHtml(c)}
+function pInfo(){const c=custOf(document.getElementById('pCust').value);
+ if(c)document.getElementById('pBox').innerHTML=infoHtml(c)}
+function waDel(c,ds,tm,f,e,p){const s=split(c);return 'नमस्कार 🙏 '+c.name+',\n\nतारीख: '+ds+'\nवेळ: '+tm+
+ '\nमाही वॉटर फिल्टर- पाणी जार\nपाणी जार दिले - '+f+'\nरिकामे जार घेतले - '+e+
+ '\nआज जमा केलेले रुपये - '+numSafe(p).toFixed(1)+'\nआपल्या कडे शिल्लक जार - '+c.emptyJars+
+ '\nWallet Credit - ₹'+c.wallet.toFixed(0)+'\n\nएकूण बाकी डिटेल:-\nशिल्लक जार- '+c.emptyJars+
+ '\nमागील महिन्या पर्यंत बाकी रुपये- '+s.past+'\nया महिन्याची बाकी रुपये- '+s.curr+
+ '\nTotal Due - ₹ '+s.total+'\n\nPhonePe / UPI - '+settings.phonepe+
+ '\nवेळ - '+settings.timing+'\nसंपर्क - '+settings.support+
+ '\nमाही वॉटर फिल्टर वर विश्वास ठेवल्याबद्दल धन्यवाद 🙏\n-MAHI WATER FILTER'}
+function waPay(c,ds,a,m){const s=split(c);return 'Payment Received\n\nनमस्कार 🙏 '+c.name+
+ ',\nतारीख: '+ds+'\nजमा रुपये: '+numSafe(a).toFixed(1)+' ('+m+')'+
+ '\nमागील महिन्या पर्यंत बाकी रुपये- '+s.past+'\nया महिन्याची बाकी रुपये- '+s.curr+
+ '\nशिल्लक बाकी रुपये: '+s.total+'\nWallet Credit: ₹'+c.wallet.toFixed(0)+
+ '\nPhonePe / UPI: '+settings.phonepe+
+ '\nमाही वॉटर फिल्टर वर विश्वास ठेवल्याबद्दल धन्यवाद 🙏\n-MAHI WATER FILTER'}
+function sendWA(ph,tx){const cl=String(ph||'').replace(/\D/g,'');
+ window.open('https://wa.me/'+(cl.length===10?'91'+cl:cl)+'?text='+encodeURIComponent(tx),'_blank')}
+function swDel(m){['s','b','p'].forEach(x=>{
+ document.getElementById(x==='s'?'tSng':x==='b'?'tBlk':'tPst').classList.toggle('act',x===m);
+ document.getElementById(x==='s'?'pSng':x==='b'?'pBlk':'pPst').style.display=x===m?'block':'none'});
+ if(m==='b')renBlk();if(m==='p')renPast()}
+function saveSng(share){clearTimeout(__singleAutoTimer);removeAutoEntry('single');const c=custOf(document.getElementById('dCust').value);if(!c)return;
+ const dt=document.getElementById('dDate').value||iso(),tm=document.getElementById('dTime').value,
+ f=numSafe(document.getElementById('dFill').value),e=numSafe(document.getElementById('dEmp').value),
+ p=numSafe(document.getElementById('dPaid').value),md=document.getElementById('dMode').value;
+ if(f<=0&&e<=0&&p<=0)return alert('जार / रिकामे / रक्कम टाका');
+ const r=billWithWallet(c,f,p);
+ c.emptyJars=Math.max(0,numSafe(c.emptyJars)+f-e);
+ deliveries.unshift({id:'d'+Date.now()+'_'+c.id,iso:dt,date:dmy(dt),cid:c.id,cnm:c.name,f,e,bl:r.net,p,wUsed:r.wUsed,wCred:r.wCred,md,tm,by:role});
+ messages.unshift({id:'m'+Date.now(),date:dmy(dt),to:c.name,ph:c.phone,tx:waDel(c,dmy(dt),tm,f,e,p)});
+ sync();qInfo();
+ if(share)sendWA(c.phone,waDel(c,dmy(dt),tm,f,e,p));
+ else msg(r.wCred>0?'Delivery झाली (Wallet +₹'+r.wCred+')':r.wUsed>0?'Delivery झाली (Wallet ₹'+r.wUsed+' वापरले)':'Delivery Submit झाली!')}
+/* ===== FIX 4: har payment alag entry, ek din me kitne bhi ===== */
+function savePay(share){clearTimeout(__payAutoTimer);removeAutoEntry('pay');const c=custOf(document.getElementById('pCust').value);if(!c)return;
+ const a=numSafe(document.getElementById('pAmt').value);
+ if(a<=0)return alert('रक्कम टाका');
+ const dt=document.getElementById('pDate').value||iso(),md=document.getElementById('pMode').value;
+ const wCred=applyBillingAndPayment(c,0,a);
+ deliveries.unshift({id:'pay_'+Date.now()+'_'+c.id,iso:dt,date:dmy(dt),cid:c.id,cnm:c.name,
+  f:0,e:0,bl:0,p:a,wUsed:0,wCred,md,tm:'payment',by:role});
+ messages.unshift({id:'m'+Date.now(),date:dmy(dt),to:c.name,ph:c.phone,tx:waPay(c,dmy(dt),a,md)});
+ document.getElementById('pAmt').value='';sync();pInfo();
+ if(share)sendWA(c.phone,waPay(c,dmy(dt),a,md));
+ else msg(wCred>0?'Payment जमा झाले (Wallet +₹'+wCred+' advance)!':'Payment जमा झाले!')}
+function renBlk(){const dt=document.getElementById('bDate').value||iso(),
+ tm=document.getElementById('bTime').value,q=(document.getElementById('bSearch').value||'').toLowerCase();
+ const list=customers.filter(c=>!q||c.name.toLowerCase().includes(q)||String(c.phone).includes(q));
+ document.getElementById('bBody').innerHTML=list.map(c=>{const s=split(c);
+  const row=deliveries.find(d=>d.id==='bulk_'+dt+'_'+tm+'_'+c.id);
+  return '<div class="blk-card'+(row?' done':'')+'"><b>'+esc(c.name)+'</b> '+
+  '<span class="pill '+(row?'p-grn':'p-blu')+'">'+(row?'Delivered':'Pending')+'</span>'+
+  '<div class="blk-meta">Balance Jar: <b>'+s.jars+'</b> • Rate ₹'+rate(c)+
+  ' • Due: <b style="color:var(--r)">₹'+s.total+'</b> • Wallet: <b>₹'+c.wallet.toFixed(0)+'</b></div>'+
+  '<label>दिलेले जार</label><div class="tstep"><button class="tsbtn" onclick="step(\'bf_'+c.id+'\',-1)">−</button>'+
+  '<input type="number" class="tinp" id="bf_'+c.id+'" value="'+(row?row.f:0)+'" oninput="queueBulkAuto(\''+c.id+'\')">'+
+  '<button class="tsbtn" onclick="step(\'bf_'+c.id+'\',1)">+</button></div>'+
+  '<label>रिकामे परत</label><div class="tstep"><button class="tsbtn" onclick="step(\'be_'+c.id+'\',-1)">−</button>'+
+  '<input type="number" class="tinp" id="be_'+c.id+'" value="'+(row?row.e:0)+'" oninput="queueBulkAuto(\''+c.id+'\')">'+
+  '<button class="tsbtn" onclick="step(\'be_'+c.id+'\',1)">+</button></div>'+
+  '<div style="display:flex;gap:6px;margin-top:10px;align-items:center"><b>जमा ₹</b>'+
+  '<input type="number" class="tinp" style="height:38px" id="bp_'+c.id+'" value="'+(row?row.p:0)+'" oninput="queueBulkAuto(\''+c.id+'\')">'+
+  '<button class="q-mini" onclick="fillFull(\''+c.id+'\')">Full</button>'+
+  '<select id="bm_'+c.id+'" class="inp" style="width:auto"><option>Bulk Cash</option><option>Bulk Online</option></select></div>'+
+  '<div class="g2" style="margin-top:8px"><button class="btn b-blue" onclick="saveBlkRow(\''+c.id+'\',false)">Save</button>'+
+  '<button class="btn b-wa" onclick="saveBlkRow(\''+c.id+'\',true)">Share</button></div></div>'}).join('')||'<div class="box">कस्टमर सापडला नाही</div>'}
+function step(id,d){const e=document.getElementById(id);e.value=Math.max(0,(parseInt(e.value)||0)+d);const cid=id.slice(3);if(cid)queueBulkAuto(cid)}
+/* ===== FIX 5: Full = Due + bill - Wallet ===== */
+function fillFull(cid){const c=custOf(cid);if(!c)return;normalizeCust(c);
+ const f=numSafe(document.getElementById('bf_'+cid).value);
+ document.getElementById('bp_'+cid).value=Math.max(0,Math.round(c.balance+f*rate(c)-c.wallet))}
+function saveBlkRow(cid,share){const c=custOf(cid);if(!c)return;
+ const dt=document.getElementById('bDate').value||iso(),tm=document.getElementById('bTime').value,
+ f=numSafe(document.getElementById('bf_'+cid).value),e=numSafe(document.getElementById('be_'+cid).value),
+ p=numSafe(document.getElementById('bp_'+cid).value),md=document.getElementById('bm_'+cid).value,
+ key='bulk_'+dt+'_'+tm+'_'+cid,idx=deliveries.findIndex(d=>d.id===key);
+ if(idx!==-1){reverseEntryEffects(c,deliveries[idx]);deliveries.splice(idx,1)}
+ if(f>0||e>0||p>0){const r=billWithWallet(c,f,p);
+  c.emptyJars=Math.max(0,numSafe(c.emptyJars)+f-e);
+  deliveries.unshift({id:key,iso:dt,date:dmy(dt),cid,cnm:c.name,f,e,bl:r.net,p,wUsed:r.wUsed,wCred:r.wCred,md,tm,by:role})}
+ sync();renBlk();
+ if(share)sendWA(c.phone,waDel(c,dmy(dt),tm,f,e,p));else msg('Bulk Entry Saved ✓')}
+function entryRow(d){return '<div class="rcard" onclick="openEdit(\''+d.id+'\')"><div><b>'+esc(d.cnm)+'</b> '+
+ '<span class="pill p-blu">'+esc(d.md||'Entry')+'</span><br><small>'+esc(d.date)+
+ ' • जार '+numSafe(d.f)+' • रिकामे '+numSafe(d.e)+' • जमा ₹'+numSafe(d.p)+'</small></div>'+
+ '<button class="btn b-red b-sm" onclick="event.stopPropagation();delEntry(\''+d.id+'\')">🗑</button></div>'}
+function renPast(){const dt=document.getElementById('pstDate').value||iso();
+ const list=deliveries.filter(d=>d.iso===dt);
+ document.getElementById('pstSum').innerHTML='नोंदी <b>'+list.length+'</b> • जार <b>'+
+  list.reduce((s,d)=>s+numSafe(d.f),0)+'</b> • जमा <b>₹'+list.reduce((s,d)=>s+numSafe(d.p),0)+'</b>';
+ document.getElementById('pstList').innerHTML=list.map(entryRow).join('')||'<div class="box">नोंद नाही</div>'}
+function renEntries(){const q=(document.getElementById('eeSearch').value||'').toLowerCase();
+ document.getElementById('eeList').innerHTML=deliveries
+ .filter(d=>!q||String(d.cnm).toLowerCase().includes(q)).slice(0,100).map(entryRow).join('')||'<div class="box">एंट्री नाही</div>'}
+function openEdit(id){const d=deliveries.find(x=>x.id===id);if(!d)return;activeRec=d;
+ document.getElementById('edId').value=d.id;document.getElementById('edCust').value=d.cnm;
+ document.getElementById('edDate').value=d.iso||iso();
+ document.getElementById('edFill').value=numSafe(d.f);document.getElementById('edEmp').value=numSafe(d.e);
+ document.getElementById('edPaid').value=numSafe(d.p);document.getElementById('edMode').value=d.md||'Offline';
+ document.getElementById('editModal').classList.add('open')}
+function closeModal(id){document.getElementById(id).classList.remove('open')}
+function saveEdited(share){if(!activeRec)return;const c=custOf(activeRec.cid);
+ const dt=document.getElementById('edDate').value||iso(),f=numSafe(document.getElementById('edFill').value),
+ e=numSafe(document.getElementById('edEmp').value),p=numSafe(document.getElementById('edPaid').value),
+ md=document.getElementById('edMode').value;let r={net:0,wUsed:0,wCred:0};
+ if(c){reverseEntryEffects(c,activeRec);r=billWithWallet(c,f,p);
+  c.emptyJars=Math.max(0,numSafe(c.emptyJars)+f-e)}
+ Object.assign(activeRec,{iso:dt,date:dmy(dt),f,e,p,md,bl:r.net,wUsed:r.wUsed,wCred:r.wCred});
+ sync();closeModal('editModal');renPast();renEntries();
+ if(c&&share)sendWA(c.phone,f===0&&p>0?waPay(c,dmy(dt),p,md):waDel(c,dmy(dt),activeRec.tm||'morning',f,e,p));
+ else msg('Entry Update झाली!')}
+function delEntry(id){if(!confirm('ही नोंद डिलीट करायची का?'))return;
+ const i=deliveries.findIndex(d=>d.id===id);if(i<0)return;
+ const c=custOf(deliveries[i].cid);if(c)reverseEntryEffects(c,deliveries[i]);
+ deliveries.splice(i,1);sync();renPast();renEntries();msg('Entry Delete झाली!')}
+function addCust(){const n=document.getElementById('cNm').value.trim(),p=document.getElementById('cPh').value.trim();
+ if(!n||!p)return alert('नाव आणि मोबाईल नंबर टाका');
+ const pd=numSafe(document.getElementById('cPd').value);
+ customers.push(normalizeCust({id:'c'+Date.now(),name:n,phone:p,
+  rate:numSafe(document.getElementById('cRt').value,20),prevDue:pd,monthBilled:0,balance:pd,
+  emptyJars:numSafe(document.getElementById('cPj').value),
+  wallet:numSafe(document.getElementById('cWal').value),
+  group:document.getElementById('cGr').value||'Default Group',status:document.getElementById('cStat').value,schedule:document.getElementById('cSch').value,defaultJars:numSafe(document.getElementById('cDef').value,1)}));
+ sync();fillDrop();renCust();msg('Customer जोडला गेला!')}
+function renCust(){const q=(document.getElementById('cSearch').value||'').toLowerCase();
+ document.getElementById('cCnt').innerText=customers.length;
+ document.getElementById('cList').innerHTML=customers
+ .filter(c=>!q||c.name.toLowerCase().includes(q)||String(c.phone).includes(q))
+ .map(c=>{const s=split(c);return '<div class="cust-card" onclick="openDetail(\''+c.id+'\')">'+
+ '<b>'+esc(c.name)+'</b><div style="font-size:11.5px;color:var(--m)">'+esc(c.phone)+' • '+
+ esc(c.group||'Default Group')+' • ₹'+rate(c)+'/jar • Wallet ₹'+c.wallet.toFixed(0)+'</div>'+
+ '<div class="cust-stats"><div class="cstat"><div class="cval">'+s.jars+'</div><div class="clbl">Empty Jar</div></div>'+
+ '<div class="cstat"><div class="cval">₹'+s.past+'</div><div class="clbl">Past Due</div></div>'+
+ '<div class="cstat"><div class="cval">₹'+s.curr+'</div><div class="clbl">Curr Due</div></div>'+
+ '<div class="cstat"><div class="cval" style="color:var(--r)">₹'+s.total+'</div><div class="clbl">Total Due</div></div></div>'+
+ '<div style="display:flex;gap:5px;margin-top:8px" onclick="event.stopPropagation()">'+
+ '<button class="q-mini" onclick="moveCust(\''+c.id+'\',-1)">↑</button>'+
+ '<button class="q-mini" onclick="moveCust(\''+c.id+'\',1)">↓</button>'+
+ '<button class="q-mini" onclick="togglePause(\''+c.id+'\')">'+(c.status==='Paused'?'Resume':'Pause')+'</button>'+
+ '<button class="q-mini" onclick="editCust(\''+c.id+'\')">Edit</button>'+
+ '<button class="q-mini" onclick="dueReminder(\''+c.id+'\')">Due WA</button></div></div>'}).join('')}
+function openDetail(id){activeCustId=id;go('vCustDetail')}
+function renDetail(){const c=custOf(activeCustId)||customers[0];if(!c)return;activeCustId=c.id;
+ const s=split(c);
+ document.getElementById('custDetailBody').innerHTML='<div class="box"><b style="font-size:15px">'+esc(c.name)+
+ '</b><div style="font-size:12px;color:var(--m)">'+esc(c.phone)+' • '+esc(c.group||'')+'</div>'+
+ '<div class="cust-stats"><div class="cstat"><div class="cval">'+s.jars+'</div><div class="clbl">Empty Jar</div></div>'+
+ '<div class="cstat"><div class="cval">₹'+s.past+'</div><div class="clbl">Past Due</div></div>'+
+ '<div class="cstat"><div class="cval">₹'+s.curr+'</div><div class="clbl">Curr Due</div></div>'+
+ '<div class="cstat"><div class="cval" style="color:var(--r)">₹'+s.total+'</div><div class="clbl">Total Due</div></div></div>'+
+ '<p style="margin-top:8px">Wallet: <b>₹'+c.wallet.toFixed(0)+'</b> • Rate ₹'+rate(c)+'</p>'+
+ '<div class="g2" style="margin-top:8px"><button class="btn b-call" onclick="location.href=\'tel:'+esc(c.phone)+'\'">Call</button>'+
+ '<button class="btn b-red" onclick="delCust()">Delete Customer</button></div></div>';
+ document.getElementById('custLedgerBox').innerHTML=
+ deliveries.filter(d=>d.cid===c.id).slice(0,20).map(entryRow).join('')||'<div class="box">व्यवहार नाहीत</div>'}
+function delCust(){const c=custOf(activeCustId);if(!c||!confirm(c.name+' डिलीट करायचे का?'))return;
+ customers=customers.filter(x=>x.id!==activeCustId);sync();fillDrop();go('vCust')}
+function shareStatement(){const c=custOf(activeCustId);if(!c)return;const s=split(c);
+ sendWA(c.phone,'*MAHI WATER FILTER - Statement*\nCustomer: '+c.name+'\nशिल्लक जार: '+s.jars+
+ '\nPast Due: ₹'+s.past+'\nCurr Due: ₹'+s.curr+'\nTotal Due: ₹'+s.total+
+ '\nWallet: ₹'+c.wallet.toFixed(0)+'\nPhonePe: '+settings.phonepe+'\n-MAHI WATER FILTER')}
+function renDue(){const list=customers.filter(c=>normalizeCust(c).balance>0)
+ .sort((a,b)=>b.balance-a.balance);
+ document.getElementById('dueList').innerHTML=list.map(c=>{const s=split(c);
+ return '<div class="rcard" onclick="openDetail(\''+c.id+'\')"><div><b>'+esc(c.name)+
+ '</b><br><small>जार '+s.jars+' • Past ₹'+s.past+' • Curr ₹'+s.curr+'</small></div>'+
+ '<b style="color:var(--r)">₹'+s.total+'</b></div>'}).join('')||'<div class="box">उधारी बाकी नाही</div>'}
+function renSummary(){const dt=document.getElementById('sdDate').value||iso();
+ const rows=deliveries.filter(d=>d.iso===dt);
+ document.getElementById('sdBox').innerHTML='दिलेले जार <b>'+rows.reduce((s,d)=>s+numSafe(d.f),0)+
+ '</b> • रिकामे <b>'+rows.reduce((s,d)=>s+numSafe(d.e),0)+'</b> • जमा <b>₹'+
+ rows.reduce((s,d)=>s+numSafe(d.p),0)+'</b><br>एकूण उधारी <b style="color:var(--r)">₹'+
+ customers.reduce((s,c)=>s+normalizeCust(c).balance,0).toFixed(0)+'</b>';
+ renDueInto('sdDueList')}
+function renDueInto(id){document.getElementById(id).innerHTML=
+ customers.filter(c=>normalizeCust(c).balance>0).map(c=>'<div class="rcard" onclick="openDetail(\''+c.id+
+ '\')"><b>'+esc(c.name)+'</b><b style="color:var(--r)">₹'+split(c).total+'</b></div>').join('')}
+function renPayHist(){const pays=deliveries.filter(d=>numSafe(d.p)>0);
+ document.getElementById('phSummary').innerHTML='एकूण जमा: <b style="color:#15803d">₹'+
+ pays.reduce((s,d)=>s+numSafe(d.p),0).toFixed(0)+'</b>';
+ document.getElementById('phList').innerHTML=pays.map(entryRow).join('')||'<div class="box">Payment नाही</div>'}
+function bldCal(){const c=custOf(document.getElementById('mCust').value),
+ mon=document.getElementById('mMon').value;if(!c||!mon)return;
+ const p=mon.split('-').map(Number),days=new Date(p[0],p[1],0).getDate();let h='',tot=0;
+ for(let d=1;d<=days;d++){const k=mon+'-'+String(d).padStart(2,'0');
+  const v=deliveries.filter(x=>x.cid===c.id&&x.iso===k).reduce((s,x)=>s+numSafe(x.f),0);tot+=v;
+  h+='<div class="ccell'+(v?' on':'')+'"><div class="cday">'+d+'</div>'+
+  '<input type="number" class="cjar" id="cd_'+k+'" value="'+v+'" onchange="updCal()"></div>'}
+ document.getElementById('calGrid').innerHTML=h;updCal()}
+function updCal(){const c=custOf(document.getElementById('mCust').value);if(!c)return;
+ let tot=0;document.querySelectorAll('.cjar').forEach(i=>tot+=numSafe(i.value));
+ document.getElementById('calSum').innerHTML='एकूण जार <b>'+tot+'</b> • बिल <b>₹'+
+ (tot*rate(c)).toFixed(0)+'</b> • बाकी <b style="color:var(--r)">₹'+split(c).total+'</b>'}
+function savCal(){const c=custOf(document.getElementById('mCust').value),
+ mon=document.getElementById('mMon').value;if(!c||!mon)return;let n=0;
+ document.querySelectorAll('.cjar').forEach(inp=>{const k=inp.id.slice(3),nv=numSafe(inp.value);
+  const ex=deliveries.filter(d=>d.cid===c.id&&d.iso===k&&numSafe(d.f)>0);
+  const ov=ex.reduce((s,x)=>s+numSafe(x.f),0);
+  if(nv!==ov){const diff=nv-ov;
+   if(diff>0){const r=billWithWallet(c,diff,0);
+    deliveries.unshift({id:'card_'+k+'_'+c.id+'_'+Date.now(),iso:k,date:dmy(k),cid:c.id,cnm:c.name,
+     f:diff,e:0,bl:r.net,p:0,wUsed:r.wUsed,wCred:0,md:'Card Edit',tm:'morning',by:role})}
+   else{let left=-diff;
+    for(const d of ex){if(left<=0)break;const cut=Math.min(left,numSafe(d.f));
+     const part={...d,f:cut,e:0,p:0,bl:cut*rate(c),wUsed:0,wCred:0};
+     reverseEntryEffects(c,part);d.f-=cut;d.bl=Math.max(0,numSafe(d.bl)-cut*rate(c));left-=cut}}
+   c.emptyJars=Math.max(0,numSafe(c.emptyJars)+diff);n++}});
+ deliveries=deliveries.filter(d=>!(numSafe(d.f)===0&&numSafe(d.e)===0&&numSafe(d.p)===0));
+ sync();bldCal();msg(n?n+' तारखा अपडेट झाल्या!':'बदल नाही')}
+function shrCal(){const c=custOf(document.getElementById('mCust').value),
+ mon=document.getElementById('mMon').value;if(!c)return;let tot=0;
+ document.querySelectorAll('.cjar').forEach(i=>tot+=numSafe(i.value));
+ sendWA(c.phone,'*Monthly Card ('+mon+') - '+c.name+'*\nएकूण जार: '+tot+
+ '\nबिल: ₹'+(tot*rate(c)).toFixed(0)+'\nTotal Due: ₹'+split(c).total+'\n-MAHI WATER FILTER')}
+function addLd(){loads.unshift({id:'l'+Date.now(),iso:iso(),dt:dmy(iso()),
+ l:numSafe(document.getElementById('lIn').value),u:numSafe(document.getElementById('uIn').value),
+ dmg:numSafe(document.getElementById('dmgIn').value)});sync();renLd();msg('Stock Saved')}
+function renLd(){document.getElementById('ldList').innerHTML=loads.map(x=>
+ '<div class="rcard"><div><b>'+esc(x.dt)+'</b><br><small>Load '+x.l+' • Unload '+x.u+
+ ' • Damaged '+(x.dmg||0)+'</small></div></div>').join('')||'<div class="box">नोंद नाही</div>'}
+function addExp(){const n=document.getElementById('eNote').value.trim(),
+ a=numSafe(document.getElementById('eAmt').value);
+ if(!n||a<=0)return alert('कारण आणि रक्कम टाका');
+ expenses.unshift({id:'e'+Date.now(),iso:iso(),dt:dmy(iso()),n,a,by:role});
+ document.getElementById('eNote').value='';document.getElementById('eAmt').value='';
+ sync();renExp();msg('खर्च सेव झाला!')}
+function renExp(){document.getElementById('expList').innerHTML=
+ '<div class="box"><b>एकूण खर्च ₹'+expenses.reduce((s,x)=>s+numSafe(x.a),0).toFixed(0)+'</b></div>'+
+ expenses.map(x=>'<div class="rcard"><div><b>'+esc(x.n)+'</b><br><small>'+esc(x.dt)+
+ '</small></div><b style="color:var(--o)">₹'+numSafe(x.a).toFixed(0)+'</b></div>').join('')}
+function renRep(){let tf=0,te=0,tb=0,tp=0;
+ deliveries.forEach(d=>{tf+=numSafe(d.f);te+=numSafe(d.e);tb+=numSafe(d.bl);tp+=numSafe(d.p)});
+ document.getElementById('repBox').innerHTML='<b>Overall Summary</b><br>Customers: '+customers.length+
+ '<br>दिलेले जार: '+tf+' • रिकामे: '+te+'<br>एकूण बिलिंग: ₹'+tb.toFixed(0)+
+ ' • एकूण जमा: ₹'+tp.toFixed(0)+'<br>एकूण उधारी: ₹'+
+ customers.reduce((s,c)=>s+normalizeCust(c).balance,0).toFixed(0)+
+ '<br>एकूण खर्च: ₹'+expenses.reduce((s,x)=>s+numSafe(x.a),0).toFixed(0)}
+function renInvoice(){const c=custOf(document.getElementById('invCust').value),
+ mon=document.getElementById('invMon').value||iso().slice(0,7);if(!c)return;
+ const rows=deliveries.filter(d=>d.cid===c.id&&String(d.iso||'').startsWith(mon)),s=split(c);
+ document.getElementById('invPreview').innerHTML='<h3>MAHI WATER FILTER</h3><p>Month '+mon+
+ '</p><p><b>'+esc(c.name)+'</b> ('+esc(c.phone)+') Rate ₹'+rate(c)+'</p><table>'+
+ '<tr><th>Date</th><th>Jar</th><th>Empty</th><th>Paid</th></tr>'+
+ rows.map(r=>'<tr><td>'+esc(r.date)+'</td><td>'+numSafe(r.f)+'</td><td>'+numSafe(r.e)+
+ '</td><td>₹'+numSafe(r.p)+'</td></tr>').join('')+'</table>'+
+ '<p>Past ₹'+s.past+' • Curr ₹'+s.curr+' • Wallet ₹'+c.wallet.toFixed(0)+
+ '</p><p><b>Total Due ₹'+s.total+'</b></p>'}
+function shareInvoice(){const c=custOf(document.getElementById('invCust').value);if(c)shareStatement2(c)}
+function shareStatement2(c){const s=split(c);sendWA(c.phone,'*MAHI WATER FILTER - Bill*\n'+c.name+
+ '\nPast ₹'+s.past+'\nCurr ₹'+s.curr+'\nTotal ₹'+s.total+'\nWallet ₹'+c.wallet.toFixed(0)+
+ '\nPhonePe: '+settings.phonepe)}
+function savSet(){settings.support=document.getElementById('sSup').value.trim()||settings.support;
+ settings.phonepe=document.getElementById('sPhp').value.trim()||settings.phonepe;
+ settings.timing=document.getElementById('sTim').value.trim()||settings.timing;
+ sync();msg('Settings सेव झाली!')}
+function savePins(){settings.pins={admin:document.getElementById('pinAdm').value.trim(),
+ staff1:document.getElementById('pinSt1').value.trim(),
+ staff2:document.getElementById('pinSt2').value.trim()};sync();msg('PINs सेव झाले!')}
+function download(name,text,type){const a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click()}
+function exportJson(){download('mahi-water-backup-'+iso()+'.json',
+ JSON.stringify({customers,deliveries,messages,loads,expenses,handovers,settings},null,2),'application/json')}
+function importJson(ev){const f=ev.target.files[0];if(!f)return;const r=new FileReader();
+ r.onload=()=>{try{const d=JSON.parse(r.result);
+  if(Array.isArray(d.customers))customers=d.customers.map(c=>normalizeCust({...c,rate:rate(c)}));
+  if(Array.isArray(d.deliveries))deliveries=d.deliveries;
+  if(Array.isArray(d.expenses))expenses=d.expenses;
+  if(Array.isArray(d.loads))loads=d.loads;
+  if(d.settings)settings={...settings,...d.settings};
+  sync();fillDrop();renCust();msg('Import झाला!')}catch(e){alert('JSON वाचता आला नाही')}};
+ r.readAsText(f)}
+function exportCsv(){const lines=['Name,Phone,Group,Rate,EmptyJars,Wallet,PastDue,CurrentDue,TotalDue'];
+ customers.forEach(c=>{const s=split(c);lines.push([c.name,c.phone,c.group||'',rate(c),
+  s.jars,c.wallet,s.past,s.curr,s.total].join(','))});
+ download('mahi-customers-'+iso()+'.csv',lines.join('\n'),'text/csv')}
+
+/* ===== wapas jode gaye function ===== */
+function moveCust(id,d){const i=customers.findIndex(c=>c.id===id),j=i+d;
+ if(i<0||j<0||j>=customers.length)return;
+ const t=customers[i];customers[i]=customers[j];customers[j]=t;sync();renCust();fillDrop()}
+function togglePause(id){const c=custOf(id);if(!c)return;
+ c.status=c.status==='Paused'?'Active':'Paused';sync();renCust();msg(c.name+': '+c.status)}
+function editCust(id){const c=custOf(id);if(!c)return;
+ const n=prompt('नाव:',c.name);if(n===null)return;
+ const p=prompt('मोबाईल:',c.phone);if(p===null)return;
+ const r=prompt('Rate ₹/jar:',rate(c));if(r===null)return;
+ const g=prompt('Group:',c.group||'Default Group');if(g===null)return;
+ c.name=n.trim()||c.name;c.phone=p.trim()||c.phone;c.rate=numSafe(r,20);c.group=g;
+ sync();renCust();fillDrop();msg('Customer Update झाला!')}
+function dueReminder(id){const c=custOf(id);if(!c)return;const s=split(c);
+ sendWA(c.phone,'नमस्कार 🙏 '+c.name+',\nआपली बाकी उधारी ₹'+s.total+
+ ' आहे.\nमागील बाकी ₹'+s.past+' • या महिन्याची ₹'+s.curr+
+ '\nWallet ₹'+c.wallet.toFixed(0)+'\nPhonePe / UPI - '+settings.phonepe+
+ '\nमाही वॉटर फिल्टर वर विश्वास ठेवल्याबद्दल धन्यवाद 🙏\n-MAHI WATER FILTER')}
+function renGroups(){const g={};customers.forEach(c=>{const k=c.group||'Default Group';
+ g[k]=g[k]||{n:0,due:0};g[k].n++;g[k].due+=normalizeCust(c).balance});
+ document.getElementById('groupList').innerHTML=Object.keys(g).map(k=>
+ '<div class="rcard"><div><b>'+esc(k)+'</b><br><small>'+g[k].n+' customers</small></div>'+
+ '<b style="color:var(--r)">₹'+g[k].due.toFixed(0)+'</b></div>').join('')||'<div class="box">Group नाही</div>'}
+function renStaff(){const dt=document.getElementById('stDate').value||iso(),m={};
+ deliveries.filter(d=>d.iso===dt).forEach(d=>{const k=d.by||'admin';
+  m[k]=m[k]||{f:0,e:0,p:0,n:0};m[k].f+=numSafe(d.f);m[k].e+=numSafe(d.e);
+  m[k].p+=numSafe(d.p);m[k].n++});
+ document.getElementById('staffBox').innerHTML=Object.keys(m).map(k=>
+ '<div class="rcard"><div><b>'+roleLabel(k)+'</b><br><small>Entries '+m[k].n+
+ ' • जार '+m[k].f+' • रिकामे '+m[k].e+'</small></div><b>₹'+m[k].p.toFixed(0)+'</b></div>').join('')
+ ||'<p>या तारखेला entry नाही</p>'}
+function renClose(){const t=iso(),rows=deliveries.filter(d=>d.iso===t);
+ const cash=rows.filter(d=>/cash|offline/i.test(d.md||'')).reduce((s,d)=>s+numSafe(d.p),0);
+ const onl=rows.filter(d=>/online|phonepe/i.test(d.md||'')).reduce((s,d)=>s+numSafe(d.p),0);
+ const exp=expenses.filter(e=>e.iso===t).reduce((s,e)=>s+numSafe(e.a),0);
+ document.getElementById('closeBox').innerHTML='<b>आजचा हिशोब ('+dmy(t)+')</b><table>'+
+ '<tr><td>दिलेले जार</td><td>'+rows.reduce((s,d)=>s+numSafe(d.f),0)+'</td></tr>'+
+ '<tr><td>रिकामे परत</td><td>'+rows.reduce((s,d)=>s+numSafe(d.e),0)+'</td></tr>'+
+ '<tr><td>Cash जमा</td><td>₹'+cash.toFixed(0)+'</td></tr>'+
+ '<tr><td>Online जमा</td><td>₹'+onl.toFixed(0)+'</td></tr>'+
+ '<tr><td>खर्च</td><td>₹'+exp.toFixed(0)+'</td></tr>'+
+ '<tr><td><b>शिल्लक Cash</b></td><td><b>₹'+(cash-exp).toFixed(0)+'</b></td></tr></table>';
+ document.getElementById('hoList').innerHTML=handovers.map(h=>
+ '<div class="rcard"><div><b>'+esc(h.to)+'</b><br><small>'+esc(h.dt)+' • '+roleLabel(h.by)+
+ '</small></div><b>₹'+numSafe(h.a).toFixed(0)+'</b></div>').join('')}
+function saveHandover(){const a=numSafe(document.getElementById('hoAmt').value);
+ if(a<=0)return alert('रक्कम टाका');
+ handovers.unshift({id:'h'+Date.now(),iso:iso(),dt:dmy(iso()),a,
+  to:document.getElementById('hoTo').value||'Admin',by:role});
+ sync();renClose();msg('Handover सेव झाला!')}
+function renMsg(){document.getElementById('msgList').innerHTML=messages.slice(0,50).map(m=>
+ '<div class="box"><b>'+esc(m.to)+'</b> <small>'+esc(m.date)+'</small>'+
+ '<pre style="white-space:pre-wrap;font-size:12px;margin-top:6px">'+esc(m.tx)+'</pre>'+
+ '<button class="btn b-wa b-sm" onclick="sendWA(\''+esc(m.ph)+'\',messages.find(x=>x.id===\''+m.id+'\').tx)">पुन्हा पाठवा</button></div>').join('')
+ ||'<div class="box">Message नाही</div>'}
+let staffLocations=JSON.parse(localStorage.getItem('mwf_loc5')||'{}');
+function shareLoc(){if(!navigator.geolocation)return alert('GPS उपलब्ध नाही');
+ navigator.geolocation.getCurrentPosition(pos=>{
+  staffLocations[role]={lat:pos.coords.latitude,lng:pos.coords.longitude,at:new Date().toLocaleString()};
+  localStorage.setItem('mwf_loc5',JSON.stringify(staffLocations));renLoc();msg('Location पाठवली!')},
+  ()=>alert('Location मिळाली नाही'))}
+function renLoc(){document.getElementById('locBox').innerHTML=Object.keys(staffLocations).map(k=>{
+ const l=staffLocations[k];return '<div class="rcard"><div><b>'+roleLabel(k)+'</b><br><small>'+esc(l.at)+
+ '</small></div><a class="btn b-blue b-sm" target="_blank" href="https://maps.google.com/?q='+
+ l.lat+','+l.lng+'">Map</a></div>'}).join('')||'<p>Location नाही</p>'}
+/* Voice Entry */
+let voiceRec=null,voiceOn=false,pendingVoice=null;
+function toggleVoice(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SR)return alert('या ब्राउझरमध्ये Voice उपलब्ध नाही (Chrome वापरा)');
+ if(voiceOn&&voiceRec){voiceRec.stop();return}
+ voiceRec=new SR();voiceRec.lang='mr-IN';
+ const btn=document.getElementById('btnVoice'),box=document.getElementById('voiceLog');
+ voiceRec.onstart=()=>{voiceOn=true;btn.innerHTML='Listening... थांबवा';
+  box.style.display='block';box.innerText='ऐकत आहे... बोला'};
+ voiceRec.onresult=ev=>applyVoice(ev.results[0][0].transcript);
+ voiceRec.onerror=ev=>{box.style.display='block';box.innerText='Voice Error: '+ev.error};
+ voiceRec.onend=()=>{voiceOn=false;btn.innerHTML='<i class="fas fa-microphone"></i> Bolun Bhara'};
+ voiceRec.start()}
+function applyVoice(tr){const norm=String(tr).replace(/[०-९]/g,ch=>String('०१२३४५६७८९'.indexOf(ch)));
+ const pm=norm.match(/(\d+)\s*(?:रुपये|रुपया|रु|rs|₹)/i),
+ em=norm.match(/(\d+)\s*(?:रिकामे|खाली|empty)/i),
+ fm=norm.match(/(\d+)\s*(?:जार|भरलेले|jar)/i);
+ const slots={raw:tr,fill:fm?+fm[1]:1,empty:em?+em[1]:1,paid:pm?+pm[1]:0};
+ const nameQ=norm.replace(/\d+\s*(?:रुपये|रुपया|रु|rs|₹|रिकामे|खाली|empty|जार|भरलेले|jar)/gi,' ')
+  .replace(/\d+/g,' ').replace(/\s+/g,' ').trim().toLowerCase();
+ const box=document.getElementById('voiceLog');box.style.display='block';
+ box.innerHTML='🎤 "'+esc(tr)+'" → जार <b>'+slots.fill+'</b>, रिकामे <b>'+slots.empty+
+ '</b>, जमा <b>₹'+slots.paid+'</b>';
+ const matches=customers.filter(c=>nameQ&&c.name.toLowerCase().includes(nameQ));
+ pendingVoice=slots;
+ const list=matches.length?matches:customers.slice(0,8);
+ document.getElementById('voicePick').innerHTML='<p style="margin:8px 0"><b>Customer निवडा:</b></p>'+
+ list.map(c=>'<div class="rcard" onclick="commitVoice(\''+c.id+'\')"><b>'+esc(c.name)+
+ '</b><span>Due ₹'+split(c).total+'</span></div>').join('')}
+function commitVoice(cid){const c=custOf(cid),s=pendingVoice;if(!c||!s)return;
+ const r=billWithWallet(c,s.fill,s.paid);
+ c.emptyJars=Math.max(0,numSafe(c.emptyJars)+s.fill-s.empty);
+ deliveries.unshift({id:'v_'+Date.now()+'_'+cid,iso:iso(),date:dmy(iso()),cid,cnm:c.name,
+  f:s.fill,e:s.empty,bl:r.net,p:s.paid,wUsed:r.wUsed,wCred:r.wCred,md:'Voice',tm:'morning',by:role});
+ pendingVoice=null;document.getElementById('voicePick').innerHTML='';
+ sync();msg(c.name+': Voice Entry झाली!')}
+
+
+/* ===== Swipe pages: 1 Business 2 Aajchi Yadi 3 Mahinyacha Aarsa ===== */
+let activeSwipePage=0;
+function goSwipePage(idx){const deck=document.getElementById('homeSwipeDeck');if(!deck)return;
+ activeSwipePage=Math.max(0,Math.min(4,idx));
+ deck.scrollTo({left:activeSwipePage*deck.clientWidth,behavior:'smooth'});
+ document.querySelectorAll('#homeSwipeNav .sp-pill').forEach((b,i)=>b.classList.toggle('act',i===activeSwipePage))}
+function onHomeDeckScroll(){const deck=document.getElementById('homeSwipeDeck');
+ if(!deck||!deck.clientWidth)return;
+ const idx=Math.round(deck.scrollLeft/deck.clientWidth);
+ if(idx!==activeSwipePage){activeSwipePage=idx;
+  document.querySelectorAll('#homeSwipeNav .sp-pill').forEach((b,i)=>b.classList.toggle('act',i===idx))}}
+
+/* ===== AUTO SAVE: Single / Bulk / Payment =====
+   Type karte hi 800ms me save. Dobara type kiya to purani auto entry
+   reverse karke nayi lagti hai, double nahi hoti. Submit par auto
+   entry hatakar final entry banti hai. */
+let __singleAutoTimer=null,__payAutoTimer=null;const __bulkAutoTimers={};
+function autoKey(kind,cid,dt,tm){return kind+'_auto_'+dt+'_'+(tm||'')+'_'+cid}
+function removeAutoEntry(kind){ /* current customer ki auto entry reverse karke hatao */
+ const cid=kind==='pay'?document.getElementById('pCust').value:document.getElementById('dCust').value;
+ const i=deliveries.findIndex(d=>d.auto===kind&&d.cid===cid);
+ if(i!==-1){const c=custOf(cid);if(c)reverseEntryEffects(c,deliveries[i]);deliveries.splice(i,1)}}
+function queueSingleAuto(){clearTimeout(__singleAutoTimer);
+ __singleAutoTimer=setTimeout(commitSingleAuto,800)}
+function commitSingleAuto(){const c=custOf(document.getElementById('dCust').value);if(!c)return;
+ const dt=document.getElementById('dDate').value||iso(),tm=document.getElementById('dTime').value,
+ f=numSafe(document.getElementById('dFill').value),e=numSafe(document.getElementById('dEmp').value),
+ p=numSafe(document.getElementById('dPaid').value),md=document.getElementById('dMode').value;
+ removeAutoEntry('single');
+ if(f>0||e>0||p>0){const r=billWithWallet(c,f,p);
+  c.emptyJars=Math.max(0,numSafe(c.emptyJars)+f-e);
+  deliveries.unshift({id:autoKey('single',c.id,dt,tm),auto:'single',iso:dt,date:dmy(dt),
+   cid:c.id,cnm:c.name,f,e,bl:r.net,p,wUsed:r.wUsed,wCred:r.wCred,md,tm,by:role})}
+ sync();qInfo();
+ const n=document.getElementById('sngAutoNote');
+ if(n)n.innerText='✅ Auto Saved '+new Date().toLocaleTimeString()}
+function queuePayAuto(){clearTimeout(__payAutoTimer);
+ __payAutoTimer=setTimeout(commitPayAuto,800)}
+function commitPayAuto(){const c=custOf(document.getElementById('pCust').value);if(!c)return;
+ const dt=document.getElementById('pDate').value||iso(),md=document.getElementById('pMode').value,
+ a=numSafe(document.getElementById('pAmt').value);
+ removeAutoEntry('pay');
+ if(a>0){const wCred=applyBillingAndPayment(c,0,a);
+  deliveries.unshift({id:autoKey('pay',c.id,dt,''),auto:'pay',iso:dt,date:dmy(dt),
+   cid:c.id,cnm:c.name,f:0,e:0,bl:0,p:a,wUsed:0,wCred,md,tm:'payment',by:role})}
+ sync();pInfo();
+ const n=document.getElementById('payAutoNote');
+ if(n)n.innerText='✅ Auto Saved '+new Date().toLocaleTimeString()}
+function queueBulkAuto(cid){clearTimeout(__bulkAutoTimers[cid]);
+ __bulkAutoTimers[cid]=setTimeout(()=>{saveBlkRow(cid,false);
+  msg('✅ Auto Saved')},800)}
+/* page band / hide hone par pending auto save turant */
+function flushAutoSaves(){
+ if(__singleAutoTimer){clearTimeout(__singleAutoTimer);commitSingleAuto()}
+ if(__payAutoTimer){clearTimeout(__payAutoTimer);commitPayAuto()}
+ Object.keys(__bulkAutoTimers).forEach(cid=>{clearTimeout(__bulkAutoTimers[cid]);
+  delete __bulkAutoTimers[cid];saveBlkRow(cid,false)})}
+window.addEventListener('pagehide',flushAutoSaves);
+document.addEventListener('visibilitychange',()=>{
+ if(document.visibilityState==='hidden')flushAutoSaves()});
+
+
+/* ===== wapas jode gaye function ===== */
+function moveCust(id,d){const i=customers.findIndex(c=>c.id===id),j=i+d;
+ if(i<0||j<0||j>=customers.length)return;
+ const t=customers[i];customers[i]=customers[j];customers[j]=t;sync();renCust();fillDrop()}
+function togglePause(id){const c=custOf(id);if(!c)return;
+ c.status=c.status==='Paused'?'Active':'Paused';sync();renCust();msg(c.name+': '+c.status)}
+function editCust(id){const c=custOf(id);if(!c)return;
+ const n=prompt('नाव:',c.name);if(n===null)return;
+ const p=prompt('मोबाईल:',c.phone);if(p===null)return;
+ const r=prompt('Rate ₹/jar:',rate(c));if(r===null)return;
+ const g=prompt('Group:',c.group||'Default Group');if(g===null)return;
+ c.name=n.trim()||c.name;c.phone=p.trim()||c.phone;c.rate=numSafe(r,20);c.group=g;
+ sync();renCust();fillDrop();msg('Customer Update झाला!')}
+function dueReminder(id){const c=custOf(id);if(!c)return;const s=split(c);
+ sendWA(c.phone,'नमस्कार 🙏 '+c.name+',\nआपली बाकी उधारी ₹'+s.total+
+ ' आहे.\nमागील बाकी ₹'+s.past+' • या महिन्याची ₹'+s.curr+
+ '\nWallet ₹'+c.wallet.toFixed(0)+'\nPhonePe / UPI - '+settings.phonepe+
+ '\nमाही वॉटर फिल्टर वर विश्वास ठेवल्याबद्दल धन्यवाद 🙏\n-MAHI WATER FILTER')}
+function renGroups(){const g={};customers.forEach(c=>{const k=c.group||'Default Group';
+ g[k]=g[k]||{n:0,due:0};g[k].n++;g[k].due+=normalizeCust(c).balance});
+ document.getElementById('groupList').innerHTML=Object.keys(g).map(k=>
+ '<div class="rcard"><div><b>'+esc(k)+'</b><br><small>'+g[k].n+' customers</small></div>'+
+ '<b style="color:var(--r)">₹'+g[k].due.toFixed(0)+'</b></div>').join('')||'<div class="box">Group नाही</div>'}
+function renStaff(){const dt=document.getElementById('stDate').value||iso(),m={};
+ deliveries.filter(d=>d.iso===dt).forEach(d=>{const k=d.by||'admin';
+  m[k]=m[k]||{f:0,e:0,p:0,n:0};m[k].f+=numSafe(d.f);m[k].e+=numSafe(d.e);
+  m[k].p+=numSafe(d.p);m[k].n++});
+ document.getElementById('staffBox').innerHTML=Object.keys(m).map(k=>
+ '<div class="rcard"><div><b>'+roleLabel(k)+'</b><br><small>Entries '+m[k].n+
+ ' • जार '+m[k].f+' • रिकामे '+m[k].e+'</small></div><b>₹'+m[k].p.toFixed(0)+'</b></div>').join('')
+ ||'<p>या तारखेला entry नाही</p>'}
+function renClose(){const t=iso(),rows=deliveries.filter(d=>d.iso===t);
+ const cash=rows.filter(d=>/cash|offline/i.test(d.md||'')).reduce((s,d)=>s+numSafe(d.p),0);
+ const onl=rows.filter(d=>/online|phonepe/i.test(d.md||'')).reduce((s,d)=>s+numSafe(d.p),0);
+ const exp=expenses.filter(e=>e.iso===t).reduce((s,e)=>s+numSafe(e.a),0);
+ document.getElementById('closeBox').innerHTML='<b>आजचा हिशोब ('+dmy(t)+')</b><table>'+
+ '<tr><td>दिलेले जार</td><td>'+rows.reduce((s,d)=>s+numSafe(d.f),0)+'</td></tr>'+
+ '<tr><td>रिकामे परत</td><td>'+rows.reduce((s,d)=>s+numSafe(d.e),0)+'</td></tr>'+
+ '<tr><td>Cash जमा</td><td>₹'+cash.toFixed(0)+'</td></tr>'+
+ '<tr><td>Online जमा</td><td>₹'+onl.toFixed(0)+'</td></tr>'+
+ '<tr><td>खर्च</td><td>₹'+exp.toFixed(0)+'</td></tr>'+
+ '<tr><td><b>शिल्लक Cash</b></td><td><b>₹'+(cash-exp).toFixed(0)+'</b></td></tr></table>';
+ document.getElementById('hoList').innerHTML=handovers.map(h=>
+ '<div class="rcard"><div><b>'+esc(h.to)+'</b><br><small>'+esc(h.dt)+' • '+roleLabel(h.by)+
+ '</small></div><b>₹'+numSafe(h.a).toFixed(0)+'</b></div>').join('')}
+function saveHandover(){const a=numSafe(document.getElementById('hoAmt').value);
+ if(a<=0)return alert('रक्कम टाका');
+ handovers.unshift({id:'h'+Date.now(),iso:iso(),dt:dmy(iso()),a,
+  to:document.getElementById('hoTo').value||'Admin',by:role});
+ sync();renClose();msg('Handover सेव झाला!')}
+function renMsg(){document.getElementById('msgList').innerHTML=messages.slice(0,50).map(m=>
+ '<div class="box"><b>'+esc(m.to)+'</b> <small>'+esc(m.date)+'</small>'+
+ '<pre style="white-space:pre-wrap;font-size:12px;margin-top:6px">'+esc(m.tx)+'</pre>'+
+ '<button class="btn b-wa b-sm" onclick="sendWA(\''+esc(m.ph)+'\',messages.find(x=>x.id===\''+m.id+'\').tx)">पुन्हा पाठवा</button></div>').join('')
+ ||'<div class="box">Message नाही</div>'}
+staffLocations=JSON.parse(localStorage.getItem('mwf_loc5')||'{}');
+function shareLoc(){if(!navigator.geolocation)return alert('GPS उपलब्ध नाही');
+ navigator.geolocation.getCurrentPosition(pos=>{
+  staffLocations[role]={lat:pos.coords.latitude,lng:pos.coords.longitude,at:new Date().toLocaleString()};
+  localStorage.setItem('mwf_loc5',JSON.stringify(staffLocations));renLoc();msg('Location पाठवली!')},
+  ()=>alert('Location मिळाली नाही'))}
+function renLoc(){document.getElementById('locBox').innerHTML=Object.keys(staffLocations).map(k=>{
+ const l=staffLocations[k];return '<div class="rcard"><div><b>'+roleLabel(k)+'</b><br><small>'+esc(l.at)+
+ '</small></div><a class="btn b-blue b-sm" target="_blank" href="https://maps.google.com/?q='+
+ l.lat+','+l.lng+'">Map</a></div>'}).join('')||'<p>Location नाही</p>'}
+/* Voice Entry */
+voiceRec=null,voiceOn=false,pendingVoice=null;
+function toggleVoice(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SR)return alert('या ब्राउझरमध्ये Voice उपलब्ध नाही (Chrome वापरा)');
+ if(voiceOn&&voiceRec){voiceRec.stop();return}
+ voiceRec=new SR();voiceRec.lang='mr-IN';
+ const btn=document.getElementById('btnVoice'),box=document.getElementById('voiceLog');
+ voiceRec.onstart=()=>{voiceOn=true;btn.innerHTML='Listening... थांबवा';
+  box.style.display='block';box.innerText='ऐकत आहे... बोला'};
+ voiceRec.onresult=ev=>applyVoice(ev.results[0][0].transcript);
+ voiceRec.onerror=ev=>{box.style.display='block';box.innerText='Voice Error: '+ev.error};
+ voiceRec.onend=()=>{voiceOn=false;btn.innerHTML='<i class="fas fa-microphone"></i> Bolun Bhara'};
+ voiceRec.start()}
+function applyVoice(tr){const norm=String(tr).replace(/[०-९]/g,ch=>String('०१२३४५६७८९'.indexOf(ch)));
+ const pm=norm.match(/(\d+)\s*(?:रुपये|रुपया|रु|rs|₹)/i),
+ em=norm.match(/(\d+)\s*(?:रिकामे|खाली|empty)/i),
+ fm=norm.match(/(\d+)\s*(?:जार|भरलेले|jar)/i);
+ const slots={raw:tr,fill:fm?+fm[1]:1,empty:em?+em[1]:1,paid:pm?+pm[1]:0};
+ const nameQ=norm.replace(/\d+\s*(?:रुपये|रुपया|रु|rs|₹|रिकामे|खाली|empty|जार|भरलेले|jar)/gi,' ')
+  .replace(/\d+/g,' ').replace(/\s+/g,' ').trim().toLowerCase();
+ const box=document.getElementById('voiceLog');box.style.display='block';
+ box.innerHTML='🎤 "'+esc(tr)+'" → जार <b>'+slots.fill+'</b>, रिकामे <b>'+slots.empty+
+ '</b>, जमा <b>₹'+slots.paid+'</b>';
+ const matches=customers.filter(c=>nameQ&&c.name.toLowerCase().includes(nameQ));
+ pendingVoice=slots;
+ const list=matches.length?matches:customers.slice(0,8);
+ document.getElementById('voicePick').innerHTML='<p style="margin:8px 0"><b>Customer निवडा:</b></p>'+
+ list.map(c=>'<div class="rcard" onclick="commitVoice(\''+c.id+'\')"><b>'+esc(c.name)+
+ '</b><span>Due ₹'+split(c).total+'</span></div>').join('')}
+function commitVoice(cid){const c=custOf(cid),s=pendingVoice;if(!c||!s)return;
+ const r=billWithWallet(c,s.fill,s.paid);
+ c.emptyJars=Math.max(0,numSafe(c.emptyJars)+s.fill-s.empty);
+ deliveries.unshift({id:'v_'+Date.now()+'_'+cid,iso:iso(),date:dmy(iso()),cid,cnm:c.name,
+  f:s.fill,e:s.empty,bl:r.net,p:s.paid,wUsed:r.wUsed,wCred:r.wCred,md:'Voice',tm:'morning',by:role});
+ pendingVoice=null;document.getElementById('voicePick').innerHTML='';
+ sync();msg(c.name+': Voice Entry झाली!')}
+
+
+/* ===== Swipe pages: 1 Business 2 Aajchi Yadi 3 Mahinyacha Aarsa ===== */
+activeSwipePage=0;
+function goSwipePage(idx){const deck=document.getElementById('homeSwipeDeck');if(!deck)return;
+ activeSwipePage=Math.max(0,Math.min(4,idx));
+ deck.scrollTo({left:activeSwipePage*deck.clientWidth,behavior:'smooth'});
+ document.querySelectorAll('#homeSwipeNav .sp-pill').forEach((b,i)=>b.classList.toggle('act',i===activeSwipePage))}
+function onHomeDeckScroll(){const deck=document.getElementById('homeSwipeDeck');
+ if(!deck||!deck.clientWidth)return;
+ const idx=Math.round(deck.scrollLeft/deck.clientWidth);
+ if(idx!==activeSwipePage){activeSwipePage=idx;
+  document.querySelectorAll('#homeSwipeNav .sp-pill').forEach((b,i)=>b.classList.toggle('act',i===idx))}}
+
+/* ===== AUTO SAVE: Single / Bulk / Payment =====
+   Type karte hi 800ms me save. Dobara type kiya to purani auto entry
+   reverse karke nayi lagti hai, double nahi hoti. Submit par auto
+   entry hatakar final entry banti hai. */
+__singleAutoTimer=null,__payAutoTimer=null;__bulkAutoTimers={};
+function autoKey(kind,cid,dt,tm){return kind+'_auto_'+dt+'_'+(tm||'')+'_'+cid}
+function removeAutoEntry(kind){ /* current customer ki auto entry reverse karke hatao */
+ const cid=kind==='pay'?document.getElementById('pCust').value:document.getElementById('dCust').value;
+ const i=deliveries.findIndex(d=>d.auto===kind&&d.cid===cid);
+ if(i!==-1){const c=custOf(cid);if(c)reverseEntryEffects(c,deliveries[i]);deliveries.splice(i,1)}}
+function queueSingleAuto(){clearTimeout(__singleAutoTimer);
+ __singleAutoTimer=setTimeout(commitSingleAuto,800)}
+function commitSingleAuto(){const c=custOf(document.getElementById('dCust').value);if(!c)return;
+ const dt=document.getElementById('dDate').value||iso(),tm=document.getElementById('dTime').value,
+ f=numSafe(document.getElementById('dFill').value),e=numSafe(document.getElementById('dEmp').value),
+ p=numSafe(document.getElementById('dPaid').value),md=document.getElementById('dMode').value;
+ removeAutoEntry('single');
+ if(f>0||e>0||p>0){const r=billWithWallet(c,f,p);
+  c.emptyJars=Math.max(0,numSafe(c.emptyJars)+f-e);
+  deliveries.unshift({id:autoKey('single',c.id,dt,tm),auto:'single',iso:dt,date:dmy(dt),
+   cid:c.id,cnm:c.name,f,e,bl:r.net,p,wUsed:r.wUsed,wCred:r.wCred,md,tm,by:role})}
+ sync();qInfo();
+ const n=document.getElementById('sngAutoNote');
+ if(n)n.innerText='✅ Auto Saved '+new Date().toLocaleTimeString()}
+function queuePayAuto(){clearTimeout(__payAutoTimer);
+ __payAutoTimer=setTimeout(commitPayAuto,800)}
+function commitPayAuto(){const c=custOf(document.getElementById('pCust').value);if(!c)return;
+ const dt=document.getElementById('pDate').value||iso(),md=document.getElementById('pMode').value,
+ a=numSafe(document.getElementById('pAmt').value);
+ removeAutoEntry('pay');
+ if(a>0){const wCred=applyBillingAndPayment(c,0,a);
+  deliveries.unshift({id:autoKey('pay',c.id,dt,''),auto:'pay',iso:dt,date:dmy(dt),
+   cid:c.id,cnm:c.name,f:0,e:0,bl:0,p:a,wUsed:0,wCred,md,tm:'payment',by:role})}
+ sync();pInfo();
+ const n=document.getElementById('payAutoNote');
+ if(n)n.innerText='✅ Auto Saved '+new Date().toLocaleTimeString()}
+function queueBulkAuto(cid){clearTimeout(__bulkAutoTimers[cid]);
+ __bulkAutoTimers[cid]=setTimeout(()=>{saveBlkRow(cid,false);
+  msg('✅ Auto Saved')},800)}
+/* page band / hide hone par pending auto save turant */
+function flushAutoSaves(){
+ if(__singleAutoTimer){clearTimeout(__singleAutoTimer);commitSingleAuto()}
+ if(__payAutoTimer){clearTimeout(__payAutoTimer);commitPayAuto()}
+ Object.keys(__bulkAutoTimers).forEach(cid=>{clearTimeout(__bulkAutoTimers[cid]);
+  delete __bulkAutoTimers[cid];saveBlkRow(cid,false)})}
+window.addEventListener('pagehide',flushAutoSaves);
+document.addEventListener('visibilitychange',()=>{
+ if(document.visibilityState==='hidden')flushAutoSaves()});
+
+
+/* Screenshot प्रमाणे override */
+function renToday(){const dt=document.getElementById('tdListDate').value||iso();
+ const jarOf=c=>deliveries.filter(d=>d.cid===c.id&&d.iso===dt).reduce((a,d)=>a+numSafe(d.f),0);
+ const done=customers.filter(c=>jarOf(c)>0),pend=customers.filter(c=>c.status!=='Paused'&&jarOf(c)===0);
+ const btns=c=>'<button class="btn b-call b-sm" onclick="location.href=\'tel:'+esc(c.phone)+'\'">📞</button> <button class="btn b-wa b-sm" onclick="dueReminder(\''+c.id+'\')">WA</button>';
+ document.getElementById('tdList').innerHTML=
+ '<div style="background:#dcfce7;color:#15803d;font-weight:800;padding:9px 12px;border-radius:10px;display:flex;justify-content:space-between"><span>✔ आज जार घेतलेले</span><span>'+done.length+'</span></div>'+
+ done.map(c=>'<div class="rcard" style="border-left-color:#16a34a"><div><b>'+esc(c.name)+'</b><br><small>'+esc(c.phone)+' • Due: ₹'+split(c).total+'</small><br>'+btns(c)+'</div><span class="pill p-grn">'+jarOf(c)+' Jar</span></div>').join('')+
+ '<div style="background:#ffedd5;color:#c2410c;font-weight:800;padding:9px 12px;border-radius:10px;display:flex;justify-content:space-between;margin-top:12px"><span>🕐 आज जार न घेतलेले</span><span>'+pend.length+'</span></div>'+
+ pend.map(c=>'<div class="rcard" style="border-left-color:#ea580c"><div><b>'+esc(c.name)+'</b><br><small>Default: '+(c.defaultJars||1)+' Jar • Due: ₹'+split(c).total+'</small><br><button class="btn b-blue b-sm" onclick="quickEntry(\''+c.id+'\')">🚚 Entry</button> '+btns(c)+'</div><span class="pill p-org">Pending</span></div>').join('');
+ const rows=deliveries.filter(d=>d.iso===dt),f=rows.reduce((a,d)=>a+numSafe(d.f),0),e=rows.reduce((a,d)=>a+numSafe(d.e),0);
+ const el=document.getElementById('alertStrip');
+ if(el)el.innerHTML='आज: <b style="color:#15803d">'+done.length+' Del</b> • <b style="color:#c2410c">'+pend.length+' Pend</b> • Jar Rec: <b>'+(f?Math.round(e/f*100):100)+'%</b> • <b style="color:var(--r)">'+customers.filter(c=>normalizeCust(c).balance>=1000).length+' Alerts</b> <button class="q-mini" style="float:right" onclick="go(\'vSummary\')">Summary</button>'}
+function quickEntry(cid){go('vDel');const e=document.getElementById('dCust');if(e){e.value=cid;qInfo()}}
+function shareToday(){const dt=document.getElementById('tdListDate').value||iso();
+ const jarOf=c=>deliveries.filter(d=>d.cid===c.id&&d.iso===dt).reduce((a,d)=>a+numSafe(d.f),0);
+ const done=customers.filter(c=>jarOf(c)>0),pend=customers.filter(c=>c.status!=='Paused'&&jarOf(c)===0);
+ window.open('https://wa.me/?text='+encodeURIComponent('*आजची यादी '+dmy(dt)+'*\n✔ जार घेतलेले ('+done.length+')\n'+done.map(c=>c.name+' - '+jarOf(c)+' Jar').join('\n')+'\n\n🕐 जार न घेतलेले ('+pend.length+')\n'+pend.map(c=>c.name).join('\n')),'_blank')}
+function syncMirrorYear(){const y=document.getElementById('mmYear').value,mm=document.getElementById('mmMonth');
+ if(y&&mm.value)mm.value=y+'-'+mm.value.slice(5);renMirror()}
+function mRow(l,v,c){return '<tr><td style="background:'+c+';color:#fff;font-weight:700">'+l+'</td><td style="text-align:right;font-weight:700">'+v+'</td></tr>'}
+function renMirror(){const mm=document.getElementById('mmMonth'),ym=(mm&&mm.value)?mm.value:iso().slice(0,7);
+ const yy=document.getElementById('mmYear');if(yy&&!yy.value)yy.value=ym.slice(0,4);
+ let sales=0,cash=0,upi=0,vas=0,f=0,e=0;
+ deliveries.filter(d=>String(d.iso||'').startsWith(ym)).forEach(d=>{f+=numSafe(d.f);e+=numSafe(d.e);
+  if(numSafe(d.f)===0&&numSafe(d.p)>0)vas+=numSafe(d.p);else sales+=numSafe(d.bl);
+  if(/online|phonepe|upi/i.test(d.md||''))upi+=numSafe(d.p);else cash+=numSafe(d.p)});
+ const exp=expenses.filter(x=>String(x.iso||'').startsWith(ym)).reduce((a,x)=>a+numSafe(x.a),0);
+ const due=customers.reduce((a,c)=>a+normalizeCust(c).balance,0),dc=customers.filter(c=>c.balance>0);
+ document.getElementById('mirrorBox').innerHTML='<table>'+
+ '<tr><th colspan="2" style="background:#e2e8f0">या महिन्याचा हिशोब</th></tr>'+
+ mRow('एकूण विक्री','₹'+sales.toFixed(0),'#2563eb')+mRow('रोख विक्री','₹'+cash.toFixed(0),'#0d9488')+
+ mRow('UPI विक्री','₹'+upi.toFixed(0),'#0891b2')+
+ mRow('उधारीवर विक्री','₹'+Math.max(0,sales-cash-upi+vas).toFixed(0),'#f97316')+
+ mRow('उधारी वसुली','₹'+vas.toFixed(0),'#84cc16')+mRow('खर्च','₹'+exp.toFixed(0),'#dc2626')+
+ mRow('हातात आलेले पैसे','₹'+(cash+upi).toFixed(0),'#16a34a')+
+ mRow('Jar Recovery %',(f?Math.round(e/f*100):100)+'% ('+e+'/'+f+')','#7c3aed')+
+ '<tr><th colspan="2" style="background:#e2e8f0">उधारीची सद्यस्थिती (आज)</th></tr>'+
+ mRow('एकूण बाकी उधारी','₹'+due.toFixed(0),'#dc2626')+
+ mRow('30+ दिवसांची बाकी','₹'+customers.reduce((a,c)=>a+c.prevDue,0).toFixed(0),'#f97316')+
+ mRow('उधारीवाले ग्राहक',dc.length,'#f97316')+
+ mRow('सगळ्यात मोठी बाकी','₹'+dc.reduce((a,c)=>Math.max(a,c.balance),0).toFixed(0),'#7c3aed')+
+ mRow('आत्तापर्यंत एकूण वसुली','₹'+vas.toFixed(0),'#16a34a')+'</table>';
+ const si=new Date(Date.now()-6*864e5).toISOString().slice(0,10),ei=iso();let s7=0,p7=0;
+ deliveries.filter(d=>d.iso>=si&&d.iso<=ei).forEach(d=>{s7+=numSafe(d.bl);p7+=numSafe(d.p)});
+ const sb=document.getElementById('settleBox');
+ if(sb)sb.innerHTML='<b style="color:var(--pd)">7-Day Settlement Summary ('+dmy(si)+' – '+dmy(ei)+')</b><table><tr><td>विक्री</td><td style="text-align:right">₹'+s7.toFixed(0)+'</td></tr><tr><td>जमा</td><td style="text-align:right">₹'+p7.toFixed(0)+'</td></tr><tr><td>फरक</td><td style="text-align:right">₹'+(s7-p7).toFixed(0)+'</td></tr></table>';
+ renYearly();renHighDue()}
+const MR_MONTHS=['जानेवारी','फेब्रुवारी','मार्च','एप्रिल','मे','जून','जुलै','ऑगस्ट','सप्टेंबर','ऑक्टोबर','नोव्हेंबर','डिसेंबर'];
+function renYearly(){const el=document.getElementById('yearBox');if(!el)return;
+ const yi=document.getElementById('yyYear');if(yi&&!yi.value)yi.value=new Date().getFullYear();
+ const yr=yi?yi.value:String(new Date().getFullYear());
+ let h='<table><tr><th>महिना</th><th>एकूण विक्री ₹</th><th>उधारी वसुली ₹</th><th>हातात आलेले पैसे ₹</th></tr>';
+ for(let m=1;m<=12;m++){const ym=yr+'-'+String(m).padStart(2,'0');let sales=0,vas=0,hand=0;
+  deliveries.filter(d=>String(d.iso||'').startsWith(ym)).forEach(d=>{
+   if(numSafe(d.f)===0&&numSafe(d.p)>0)vas+=numSafe(d.p);else sales+=numSafe(d.bl);hand+=numSafe(d.p)});
+  h+='<tr><td>'+MR_MONTHS[m-1]+'</td><td style="text-align:right">₹'+sales.toFixed(0)+'</td><td style="text-align:right">₹'+vas.toFixed(0)+'</td><td style="text-align:right">₹'+hand.toFixed(0)+'</td></tr>'}
+ el.innerHTML=h+'</table>'}
+function renHighDue(){const el=document.getElementById('highDueBox');if(!el)return;
+ el.innerHTML=customers.filter(c=>normalizeCust(c).balance>0).sort((a,b)=>b.balance-a.balance).slice(0,10)
+ .map(c=>'<div class="rcard" style="border-left-color:var(--r)"><div><b>'+esc(c.name)+'</b> <small>(Last WA: None)</small></div><b style="color:var(--r)">₹'+split(c).total+'</b></div>').join('')||'<p>High due नाही</p>'}
+function renSummary(){const dt=document.getElementById('sdDate').value||iso(),rows=deliveries.filter(d=>d.iso===dt);
+ const f=rows.reduce((a,d)=>a+numSafe(d.f),0),e=rows.reduce((a,d)=>a+numSafe(d.e),0);
+ const bill=rows.reduce((a,d)=>a+numSafe(d.bl),0),paid=rows.reduce((a,d)=>a+numSafe(d.p),0);
+ const exp=expenses.filter(x=>x.iso===dt).reduce((a,x)=>a+numSafe(x.a),0);
+ const ho=handovers.filter(x=>x.iso===dt).reduce((a,x)=>a+numSafe(x.a),0);
+ document.getElementById('sdBox').innerHTML='<b style="color:var(--pd)">Date Summary ('+dmy(dt)+')</b><br>दिलेले जार: <b>'+f+'</b> • रिकामे परत: <b>'+e+'</b> • Jar Recovery: <b>'+(f?Math.round(e/f*100):100)+'%</b><br>आजचे बिलिंग: <b>₹'+bill.toFixed(0)+'</b> • जमा रक्कम: <b style="color:#15803d">₹'+paid.toFixed(0)+'</b><br>खर्च: <b style="color:#c2410c">₹'+exp.toFixed(0)+'</b> • Handover: <b>₹'+ho.toFixed(0)+'</b> • Diff: <b style="color:var(--r)">₹'+(paid-exp-ho).toFixed(0)+'</b><hr style="margin:10px 0"><b style="color:var(--r)">Overall Due &amp; Jar Balance</b><br>एकूण उधारी बाकी: <b style="color:var(--r)">₹'+customers.reduce((a,c)=>a+normalizeCust(c).balance,0).toFixed(0)+'</b><br>ग्राहकांकडे शिल्लक जार: <b>'+customers.reduce((a,c)=>a+numSafe(c.emptyJars),0)+'</b><div class="st">Overdue / High Jar Alerts</div>';
+ document.getElementById('sdDueList').innerHTML=customers.filter(c=>normalizeCust(c).balance>0)
+ .sort((a,b)=>b.balance-a.balance).map(c=>{const sp=split(c);
+  return '<div class="rcard" style="border-left-color:var(--r)"><div><b>'+esc(c.name)+'</b><br><span class="pill p-red">High Due/Jar</span><br><small>जार: '+sp.jars+' • Past: ₹'+sp.past+' • Curr: ₹'+sp.curr+' • Last WA: None</small></div><div style="text-align:right"><b style="color:var(--r)">₹'+sp.total+'</b><br><button class="btn b-call b-sm" onclick="location.href=\'tel:'+esc(c.phone)+'\'">Call</button> <button class="btn b-wa b-sm" onclick="dueReminder(\''+c.id+'\')">Remind</button></div></div>'}).join('')}
+function syncCloudNow(){localStorage.setItem('mwf_presync',JSON.stringify({customers,deliveries,expenses,loads,handovers}));sync();msg('☁ Cloud Sync झाला!')}
+function undoSync(){const raw=localStorage.getItem('mwf_presync');
+ if(!raw)return alert('Undo साठी snapshot नाही');
+ if(!confirm('शेवटचा Sync Undo करायचा का?'))return;
+ const d=JSON.parse(raw);customers=d.customers.map(c=>normalizeCust(c));deliveries=d.deliveries;
+ expenses=d.expenses;loads=d.loads;handovers=d.handovers||[];sync();fillDrop();msg('↩ Undo Sync झाला!')}
+
+document.getElementById('pinInp').addEventListener('keypress',e=>{if(e.key==='Enter')doLogin()});
+fillDrop();upDash();
+</script></body></html>
